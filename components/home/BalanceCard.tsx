@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { formatCurrency } from '@/lib/utils'
 import { useDemoStore } from '@/lib/demo-store'
 import { CURRENCY_RATES, CURRENCY_LABELS, type SupportedCurrency } from '@/lib/demo-store'
@@ -20,9 +20,27 @@ export default function BalanceCard() {
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false)
   const [flash, setFlash] = useState(false)
   const prevBalance = useRef(balance)
+  const balanceSpanRef = useRef<HTMLSpanElement>(null)
+  const balanceContainerRef = useRef<HTMLDivElement>(null)
+
+  const fitBalanceText = useCallback(() => {
+    const span = balanceSpanRef.current
+    const container = balanceContainerRef.current
+    if (!span || !container) return
+    let size = 44
+    span.style.fontSize = `${size}px`
+    while (span.scrollWidth > container.clientWidth && size > 14) {
+      size -= 1
+      span.style.fontSize = `${size}px`
+    }
+  }, [])
 
   const isNegative = balance < 0
   const displayBalance = convertBalance(balance, displayCurrency)
+
+  useEffect(() => {
+    if (visible) fitBalanceText()
+  }, [displayBalance, displayCurrency, visible, fitBalanceText])
 
   useEffect(() => {
     if (prevBalance.current !== balance) {
@@ -156,12 +174,18 @@ export default function BalanceCard() {
           </div>
 
           {/* Balance figure */}
-          <div className="mb-1 flex min-h-[56px] items-end" aria-live="polite" aria-atomic="true">
+          <div
+            ref={balanceContainerRef}
+            className="mb-1 flex min-h-[56px] w-full items-end overflow-hidden"
+            aria-live="polite"
+            aria-atomic="true"
+          >
             {visible ? (
               <span
-                className="font-extrabold leading-none transition-all duration-300"
+                ref={balanceSpanRef}
+                className="font-extrabold leading-none transition-[color,text-shadow] duration-300"
                 style={{
-                  fontSize: 'clamp(26px, 9vw, 44px)',
+                  fontSize: '44px',
                   letterSpacing: '-0.04em',
                   fontVariantNumeric: 'tabular-nums',
                   fontFeatureSettings: '"tnum" 1',
