@@ -74,7 +74,7 @@ export default function LandingPage() {
               Get the source code breakdown
             </h2>
             <p className="text-slate-400 mx-auto mb-8 max-w-sm">
-              A free walkthrough of how this fintech UI was built — stack, structure, and decisions.
+              A free walkthrough of how this fintech UI was built. Stack, structure, and decisions.
             </p>
             <Script
               async
