@@ -6,13 +6,25 @@ export function formatCurrency(
   currency: string = 'NGN',
   compact: boolean = false
 ): string {
-  if (compact && Math.abs(amount) >= 1_000_000) {
-    const value = amount / 1_000_000
-    return `${getCurrencySymbol(currency)}${value.toFixed(1)}M`
-  }
-  if (compact && Math.abs(amount) >= 1_000) {
-    const value = amount / 1_000
-    return `${getCurrencySymbol(currency)}${value.toFixed(1)}K`
+  if (compact) {
+    const abs = Math.abs(amount)
+    const sign = amount < 0 ? '-' : ''
+    const sym = getCurrencySymbol(currency)
+    const tiers: [number, string][] = [
+      [1e18, 'Qi'],
+      [1e15, 'Qa'],
+      [1e12, 'T'],
+      [1e9, 'B'],
+      [1e6, 'M'],
+      [1e3, 'K'],
+    ]
+    for (const [threshold, label] of tiers) {
+      if (abs >= threshold) {
+        const value = abs / threshold
+        const decimals = value >= 100 ? 0 : value >= 10 ? 1 : 2
+        return `${sign}${sym}${value.toFixed(decimals)}${label}`
+      }
+    }
   }
 
   return new Intl.NumberFormat('en-NG', {
