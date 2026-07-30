@@ -66,6 +66,18 @@ export default function LandingPage() {
         <SecuritySection />
         <DeveloperTeaser />
         <CtaBanner />
+        <section className="bg-[#0B1E3D] px-6 py-16 text-center">
+          <p className="mb-3 text-sm uppercase tracking-widest text-teal-400">Free resource</p>
+          <h2 className="mb-2 text-2xl font-semibold text-white">Get the source code breakdown</h2>
+          <p className="text-slate-400 mx-auto mb-8 max-w-md">
+            A free walkthrough of how this fintech UI was built — stack, structure, and decisions.
+          </p>
+          <script
+            async
+            data-uid="fbd7832bdf"
+            src="https://apex-code-studio.kit.com/fbd7832bdf/index.js"
+          ></script>
+        </section>
       </main>
       <Footer />
     </div>
