@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 interface AmountEntryProps {
   recipient: Recipient
   onConfirm: (amount: string, note: string) => void
-  onBack:    () => void
+  onBack: () => void
 }
 
 const MAX_DIGITS = 9
@@ -24,13 +24,13 @@ function formatDisplay(raw: string): string {
 
 function getDisplaySize(raw: string): string {
   const len = raw.replace('.', '').length
-  if (len <= 5)  return 'text-[52px] leading-[60px]'
-  if (len <= 8)  return 'text-[40px] leading-[48px]'
+  if (len <= 5) return 'text-[52px] leading-[60px]'
+  if (len <= 8) return 'text-[40px] leading-[48px]'
   return 'text-[32px] leading-[40px]'
 }
 
 export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntryProps) {
-  const [raw,  setRaw]  = useState('0')
+  const [raw, setRaw] = useState('0')
   const [note, setNote] = useState('')
   const [showNote, setShowNote] = useState(false)
 
@@ -57,16 +57,15 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
 
   const isValid = parseFloat(raw) > 0
 
-  const keys = ['7','8','9','4','5','6','1','2','3','.','0','⌫']
+  const keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '.', '0', '⌫']
 
   return (
-    <div className="flex flex-col min-h-dvh bg-navy">
-
+    <div className="flex min-h-dvh flex-col bg-navy">
       {/* Header */}
-      <div className="flex items-center gap-4 px-5 pt-4 pb-2">
+      <div className="flex items-center gap-4 px-5 pb-2 pt-4">
         <button
           onClick={onBack}
-          className="w-9 h-9 rounded-full bg-white/[0.07] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.11] transition-all flex-shrink-0"
+          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-white/60 transition-all hover:bg-white/[0.11] hover:text-white"
         >
           <BackIcon />
         </button>
@@ -74,8 +73,8 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
       </div>
 
       {/* Recipient pill */}
-      <div className="px-5 pt-2 pb-4">
-        <div className="inline-flex items-center gap-2.5 bg-white/[0.06] border border-white/[0.08] rounded-full px-3 py-2">
+      <div className="px-5 pb-4 pt-2">
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.06] px-3 py-2">
           <Avatar initials={recipient.avatarInitials} colorSeed={recipient.name} size="xs" />
           <span className="text-sm font-semibold text-white">{recipient.name}</span>
           <span className="text-xs text-white/40">{recipient.bankName}</span>
@@ -83,10 +82,10 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
       </div>
 
       {/* Amount display */}
-      <div className="flex-1 flex flex-col items-center justify-center px-5">
+      <div className="flex flex-1 flex-col items-center justify-center px-5">
         <div
           className={cn(
-            'font-extrabold text-white text-center transition-all duration-100',
+            'text-center font-extrabold text-white transition-all duration-100',
             getDisplaySize(raw)
           )}
           style={{
@@ -98,13 +97,13 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
           {formatDisplay(raw)}
         </div>
 
-        <div className="mt-1 h-[2px] w-16 rounded-full bg-teal/60 mx-auto" />
+        <div className="mx-auto mt-1 h-[2px] w-16 rounded-full bg-teal/60" />
 
         {/* Note row */}
         <div className="mt-5 w-full">
           {showNote ? (
             <input
-              className="w-full bg-transparent text-center text-sm text-white/60 placeholder:text-white/25 outline-none"
+              className="w-full bg-transparent text-center text-sm text-white/60 outline-none placeholder:text-white/25"
               placeholder="Add a note (optional)"
               value={note}
               onChange={(e) => setNote(e.target.value)}
@@ -114,7 +113,7 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
           ) : (
             <button
               onClick={() => setShowNote(true)}
-              className="w-full text-center text-sm text-white/30 hover:text-white/50 transition-colors"
+              className="w-full text-center text-sm text-white/30 transition-colors hover:text-white/50"
             >
               + Add a note
             </button>
@@ -123,16 +122,16 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
       </div>
 
       {/* Keypad */}
-      <div className="px-5 pb-3">
-        <div className="grid grid-cols-3 gap-2.5 mb-4">
+      <div className="px-5 pb-24 lg:pb-3">
+        <div className="mb-4 grid grid-cols-3 gap-2.5">
           {keys.map((key) => (
             <button
               key={key}
               onClick={() => press(key)}
               className={cn(
-                'h-[64px] rounded-2xl flex items-center justify-center',
+                'flex h-[64px] items-center justify-center rounded-2xl',
                 'text-lg font-semibold text-white',
-                'transition-all duration-100 active:scale-95 select-none',
+                'select-none transition-all duration-100 active:scale-95',
                 key === '⌫'
                   ? 'bg-white/[0.05] text-white/50'
                   : 'bg-white/[0.07] hover:bg-white/[0.10]'
@@ -143,12 +142,7 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
           ))}
         </div>
 
-        <Button
-          fullWidth
-          size="lg"
-          disabled={!isValid}
-          onClick={() => onConfirm(raw, note)}
-        >
+        <Button fullWidth size="lg" disabled={!isValid} onClick={() => onConfirm(raw, note)}>
           Continue
         </Button>
       </div>
@@ -158,7 +152,16 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
 
 function BackIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <polyline points="15 18 9 12 15 6" />
     </svg>
   )
@@ -166,7 +169,16 @@ function BackIcon() {
 
 function BackspaceIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z" />
       <line x1="18" y1="9" x2="12" y2="15" />
       <line x1="12" y1="9" x2="18" y2="15" />
