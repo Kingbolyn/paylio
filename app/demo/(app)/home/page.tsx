@@ -10,7 +10,7 @@ export default function HomePage() {
 
   return (
     <PageShell>
-      <div className="flex flex-col gap-6 px-5 pb-6 pt-2 lg:max-w-2xl">
+      <div className="flex flex-col gap-6 px-5 pb-6 pt-2">
         <BalanceCard />
         <QuickActions />
         <div className="-mb-2 flex items-center justify-between">
@@ -23,7 +23,7 @@ export default function HomePage() {
           </a>
         </div>
       </div>
-      <div className="lg:max-w-2xl">
+      <div>
         <TransactionList grouped={recent} />
       </div>
     </PageShell>

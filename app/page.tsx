@@ -1,4 +1,3 @@
-import Script from 'next/script'
 import { env } from '@/lib/env'
 import { Nav, Footer } from '@/components/marketing'
 import {
@@ -67,22 +66,6 @@ export default function LandingPage() {
         <SecuritySection />
         <DeveloperTeaser />
         <CtaBanner />
-        <section className="bg-[#0B1E3D] py-20">
-          <div className="mx-auto max-w-lg px-6 text-center">
-            <p className="mb-3 text-sm uppercase tracking-widest text-teal-400">Free resource</p>
-            <h2 className="mb-2 text-2xl font-semibold text-white">
-              Get the source code breakdown
-            </h2>
-            <p className="text-slate-400 mx-auto mb-8 max-w-sm">
-              A free walkthrough of how this fintech UI was built. Stack, structure, and decisions.
-            </p>
-            <Script
-              async
-              data-uid="fbd7832bdf"
-              src="https://apex-code-studio.kit.com/fbd7832bdf/index.js"
-            />
-          </div>
-        </section>
       </main>
       <Footer />
     </div>
