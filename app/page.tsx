@@ -1,3 +1,4 @@
+import Script from 'next/script'
 import { env } from '@/lib/env'
 import { Nav, Footer } from '@/components/marketing'
 import {
@@ -72,11 +73,11 @@ export default function LandingPage() {
           <p className="text-slate-400 mx-auto mb-8 max-w-md">
             A free walkthrough of how this fintech UI was built — stack, structure, and decisions.
           </p>
-          <script
+          <Script
             async
             data-uid="fbd7832bdf"
             src="https://apex-code-studio.kit.com/fbd7832bdf/index.js"
-          ></script>
+          />
         </section>
       </main>
       <Footer />
