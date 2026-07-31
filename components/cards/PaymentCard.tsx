@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import { Card as CardType } from '@/types'
 import { cn } from '@/lib/utils'
 
@@ -20,7 +23,13 @@ const networkAccents: Record<CardType['network'], string> = {
 }
 
 export default function PaymentCard({ card, isActive, onSelect }: PaymentCardProps) {
+  const [revealed, setRevealed] = useState(false)
   const isFrozen = card.status === 'frozen'
+
+  function handleReveal(e: React.MouseEvent) {
+    e.stopPropagation()
+    setRevealed((v) => !v)
+  }
 
   return (
     <button
@@ -33,10 +42,6 @@ export default function PaymentCard({ card, isActive, onSelect }: PaymentCardPro
           : 'border-white/[0.07] opacity-70 hover:border-white/[0.12] hover:opacity-90',
         isFrozen && 'grayscale'
       )}
-      style={{
-        background: `linear-gradient(135deg, ${networkGradients[card.network].replace('from-', '').replace('to-', '').split(' ').join(', ')})`,
-        backgroundImage: `linear-gradient(135deg, var(--tw-gradient-stops))`,
-      }}
     >
       {/* Gradient bg */}
       <div className={cn('absolute inset-0 bg-gradient-to-br', networkGradients[card.network])} />
@@ -65,12 +70,26 @@ export default function PaymentCard({ card, isActive, onSelect }: PaymentCardPro
               </span>
             )}
           </div>
-          <NetworkLogo network={card.network} />
+          <div className="flex items-center gap-2">
+            {card.fullNumber && (
+              <button
+                onClick={handleReveal}
+                aria-label={revealed ? 'Hide card details' : 'Show card details'}
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.10] text-white/50 transition-all hover:bg-white/[0.18] hover:text-white"
+              >
+                {revealed ? <EyeClosedIcon /> : <EyeOpenIcon />}
+              </button>
+            )}
+            <NetworkLogo network={card.network} />
+          </div>
         </div>
 
         {/* Card number */}
-        <p className="mb-4 text-lg font-bold tracking-[0.2em] text-white">
-          •••• •••• •••• {card.last4}
+        <p
+          className="mb-4 text-lg font-bold tracking-[0.2em] text-white transition-all duration-200"
+          style={{ fontVariantNumeric: 'tabular-nums' }}
+        >
+          {revealed && card.fullNumber ? card.fullNumber : `•••• •••• •••• ${card.last4}`}
         </p>
 
         {/* Bottom row */}
@@ -82,7 +101,19 @@ export default function PaymentCard({ card, isActive, onSelect }: PaymentCardPro
             <p className="text-sm font-semibold text-white/70">{card.expiry}</p>
           </div>
 
-          {card.spendingLimit && (
+          {revealed && card.cvv ? (
+            <div className="text-right">
+              <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/30">
+                CVV
+              </p>
+              <p
+                className="text-sm font-semibold text-white/70"
+                style={{ fontVariantNumeric: 'tabular-nums' }}
+              >
+                {card.cvv}
+              </p>
+            </div>
+          ) : card.spendingLimit ? (
             <div className="text-right">
               <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/30">
                 Spent
@@ -95,7 +126,7 @@ export default function PaymentCard({ card, isActive, onSelect }: PaymentCardPro
                 <span className="text-white/30"> / ₦{(card.spendingLimit / 1000).toFixed(0)}K</span>
               </p>
             </div>
-          )}
+          ) : null}
         </div>
 
         {/* Spending bar */}
@@ -125,4 +156,43 @@ function NetworkLogo({ network }: { network: string }) {
     return <span className="text-sm font-extrabold italic tracking-wider text-white/70">VISA</span>
   }
   return <span className="text-xs font-extrabold tracking-widest text-white/60">VERVE</span>
+}
+
+function EyeOpenIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  )
+}
+
+function EyeClosedIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+      <line x1="1" y1="1" x2="23" y2="23" />
+    </svg>
+  )
 }

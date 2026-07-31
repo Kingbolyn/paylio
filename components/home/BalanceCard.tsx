@@ -229,7 +229,13 @@ export default function BalanceCard() {
               <div>
                 <p className="mb-1 text-[10px] font-medium leading-none text-white/50">Income</p>
                 <p className="text-sm font-semibold leading-none text-white">
-                  {visible ? formatCurrency(totalReceived, 'NGN', true) : '••••'}
+                  {visible
+                    ? formatCurrency(
+                        convertBalance(totalReceived, displayCurrency),
+                        displayCurrency,
+                        true
+                      )
+                    : '••••'}
                 </p>
               </div>
             </div>
@@ -243,7 +249,13 @@ export default function BalanceCard() {
               <div>
                 <p className="mb-1 text-[10px] font-medium leading-none text-white/50">Spent</p>
                 <p className="text-sm font-semibold leading-none text-white">
-                  {visible ? formatCurrency(totalSpent, 'NGN', true) : '••••'}
+                  {visible
+                    ? formatCurrency(
+                        convertBalance(totalSpent, displayCurrency),
+                        displayCurrency,
+                        true
+                      )
+                    : '••••'}
                 </p>
               </div>
             </div>

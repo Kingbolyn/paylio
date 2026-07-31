@@ -38,8 +38,9 @@ export default function SecurityPage() {
   const [editingName, setEditingName] = useState(false)
   const [nameInput, setNameInput] = useState(userName)
 
-  // Biometric scan state for demo
-  const [bioScan, setBioScan] = useState<'idle' | 'scanning'>('idle')
+  // Biometric scan state
+  const [bioScan, setBioScan] = useState<'idle' | 'scanning' | 'error'>('idle')
+  const [bioError, setBioError] = useState('')
 
   // Alert toggles (local — demo only)
   const [loginAlerts, setLoginAlerts] = useState(true)
@@ -88,17 +89,65 @@ export default function SecurityPage() {
     }
   }
 
-  /* ── Biometric sim ── */
-  function handleBiometricToggle() {
+  /* ── Biometric ── */
+  async function handleBiometricToggle() {
     if (biometricEnabled) {
       toggleBiometric()
       return
     }
+
+    setBioError('')
+
+    // Check platform authenticator availability
+    if (
+      !window.PublicKeyCredential ||
+      !(await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())
+    ) {
+      setBioError('No biometric sensor detected on this device.')
+      return
+    }
+
     setBioScan('scanning')
-    setTimeout(() => {
+    try {
+      const challenge = new Uint8Array(32)
+      crypto.getRandomValues(challenge)
+
+      await navigator.credentials.create({
+        publicKey: {
+          challenge,
+          rp: { name: 'Paylio', id: window.location.hostname },
+          user: {
+            id: new Uint8Array([
+              80, 97, 121, 108, 105, 111, 68, 101, 109, 111, 85, 115, 101, 114, 49, 0,
+            ]),
+            name: 'demo@paylio.app',
+            displayName: 'Paylio User',
+          },
+          pubKeyCredParams: [
+            { alg: -7, type: 'public-key' },
+            { alg: -257, type: 'public-key' },
+          ],
+          authenticatorSelection: {
+            authenticatorAttachment: 'platform',
+            userVerification: 'required',
+          },
+          timeout: 60000,
+        },
+      })
       toggleBiometric()
       setBioScan('idle')
-    }, 1500)
+    } catch (e) {
+      setBioScan('idle')
+      const name = (e as Error).name
+      if (name === 'NotAllowedError') {
+        setBioError('Biometric verification cancelled.')
+      } else if (name === 'NotSupportedError') {
+        setBioError('Biometrics not supported on this device.')
+      } else {
+        setBioError('Biometric setup failed — please try again.')
+      }
+      setTimeout(() => setBioError(''), 4000)
+    }
   }
 
   /* ── Name save ── */
@@ -209,8 +258,12 @@ export default function SecurityPage() {
             </div>
             <div className="flex-1">
               <p className="text-sm font-semibold text-white">Biometric Login</p>
-              <p className="text-xs text-white/40">
-                {bioScan === 'scanning' ? 'Scanning...' : 'Face ID or fingerprint to sign in'}
+              <p className={`text-xs ${bioError ? 'text-red-400' : 'text-white/40'}`}>
+                {bioError
+                  ? bioError
+                  : bioScan === 'scanning'
+                    ? 'Waiting for biometric...'
+                    : 'Face ID or fingerprint to sign in'}
               </p>
             </div>
             <button

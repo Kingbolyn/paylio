@@ -42,6 +42,8 @@ export interface Card {
   id: string
   label: string
   last4: string
+  fullNumber?: string
+  cvv?: string
   network: 'visa' | 'mastercard' | 'verve'
   expiry: string
   status: CardStatus

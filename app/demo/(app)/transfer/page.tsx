@@ -9,18 +9,21 @@ import {
   TransferSuccess,
 } from '@/components/transfer'
 import PinPad from '@/components/demo/PinPad'
-import { useDemoStore } from '@/lib/demo-store'
+import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
+import { getCurrencySymbol, formatCurrency } from '@/lib/utils'
 
 type Step = 'recipient' | 'amount' | 'confirm' | 'pin' | 'success'
 
 export default function TransferPage() {
-  const { pin, sendMoney, verifyPin } = useDemoStore()
+  const { pin, sendMoney, verifyPin, displayCurrency } = useDemoStore()
 
   const [step, setStep] = useState<Step>('recipient')
   const [recipient, setRecipient] = useState<Recipient | null>(null)
   const [amount, setAmount] = useState('')
   const [note, setNote] = useState('')
   const [pinError, setPinError] = useState('')
+
+  const sym = getCurrencySymbol(displayCurrency)
 
   function handleRecipientSelect(r: Recipient) {
     setRecipient(r)
@@ -34,7 +37,6 @@ export default function TransferPage() {
   }
 
   function handleConfirm() {
-    // Require PIN if one is set
     if (pin) {
       setStep('pin')
     } else {
@@ -54,7 +56,10 @@ export default function TransferPage() {
   function completeSend() {
     const numeric = parseFloat(amount) || 0
     if (recipient && numeric > 0) {
-      sendMoney(numeric, recipient.name, 'transfer')
+      // Always store amounts internally as NGN
+      const rate = CURRENCY_RATES[displayCurrency] ?? 1
+      const amountNGN = displayCurrency === 'NGN' ? numeric : numeric * rate
+      sendMoney(amountNGN, recipient.name, 'transfer')
     }
     setStep('success')
   }
@@ -94,7 +99,7 @@ export default function TransferPage() {
     return (
       <PinPad
         title="Confirm with PIN"
-        subtitle={`Sending ${amount ? `₦${parseFloat(amount).toLocaleString()}` : ''} to ${recipient?.name ?? ''}`}
+        subtitle={`Sending ${amount ? `${sym}${parseFloat(amount).toLocaleString()}` : ''} to ${recipient?.name ?? ''}`}
         onComplete={handlePinEntry}
         onCancel={() => setStep('confirm')}
         error={pinError}

@@ -2,7 +2,14 @@
 
 import { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react'
 import { mockTransactions, getTransactionsByDate } from '@/lib/data/transactions'
-import type { Transaction, TransactionCategory, SpendingInsight, SpendingCategory } from '@/types'
+import { mockCards } from '@/lib/data/cards'
+import type {
+  Transaction,
+  TransactionCategory,
+  SpendingInsight,
+  SpendingCategory,
+  Card,
+} from '@/types'
 
 // ── Category metadata ──────────────────────────────────────────
 const CAT_META: Record<string, { label: string; color: string }> = {
@@ -55,6 +62,7 @@ interface DemoState {
   userName: string
   balance: number
   transactions: Transaction[]
+  cards: Card[]
   pin: string | null
   biometricEnabled: boolean
   sessionUnlocked: boolean
@@ -70,6 +78,7 @@ type Action =
   | { type: 'TOGGLE_BIOMETRIC' }
   | { type: 'UNLOCK_SESSION' }
   | { type: 'SET_CURRENCY'; currency: SupportedCurrency }
+  | { type: 'SET_CARD_LIMIT'; cardId: string; limit: number }
   | { type: 'HYDRATE'; partial: Partial<DemoState> }
 
 export type SupportedCurrency = 'NGN' | 'USD' | 'GBP' | 'EUR'
@@ -99,6 +108,7 @@ const INITIAL: DemoState = {
   userName: '',
   balance: INITIAL_BALANCE,
   transactions: mockTransactions,
+  cards: mockCards,
   pin: null,
   biometricEnabled: false,
   sessionUnlocked: false,
@@ -165,6 +175,16 @@ function reducer(state: DemoState, action: Action): DemoState {
     case 'SET_CURRENCY':
       return { ...state, displayCurrency: action.currency }
 
+    case 'SET_CARD_LIMIT':
+      return {
+        ...state,
+        cards: state.cards.map((c) =>
+          c.id === action.cardId
+            ? { ...c, spendingLimit: action.limit, spendingUsed: c.spendingUsed ?? 0 }
+            : c
+        ),
+      }
+
     case 'HYDRATE':
       return { ...state, ...action.partial }
 
@@ -185,6 +205,7 @@ export interface DemoStore extends DemoState {
   toggleBiometric: () => void
   unlockSession: () => void
   setCurrency: (currency: SupportedCurrency) => void
+  setCardLimit: (cardId: string, limit: number) => void
   groupedTransactions: [string, Transaction[]][]
 }
 
@@ -212,10 +233,12 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           userName: state.userName,
           pin: state.pin,
           biometricEnabled: state.biometricEnabled,
+          displayCurrency: state.displayCurrency,
+          cards: state.cards,
         })
       )
     } catch {}
-  }, [state.userName, state.pin, state.biometricEnabled])
+  }, [state.userName, state.pin, state.biometricEnabled, state.displayCurrency, state.cards])
 
   const store: DemoStore = {
     ...state,
@@ -230,6 +253,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     toggleBiometric: () => dispatch({ type: 'TOGGLE_BIOMETRIC' }),
     unlockSession: () => dispatch({ type: 'UNLOCK_SESSION' }),
     setCurrency: (currency) => dispatch({ type: 'SET_CURRENCY', currency }),
+    setCardLimit: (cardId, limit) => dispatch({ type: 'SET_CARD_LIMIT', cardId, limit }),
     groupedTransactions: getTransactionsByDate(state.transactions),
   }
 

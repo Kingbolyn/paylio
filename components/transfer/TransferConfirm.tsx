@@ -1,6 +1,7 @@
 import { Recipient } from '@/types'
 import { Avatar, Button, Card } from '@/components/ui'
 import { formatCurrency, maskAccountNumber } from '@/lib/utils'
+import { useDemoStore } from '@/lib/demo-store'
 
 interface TransferConfirmProps {
   recipient: Recipient
@@ -17,6 +18,7 @@ export default function TransferConfirm({
   onConfirm,
   onBack,
 }: TransferConfirmProps) {
+  const { displayCurrency } = useDemoStore()
   const numeric = parseFloat(amount) || 0
 
   return (
@@ -46,7 +48,7 @@ export default function TransferConfirm({
               letterSpacing: '-0.04em',
             }}
           >
-            {formatCurrency(numeric, 'NGN')}
+            {formatCurrency(numeric, displayCurrency)}
           </span>
         </Card>
 

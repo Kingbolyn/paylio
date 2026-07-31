@@ -3,11 +3,12 @@
 import { useState } from 'react'
 import { PageShell } from '@/components/layout'
 import { PaymentCard, CardActions } from '@/components/cards'
-import { mockCards } from '@/lib/data'
+import { useDemoStore } from '@/lib/demo-store'
 
 export default function CardsPage() {
-  const [activeId, setActiveId] = useState(mockCards[0]!.id)
-  const activeCard = mockCards.find((c) => c.id === activeId) ?? mockCards[0]!
+  const { cards } = useDemoStore()
+  const [activeId, setActiveId] = useState(cards[0]!.id)
+  const activeCard = cards.find((c) => c.id === activeId) ?? cards[0]!
 
   return (
     <PageShell>
@@ -18,7 +19,7 @@ export default function CardsPage() {
         </div>
 
         <div className="flex flex-col gap-3 px-5">
-          {mockCards.map((card) => (
+          {cards.map((card) => (
             <PaymentCard
               key={card.id}
               card={card}

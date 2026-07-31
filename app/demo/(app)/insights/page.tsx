@@ -8,16 +8,23 @@ import {
   SpendingDonut,
   CategoryBreakdown,
 } from '@/components/insights'
-import { useDemoStore } from '@/lib/demo-store'
-import { computeInsights } from '@/lib/demo-store'
+import { useDemoStore, computeInsights, CURRENCY_RATES } from '@/lib/demo-store'
 
 type Period = 'week' | 'month' | 'year'
 
 export default function InsightsPage() {
-  const { transactions } = useDemoStore()
+  const { transactions, displayCurrency } = useDemoStore()
   const [period, setPeriod] = useState<Period>('month')
 
-  const insight = computeInsights(transactions, period)
+  const raw = computeInsights(transactions, period)
+
+  const rate: number = CURRENCY_RATES[displayCurrency] ?? 1
+  const insight = {
+    ...raw,
+    totalSpent: raw.totalSpent / rate,
+    totalReceived: raw.totalReceived / rate,
+    categories: raw.categories.map((c) => ({ ...c, amount: c.amount / rate })),
+  }
 
   return (
     <PageShell>
@@ -26,17 +33,18 @@ export default function InsightsPage() {
           <h1 className="text-xl font-bold text-white">Spending Insights</h1>
           <PeriodSelector active={period} onChange={setPeriod} />
         </div>
-        <InsightsSummary insight={insight} />
+        <InsightsSummary insight={insight} currency={displayCurrency} />
         <SpendingDonut
           key={period}
           categories={insight.categories}
           totalSpent={insight.totalSpent}
+          currency={displayCurrency}
         />
         <div>
           <p className="mb-1 px-1 text-xs font-semibold uppercase tracking-[0.07em] text-white/35">
             Breakdown
           </p>
-          <CategoryBreakdown categories={insight.categories} />
+          <CategoryBreakdown categories={insight.categories} currency={displayCurrency} />
         </div>
       </div>
     </PageShell>

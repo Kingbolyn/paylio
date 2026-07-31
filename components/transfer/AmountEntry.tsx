@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { Recipient } from '@/types'
 import { Avatar, Button } from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { cn, getCurrencySymbol } from '@/lib/utils'
+import { useDemoStore } from '@/lib/demo-store'
 
 interface AmountEntryProps {
   recipient: Recipient
@@ -13,13 +14,13 @@ interface AmountEntryProps {
 
 const MAX_DIGITS = 9
 
-function formatDisplay(raw: string): string {
-  if (!raw || raw === '0') return '₦0'
+function formatDisplay(raw: string, sym: string): string {
+  if (!raw || raw === '0') return `${sym}0`
   const [intPart, decPart] = raw.split('.')
   const num = parseInt(intPart || '0', 10)
   const formatted = num.toLocaleString('en-NG')
-  if (decPart !== undefined) return `₦${formatted}.${decPart}`
-  return `₦${formatted}`
+  if (decPart !== undefined) return `${sym}${formatted}.${decPart}`
+  return `${sym}${formatted}`
 }
 
 function getDisplaySize(raw: string): string {
@@ -30,6 +31,8 @@ function getDisplaySize(raw: string): string {
 }
 
 export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntryProps) {
+  const { displayCurrency } = useDemoStore()
+  const sym = getCurrencySymbol(displayCurrency)
   const [raw, setRaw] = useState('0')
   const [note, setNote] = useState('')
   const [showNote, setShowNote] = useState(false)
@@ -94,7 +97,7 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
             letterSpacing: '-0.04em',
           }}
         >
-          {formatDisplay(raw)}
+          {formatDisplay(raw, sym)}
         </div>
 
         <div className="mx-auto mt-1 h-[2px] w-16 rounded-full bg-teal/60" />
