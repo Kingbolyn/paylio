@@ -159,10 +159,10 @@ export default function AboutPage() {
             <p className="text-sm leading-relaxed text-white/40">
               Paylio is a portfolio concept built by{' '}
               <Link
-                href="https://kingbolyn.github.io"
+                href="https://apexcodestudio.com.ng"
                 className="text-teal/70 transition-colors hover:text-teal"
               >
-                Apex Code
+                Apex Code Studio
               </Link>
               . It demonstrates product thinking, design execution, and full-stack engineering. It
               does not process real transactions or hold real funds.

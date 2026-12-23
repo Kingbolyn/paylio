@@ -36,7 +36,7 @@ const channels = [
   },
   {
     label: 'Portfolio and press',
-    value: 'studio@apexcode.dev',
+    value: 'hello@apexcodestudio.store',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
         <path
@@ -71,7 +71,7 @@ export default function ContactPage() {
               </h1>
               <p className="mb-10 text-lg leading-relaxed text-white/50">
                 Whether you have a product question, a developer integration issue, or you want to
-                talk about what Apex Code can build for you.
+                talk about what Apex Code Studio can build for you.
               </p>
               <div className="space-y-4">
                 {channels.map((ch) => (
