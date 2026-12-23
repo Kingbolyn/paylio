@@ -3,7 +3,8 @@
 import { useState } from 'react'
 import { Recipient } from '@/types'
 import { Input } from '@/components/ui'
-import { mockRecipients, recentRecipients } from '@/lib/data'
+import { mockRecipients } from '@/lib/data'
+import { useDemoStore } from '@/lib/demo-store'
 import RecipientCard from './RecipientCard'
 
 interface RecipientSearchProps {
@@ -17,6 +18,7 @@ const NIGERIAN_BANKS = [
   'First Bank',
   'GTBank',
   'Kuda Bank',
+  'Moniepoint',
   'OPay',
   'PalmPay',
   'Polaris Bank',
@@ -29,7 +31,45 @@ const NIGERIAN_BANKS = [
   'Zenith Bank',
 ]
 
+const US_BANKS = [
+  'Bank of America',
+  'Chase Bank',
+  'Citibank',
+  'Goldman Sachs',
+  'TD Bank',
+  'US Bank',
+  'Wells Fargo',
+]
+
+const UK_BANKS = [
+  'Barclays',
+  'HSBC UK',
+  'Lloyds Bank',
+  'Monzo',
+  'NatWest',
+  'Revolut',
+  'Starling Bank',
+]
+
+const EU_BANKS = [
+  'BNP Paribas',
+  'Deutsche Bank',
+  'ING Bank',
+  'N26',
+  'Revolut EU',
+  'Santander EU',
+  'Société Générale',
+]
+
+const ALL_BANKS = [
+  { group: 'Nigeria', banks: NIGERIAN_BANKS },
+  { group: 'United States', banks: US_BANKS },
+  { group: 'United Kingdom', banks: UK_BANKS },
+  { group: 'Europe', banks: EU_BANKS },
+]
+
 export default function RecipientSearch({ onSelect, onBack }: RecipientSearchProps) {
+  const { recentRecipients } = useDemoStore()
   const [query, setQuery] = useState('')
   const [showNewForm, setShowNewForm] = useState(false)
   const [newName, setNewName] = useState('')
@@ -37,6 +77,8 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
   const [newAccount, setNewAccount] = useState('')
   const [bankQuery, setBankQuery] = useState('')
   const [showBankList, setShowBankList] = useState(false)
+
+  const allBankNames = ALL_BANKS.flatMap((g) => g.banks)
 
   const filtered = query.trim()
     ? mockRecipients.filter(
@@ -46,9 +88,12 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
       )
     : mockRecipients
 
-  const filteredBanks = bankQuery.trim()
-    ? NIGERIAN_BANKS.filter((b) => b.toLowerCase().includes(bankQuery.toLowerCase()))
-    : NIGERIAN_BANKS
+  const filteredGroups = ALL_BANKS.map((g) => ({
+    ...g,
+    banks: bankQuery.trim()
+      ? g.banks.filter((b) => b.toLowerCase().includes(bankQuery.toLowerCase()))
+      : g.banks,
+  })).filter((g) => g.banks.length > 0)
 
   function handleNewRecipient() {
     if (!newName.trim() || !newBank || !newAccount.trim()) return
@@ -127,22 +172,29 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
                       autoFocus
                     />
                   </div>
-                  <div className="max-h-52 overflow-y-auto">
-                    {filteredBanks.map((bank) => (
-                      <button
-                        key={bank}
-                        type="button"
-                        onClick={() => {
-                          setNewBank(bank)
-                          setBankQuery('')
-                          setShowBankList(false)
-                        }}
-                        className="flex w-full items-center px-4 py-3 text-left text-sm text-white/80 transition-colors hover:bg-white/[0.06]"
-                      >
-                        {bank}
-                      </button>
+                  <div className="max-h-64 overflow-y-auto">
+                    {filteredGroups.map((g) => (
+                      <div key={g.group}>
+                        <p className="px-4 pb-1 pt-2.5 text-[10px] font-bold uppercase tracking-widest text-white/30">
+                          {g.group}
+                        </p>
+                        {g.banks.map((bank) => (
+                          <button
+                            key={bank}
+                            type="button"
+                            onClick={() => {
+                              setNewBank(bank)
+                              setBankQuery('')
+                              setShowBankList(false)
+                            }}
+                            className="flex w-full items-center px-4 py-2.5 text-left text-sm text-white/80 transition-colors hover:bg-white/[0.06]"
+                          >
+                            {bank}
+                          </button>
+                        ))}
+                      </div>
                     ))}
-                    {filteredBanks.length === 0 && (
+                    {filteredGroups.length === 0 && (
                       <p className="px-4 py-3 text-sm text-white/30">No banks match</p>
                     )}
                   </div>
@@ -247,7 +299,7 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
           )}
         </div>
 
-        {/* New recipient entry point — always visible when not searching */}
+        {/* New recipient entry point */}
         {!query && (
           <div className="px-5 pb-28 pt-2">
             <button
@@ -268,16 +320,7 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
 
 function BackIcon() {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="15 18 9 12 15 6" />
     </svg>
   )
@@ -285,16 +328,7 @@ function BackIcon() {
 
 function SearchIcon() {
   return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="11" cy="11" r="8" />
       <line x1="21" y1="21" x2="16.65" y2="16.65" />
     </svg>
@@ -303,15 +337,7 @@ function SearchIcon() {
 
 function PlusIcon() {
   return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-    >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
       <line x1="12" y1="5" x2="12" y2="19" />
       <line x1="5" y1="12" x2="19" y2="12" />
     </svg>
@@ -321,14 +347,7 @@ function PlusIcon() {
 function ChevronIcon({ open }: { open: boolean }) {
   return (
     <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
       className={`text-white/40 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
     >
       <polyline points="6 9 12 15 18 9" />

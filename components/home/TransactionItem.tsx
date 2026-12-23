@@ -1,15 +1,23 @@
 import { Transaction, TransactionCategory } from '@/types'
 import { formatCurrency, formatTime, getCategoryColor } from '@/lib/utils'
 import { cn } from '@/lib/utils'
+import type { SupportedCurrency } from '@/lib/demo-store'
 
 interface TransactionItemProps {
   transaction: Transaction
+  displayCurrency?: SupportedCurrency
+  rate?: number
 }
 
-export default function TransactionItem({ transaction }: TransactionItemProps) {
+export default function TransactionItem({
+  transaction,
+  displayCurrency = 'NGN',
+  rate = 1,
+}: TransactionItemProps) {
   const isCredit = transaction.type === 'credit'
   const isPending = transaction.status === 'pending'
   const color = getCategoryColor(transaction.category)
+  const displayAmount = transaction.amount / rate
 
   return (
     <div className="flex items-center gap-3.5 px-5 py-3.5 hover:bg-white/[0.03] transition-colors duration-100 active:bg-white/[0.05]">
@@ -54,7 +62,7 @@ export default function TransactionItem({ transaction }: TransactionItemProps) {
           style={{ fontVariantNumeric: 'tabular-nums', fontFeatureSettings: '"tnum" 1' }}
         >
           {isCredit ? '+' : '-'}
-          {formatCurrency(transaction.amount, transaction.currency)}
+          {formatCurrency(displayAmount, displayCurrency)}
         </span>
       </div>
     </div>

@@ -3,12 +3,14 @@
 import { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react'
 import { mockTransactions, getTransactionsByDate } from '@/lib/data/transactions'
 import { mockCards } from '@/lib/data/cards'
+import { recentRecipients as defaultRecentRecipients } from '@/lib/data/recipients'
 import type {
   Transaction,
   TransactionCategory,
   SpendingInsight,
   SpendingCategory,
   Card,
+  Recipient,
 } from '@/types'
 
 // ── Category metadata ──────────────────────────────────────────
@@ -63,6 +65,7 @@ interface DemoState {
   balance: number
   transactions: Transaction[]
   cards: Card[]
+  recentRecipients: Recipient[]
   pin: string | null
   biometricEnabled: boolean
   sessionUnlocked: boolean
@@ -79,6 +82,7 @@ type Action =
   | { type: 'UNLOCK_SESSION' }
   | { type: 'SET_CURRENCY'; currency: SupportedCurrency }
   | { type: 'SET_CARD_LIMIT'; cardId: string; limit: number }
+  | { type: 'ADD_RECENT_RECIPIENT'; recipient: Recipient }
   | { type: 'HYDRATE'; partial: Partial<DemoState> }
 
 export type SupportedCurrency = 'NGN' | 'USD' | 'GBP' | 'EUR'
@@ -109,6 +113,7 @@ const INITIAL: DemoState = {
   balance: INITIAL_BALANCE,
   transactions: mockTransactions,
   cards: mockCards,
+  recentRecipients: defaultRecentRecipients,
   pin: null,
   biometricEnabled: false,
   sessionUnlocked: false,
@@ -185,6 +190,14 @@ function reducer(state: DemoState, action: Action): DemoState {
         ),
       }
 
+    case 'ADD_RECENT_RECIPIENT': {
+      const exists = state.recentRecipients.some((r) => r.id === action.recipient.id)
+      const updated = exists
+        ? state.recentRecipients
+        : [action.recipient, ...state.recentRecipients].slice(0, 10)
+      return { ...state, recentRecipients: updated }
+    }
+
     case 'HYDRATE':
       return { ...state, ...action.partial }
 
@@ -206,6 +219,7 @@ export interface DemoStore extends DemoState {
   unlockSession: () => void
   setCurrency: (currency: SupportedCurrency) => void
   setCardLimit: (cardId: string, limit: number) => void
+  addRecentRecipient: (recipient: Recipient) => void
   groupedTransactions: [string, Transaction[]][]
 }
 
@@ -234,7 +248,6 @@ export function DemoProvider({ children }: { children: ReactNode }) {
           pin: state.pin,
           biometricEnabled: state.biometricEnabled,
           displayCurrency: state.displayCurrency,
-          cards: state.cards,
         })
       )
     } catch {}
@@ -254,6 +267,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     unlockSession: () => dispatch({ type: 'UNLOCK_SESSION' }),
     setCurrency: (currency) => dispatch({ type: 'SET_CURRENCY', currency }),
     setCardLimit: (cardId, limit) => dispatch({ type: 'SET_CARD_LIMIT', cardId, limit }),
+    addRecentRecipient: (recipient) => dispatch({ type: 'ADD_RECENT_RECIPIENT', recipient }),
     groupedTransactions: getTransactionsByDate(state.transactions),
   }
 

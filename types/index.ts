@@ -37,6 +37,14 @@ export interface Account {
 
 // ─── Card ─────────────────────────────────────────────────────
 export type CardStatus = 'active' | 'frozen' | 'expired'
+export type CardTheme =
+  | 'apex-navy'
+  | 'apex-midnight'
+  | 'apex-slate'
+  | 'apex-dollar'
+  | 'apex-sterling'
+  | 'apex-euro'
+  | 'apex-revolut'
 
 export interface Card {
   id: string
@@ -50,6 +58,8 @@ export interface Card {
   spendingLimit?: number
   spendingUsed?: number
   isVirtual: boolean
+  currency?: string
+  theme?: CardTheme
 }
 
 // ─── Contact / Recipient ──────────────────────────────────────

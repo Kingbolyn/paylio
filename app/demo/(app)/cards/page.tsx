@@ -33,7 +33,7 @@ export default function CardsPage() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.07em] text-white/50">
             Card Actions
           </p>
-          <CardActions card={activeCard} />
+          <CardActions key={activeCard.id} card={activeCard} />
         </div>
 
         <div className="px-5">

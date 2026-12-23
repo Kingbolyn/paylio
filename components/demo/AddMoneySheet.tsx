@@ -1,30 +1,71 @@
 'use client'
 
 import { useState } from 'react'
-import { useDemoStore } from '@/lib/demo-store'
+import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
+import { getCurrencySymbol } from '@/lib/utils'
 
-const PRESETS = [
-  { label: '₦50K', amount: 50_000 },
-  { label: '₦100K', amount: 100_000 },
-  { label: '₦250K', amount: 250_000 },
-  { label: '₦500K', amount: 500_000 },
-  { label: '₦1M', amount: 1_000_000 },
-  { label: '₦5M', amount: 5_000_000 },
-  { label: '₦10M', amount: 10_000_000 },
-  { label: '₦50M', amount: 50_000_000 },
-]
+const PRESETS: Record<string, { label: string; amount: number }[]> = {
+  NGN: [
+    { label: '₦50K', amount: 50_000 },
+    { label: '₦100K', amount: 100_000 },
+    { label: '₦250K', amount: 250_000 },
+    { label: '₦500K', amount: 500_000 },
+    { label: '₦1M', amount: 1_000_000 },
+    { label: '₦5M', amount: 5_000_000 },
+    { label: '₦10M', amount: 10_000_000 },
+    { label: '₦50M', amount: 50_000_000 },
+  ],
+  USD: [
+    { label: '$50', amount: 50 },
+    { label: '$100', amount: 100 },
+    { label: '$250', amount: 250 },
+    { label: '$500', amount: 500 },
+    { label: '$1K', amount: 1_000 },
+    { label: '$5K', amount: 5_000 },
+    { label: '$10K', amount: 10_000 },
+    { label: '$25K', amount: 25_000 },
+  ],
+  GBP: [
+    { label: '£50', amount: 50 },
+    { label: '£100', amount: 100 },
+    { label: '£250', amount: 250 },
+    { label: '£500', amount: 500 },
+    { label: '£1K', amount: 1_000 },
+    { label: '£5K', amount: 5_000 },
+    { label: '£10K', amount: 10_000 },
+    { label: '£25K', amount: 25_000 },
+  ],
+  EUR: [
+    { label: '€50', amount: 50 },
+    { label: '€100', amount: 100 },
+    { label: '€250', amount: 250 },
+    { label: '€500', amount: 500 },
+    { label: '€1K', amount: 1_000 },
+    { label: '€5K', amount: 5_000 },
+    { label: '€10K', amount: 10_000 },
+    { label: '€25K', amount: 25_000 },
+  ],
+}
 
 interface AddMoneySheetProps {
   onClose: () => void
 }
 
 export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
-  const { addMoney } = useDemoStore()
+  const { addMoney, displayCurrency } = useDemoStore()
   const [custom, setCustom] = useState('')
   const [error, setError] = useState('')
 
+  const sym = getCurrencySymbol(displayCurrency)
+  const rate = CURRENCY_RATES[displayCurrency] ?? 1
+  const presets = PRESETS[displayCurrency] ?? PRESETS['NGN']!
+
+  function toNGN(amount: number): number {
+    return displayCurrency === 'NGN' ? amount : amount * rate
+  }
+
   function handle(amount: number) {
-    addMoney(amount)
+    addMoney(toNGN(amount))
     onClose()
   }
 
@@ -63,7 +104,7 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
 
         {/* Presets — 4 cols */}
         <div className="mb-4 grid grid-cols-4 gap-2">
-          {PRESETS.map(({ label, amount }) => (
+          {presets.map(({ label, amount }) => (
             <button
               key={label}
               onClick={() => handle(amount)}
@@ -83,7 +124,7 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
           <div className="flex gap-2">
             <div className="relative flex-1">
               <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-white/40">
-                ₦
+                {sym}
               </span>
               <input
                 type="text"

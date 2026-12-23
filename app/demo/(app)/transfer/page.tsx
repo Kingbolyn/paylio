@@ -15,7 +15,7 @@ import { getCurrencySymbol, formatCurrency } from '@/lib/utils'
 type Step = 'recipient' | 'amount' | 'confirm' | 'pin' | 'success'
 
 export default function TransferPage() {
-  const { pin, sendMoney, verifyPin, displayCurrency } = useDemoStore()
+  const { pin, sendMoney, verifyPin, displayCurrency, addRecentRecipient } = useDemoStore()
 
   const [step, setStep] = useState<Step>('recipient')
   const [recipient, setRecipient] = useState<Recipient | null>(null)
@@ -56,10 +56,10 @@ export default function TransferPage() {
   function completeSend() {
     const numeric = parseFloat(amount) || 0
     if (recipient && numeric > 0) {
-      // Always store amounts internally as NGN
       const rate = CURRENCY_RATES[displayCurrency] ?? 1
       const amountNGN = displayCurrency === 'NGN' ? numeric : numeric * rate
       sendMoney(amountNGN, recipient.name, 'transfer')
+      addRecentRecipient(recipient)
     }
     setStep('success')
   }
