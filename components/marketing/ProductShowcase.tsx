@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import MockIcon, { type MockIconName } from './MockIcon'
 
 const bullets = [
   'Instant Transfers — Any Nigerian bank, under ten seconds.',
@@ -10,7 +11,7 @@ const bullets = [
 
 export default function ProductShowcase() {
   return (
-    <section className="overflow-hidden py-24 lg:py-32">
+    <section className="overflow-hidden py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* Dual phone mockup */}
@@ -158,17 +159,21 @@ export default function ProductShowcase() {
                     </div>
                   </div>
                   <p className="mb-2 text-[8px] font-bold text-white">Recent Transactions</p>
-                  {[
-                    { n: 'Netflix', a: '-₦4,500', c: '#EF4444' },
-                    { n: 'Salary', a: '+₦450K', c: '#14B8A6' },
-                    { n: 'Shoprite', a: '-₦12.5K', c: '#EF4444' },
-                  ].map((t) => (
+                  {(
+                    [
+                      { n: 'Netflix', a: '-₦4,500', c: '#EF4444', icon: 'subscription' },
+                      { n: 'Salary', a: '+₦450K', c: '#14B8A6', icon: 'income' },
+                      { n: 'Shoprite', a: '-₦12.5K', c: '#EF4444', icon: 'shopping' },
+                    ] satisfies { n: string; a: string; c: string; icon: MockIconName }[]
+                  ).map((t) => (
                     <div
                       key={t.n}
                       className="flex items-center justify-between border-b border-white/[0.05] py-1.5"
                     >
                       <div className="flex items-center gap-2">
-                        <div className="h-5 w-5 rounded-lg bg-white/[0.06]" />
+                        <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-white/[0.06]">
+                          <MockIcon name={t.icon} color="#CBD5E1" size={9} />
+                        </div>
                         <p className="text-[7px] text-white/70">{t.n}</p>
                       </div>
                       <p

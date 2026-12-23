@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 export default function CtaBanner() {
   return (
-    <section className="py-24 lg:py-32">
+    <section className="py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl px-8 py-16 text-center lg:rounded-[40px] lg:py-24">
           {/* Animated aurora background */}

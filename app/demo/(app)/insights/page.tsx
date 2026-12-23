@@ -28,7 +28,7 @@ export default function InsightsPage() {
 
   return (
     <PageShell>
-      <div className="flex flex-col gap-5 px-5 pb-6 pt-2 lg:max-w-2xl">
+      <div className="flex flex-col gap-5 px-5 pb-6 pt-2">
         <div className="flex items-center justify-between">
           <h1 className="text-xl font-bold text-white">Spending Insights</h1>
           <PeriodSelector active={period} onChange={setPeriod} />

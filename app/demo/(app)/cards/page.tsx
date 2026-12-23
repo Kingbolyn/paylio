@@ -18,7 +18,7 @@ export default function CardsPage() {
           <p className="mt-1 text-sm text-white/55">Manage your linked cards</p>
         </div>
 
-        <div className="flex flex-col gap-3 px-5">
+        <div className="flex flex-col gap-3 px-5 lg:grid lg:grid-cols-2">
           {cards.map((card) => (
             <PaymentCard
               key={card.id}

@@ -27,7 +27,7 @@ function Inner({ children }: { children: ReactNode }) {
           >
             Skip to main content
           </a>
-          {children}
+          <div className="flex w-full flex-1 flex-col lg:mx-auto lg:max-w-4xl">{children}</div>
           {/* Bottom nav hidden on desktop — sidebar handles it */}
           <div className="lg:hidden">
             <BottomNav />

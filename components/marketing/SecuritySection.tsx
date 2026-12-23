@@ -30,7 +30,7 @@ const features = [
 
 export default function SecuritySection() {
   return (
-    <section className="relative overflow-hidden py-24 lg:py-32">
+    <section className="relative overflow-hidden py-16 lg:py-20">
       <div
         className="pointer-events-none absolute inset-0"
         style={{

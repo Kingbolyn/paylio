@@ -10,7 +10,7 @@ export default function QuickActions() {
 
   return (
     <>
-      <div className="flex items-center justify-between px-1">
+      <div className="flex items-center justify-between px-1 lg:justify-start lg:gap-12">
         <ActionLink
           label="Send"
           href="/demo/transfer"

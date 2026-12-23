@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
+import MockIcon, { type MockIconName } from './MockIcon'
 
 const GlobeSVG = dynamic(() => import('./GlobeSVG'), { ssr: false, loading: () => null })
 
@@ -90,7 +91,7 @@ export default function HeroSection() {
               style={{ color: 'rgba(255,255,255,0.5)' }}
             >
               Instant transfers to any Nigerian bank. Spending analytics that actually make sense.
-              Card controls you can audit. Built for the way money moves in 2025.
+              Card controls you can audit. Built for the way money moves now.
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -126,26 +127,9 @@ export default function HeroSection() {
               </Link>
             </div>
 
-            <div className="flex items-center gap-3 pt-1">
-              <div className="flex -space-x-2">
-                {(['#14B8A6', '#A78BFA', '#D946EF', '#60A5FA'] as const).map((c, i) => (
-                  <div
-                    key={i}
-                    className="h-7 w-7 rounded-full border-2"
-                    style={{
-                      background: `radial-gradient(circle at 35% 35%, ${c}dd, ${c}55)`,
-                      borderColor: '#08091A',
-                    }}
-                  />
-                ))}
-              </div>
-              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                <span className="font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                  10,000+
-                </span>{' '}
-                already using Paylio
-              </p>
-            </div>
+            <p className="pt-1 text-sm" style={{ color: 'rgba(255,255,255,0.55)' }}>
+              Sample account, sample money. Try every screen.
+            </p>
           </div>
 
           {/* Phone */}
@@ -291,14 +275,31 @@ function PhoneMockup() {
 
           {/* Quick actions */}
           <div className="mb-4 grid grid-cols-4 gap-2">
-            {[
-              { label: 'Send', bg: 'rgba(20,184,166,0.12)' },
-              { label: 'Receive', bg: 'rgba(124,58,237,0.12)' },
-              { label: 'Top Up', bg: 'rgba(217,70,239,0.1)' },
-              { label: 'History', bg: 'rgba(255,255,255,0.06)' },
-            ].map((a) => (
+            {(
+              [
+                { label: 'Send', bg: 'rgba(20,184,166,0.12)', icon: 'send', color: '#2DD4BF' },
+                {
+                  label: 'Receive',
+                  bg: 'rgba(124,58,237,0.12)',
+                  icon: 'receive',
+                  color: '#A78BFA',
+                },
+                { label: 'Top Up', bg: 'rgba(217,70,239,0.1)', icon: 'topup', color: '#E879F9' },
+                {
+                  label: 'History',
+                  bg: 'rgba(255,255,255,0.06)',
+                  icon: 'history',
+                  color: '#CBD5E1',
+                },
+              ] satisfies { label: string; bg: string; icon: MockIconName; color: string }[]
+            ).map((a) => (
               <div key={a.label} className="flex flex-col items-center gap-1">
-                <div className="h-10 w-10 rounded-xl" style={{ background: a.bg }} />
+                <div
+                  className="flex h-10 w-10 items-center justify-center rounded-xl"
+                  style={{ background: a.bg }}
+                >
+                  <MockIcon name={a.icon} color={a.color} size={16} />
+                </div>
                 <p className="text-[8px] font-semibold" style={{ color: 'rgba(255,255,255,0.4)' }}>
                   {a.label}
                 </p>
@@ -313,11 +314,31 @@ function PhoneMockup() {
               See all
             </p>
           </div>
-          {[
-            { name: 'Bolt', time: '8:14 AM', amount: '-₦2,800', color: '#EF4444' },
-            { name: 'Salary', time: 'Yesterday', amount: '+₦450K', color: '#14B8A6' },
-            { name: 'Shoprite', time: '2 days ago', amount: '-₦12,500', color: '#EF4444' },
-          ].map((t) => (
+          {(
+            [
+              { name: 'Bolt', time: '8:14 AM', amount: '-₦2,800', color: '#EF4444', icon: 'ride' },
+              {
+                name: 'Salary',
+                time: 'Yesterday',
+                amount: '+₦450K',
+                color: '#14B8A6',
+                icon: 'income',
+              },
+              {
+                name: 'Shoprite',
+                time: '2 days ago',
+                amount: '-₦12,500',
+                color: '#EF4444',
+                icon: 'shopping',
+              },
+            ] satisfies {
+              name: string
+              time: string
+              amount: string
+              color: string
+              icon: MockIconName
+            }[]
+          ).map((t) => (
             <div
               key={t.name}
               className="flex items-center justify-between border-b py-2"
@@ -325,9 +346,11 @@ function PhoneMockup() {
             >
               <div className="flex items-center gap-2">
                 <div
-                  className="h-7 w-7 rounded-xl"
+                  className="flex h-7 w-7 items-center justify-center rounded-xl"
                   style={{ background: 'rgba(255,255,255,0.06)' }}
-                />
+                >
+                  <MockIcon name={t.icon} color="#CBD5E1" size={12} />
+                </div>
                 <div>
                   <p className="text-[9px] font-semibold text-white">{t.name}</p>
                   <p className="text-[7px]" style={{ color: 'rgba(255,255,255,0.35)' }}>

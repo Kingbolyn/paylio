@@ -1,8 +1,8 @@
 const stats = [
-  { value: '10K+', label: 'People using Paylio', color: '#2DD4BF' },
-  { value: '₦20B+', label: 'Processed to date', color: '#A78BFA' },
-  { value: '<10s', label: 'Transfer time', color: '#E879F9' },
-  { value: '98.6%', label: 'Success rate', color: '#60A5FA' },
+  { value: '5', label: 'Working demo screens', color: '#2DD4BF' },
+  { value: '7', label: 'Sample cards to manage', color: '#A78BFA' },
+  { value: '4', label: 'Currencies to switch between', color: '#E879F9' },
+  { value: '₦0', label: 'Real money involved', color: '#60A5FA' },
 ]
 
 export default function StatsStrip() {

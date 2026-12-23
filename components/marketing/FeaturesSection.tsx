@@ -3,7 +3,7 @@ import { Landmark, ArrowLeftRight, BarChart3, ShieldCheck } from 'lucide-react'
 
 export default function FeaturesSection() {
   return (
-    <section className="py-24 lg:py-32">
+    <section className="py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mx-auto mb-14 max-w-xl text-center">
           <p

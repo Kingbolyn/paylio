@@ -193,7 +193,7 @@ export default function SecurityPage() {
 
   return (
     <PageShell>
-      <div className="flex flex-col gap-1 pb-6 pt-2 lg:max-w-xl">
+      <div className="flex flex-col gap-1 pb-6 pt-2">
         {/* Header */}
         <div className="mb-4 px-5">
           <h1 className="text-xl font-bold text-white">Security</h1>
