@@ -125,7 +125,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 sm:flex-row">
           <p className="text-xs text-white/25">
-            &copy; 2026 Paylio by ApexCode. All rights reserved.
+            &copy; 2026 Paylio by Apex Code Studio. All rights reserved.
           </p>
           <p className="text-xs text-white/20">
             Paylio is a portfolio concept and does not offer real financial services.

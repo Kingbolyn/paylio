@@ -171,7 +171,7 @@ export default async function Image() {
               display: 'flex',
             }}
           >
-            by Apex Code
+            by Apex Code Studio
           </div>
         </div>
       </div>

@@ -81,7 +81,7 @@ export default function CaseStudyPage() {
               is the process: what worked, what was rebuilt, and why.
             </p>
             <div className="flex items-center gap-4 text-sm text-white/30">
-              <span>Apex Code</span>
+              <span>Apex Code Studio</span>
               <span>·</span>
               <span>2026</span>
               <span>·</span>
@@ -251,7 +251,7 @@ export default function CaseStudyPage() {
               href="/contact"
               className="inline-flex h-12 items-center rounded-full border border-white/15 px-8 text-sm font-medium text-white/70 transition-all hover:border-white/30 hover:text-white"
             >
-              Work with Apex Code
+              Work with Apex Code Studio
             </Link>
           </div>
         </div>

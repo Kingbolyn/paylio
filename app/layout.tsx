@@ -16,14 +16,14 @@ export const metadata: Metadata = {
   title: 'Paylio — Money, made simple.',
   description: 'A fintech experience designed to feel as trustworthy as it is simple.',
   keywords: ['fintech', 'banking', 'transfers', 'money management'],
-  authors: [{ name: 'Apex Code' }],
-  creator: 'Apex Code',
+  authors: [{ name: 'Apex Code Studio' }],
+  creator: 'Apex Code Studio',
   openGraph: {
     type: 'website',
     siteName: 'Paylio',
     title: 'Paylio — Money, made simple.',
     description:
-      'Banking, transfers, and insights built around you. A portfolio fintech concept by Apex Code.',
+      'Banking, transfers, and insights built around you. A portfolio fintech concept by Apex Code Studio.',
     locale: 'en_NG',
     images: [
       {
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Paylio — Money, made simple.',
     description:
-      'Banking, transfers, and insights built around you. A portfolio fintech concept by Apex Code.',
-    creator: '@apexcode',
+      'Banking, transfers, and insights built around you. A portfolio fintech concept by Apex Code Studio.',
+    creator: '@apexcodestudio',
     images: ['/api/og'],
   },
 }

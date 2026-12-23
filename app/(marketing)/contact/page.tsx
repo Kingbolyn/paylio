@@ -71,7 +71,7 @@ export default function ContactPage() {
               </h1>
               <p className="mb-10 text-lg leading-relaxed text-white/50">
                 Whether you have a product question, a developer integration issue, or you want to
-                talk about what Apex Code can build for you.
+                talk about what Apex Code Studio can build for you.
               </p>
               <div className="space-y-4">
                 {channels.map((ch) => (
