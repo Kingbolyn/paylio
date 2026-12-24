@@ -1,17 +1,20 @@
 'use client'
 
 import { type ReactNode } from 'react'
-import { DemoProvider, useDemoStore } from '@/lib/demo-store'
-import NameSetup from '@/components/demo/NameSetup'
+import { DemoProvider, useDemoSession } from '@/lib/demo-store'
+import AccountOpening from '@/components/demo/AccountOpening'
 import LoginGate from '@/components/demo/LoginGate'
 import SidebarNav from '@/components/layout/SidebarNav'
 import { BottomNav } from '@/components/layout'
 
 function Inner({ children }: { children: ReactNode }) {
-  const { userName, pin, sessionUnlocked } = useDemoStore()
+  const { ready, account, unlocked } = useDemoSession()
 
-  if (!userName) return <NameSetup />
-  if (pin && !sessionUnlocked) return <LoginGate />
+  // Hold a quiet screen until the saved account is read, so nobody sees the
+  // opening steps flash past on a return visit
+  if (!ready) return <div className="min-h-dvh bg-[#08091A]" aria-busy="true" />
+  if (!account) return <AccountOpening />
+  if (!unlocked) return <LoginGate />
 
   return (
     <div className="flex min-h-dvh overflow-x-hidden bg-[#060714]">
@@ -27,7 +30,13 @@ function Inner({ children }: { children: ReactNode }) {
           >
             Skip to main content
           </a>
-          <div className="flex w-full flex-1 flex-col lg:mx-auto lg:max-w-4xl">{children}</div>
+          <p className="flex h-7 items-center justify-center bg-violet/20 px-4 text-center text-[11px] font-medium text-white/75">
+            Demo account. All money here is pretend.
+          </p>
+          {/* Full-height screens give back the 28px the demo label takes */}
+          <div className="flex w-full flex-1 flex-col lg:mx-auto lg:max-w-4xl [&_.min-h-dvh]:min-h-[calc(100dvh-28px)]">
+            {children}
+          </div>
           {/* Bottom nav hidden on desktop — sidebar handles it */}
           <div className="lg:hidden">
             <BottomNav />

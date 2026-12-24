@@ -7,65 +7,73 @@ interface TransactionItemProps {
   transaction: Transaction
   displayCurrency?: SupportedCurrency
   rate?: number
+  onSelect?: (transaction: Transaction) => void
 }
 
 export default function TransactionItem({
   transaction,
   displayCurrency = 'NGN',
   rate = 1,
+  onSelect,
 }: TransactionItemProps) {
   const isCredit = transaction.type === 'credit'
   const isPending = transaction.status === 'pending'
+  const isFailed = transaction.status === 'failed'
   const color = getCategoryColor(transaction.category)
   const displayAmount = transaction.amount / rate
 
   return (
-    <div className="flex items-center gap-3.5 px-5 py-3.5 hover:bg-white/[0.03] transition-colors duration-100 active:bg-white/[0.05]">
+    <button
+      type="button"
+      onClick={() => onSelect?.(transaction)}
+      className="flex w-full items-center gap-3.5 px-5 py-3.5 text-left transition-colors duration-100 hover:bg-white/[0.03] active:bg-white/[0.05]"
+    >
       {/* Category icon */}
       <div
-        className="w-11 h-11 rounded-2xl flex items-center justify-center flex-shrink-0"
+        className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl"
         style={{ backgroundColor: `${color}1a`, color }}
       >
         <CategoryIcon category={transaction.category} />
       </div>
 
       {/* Merchant + category */}
-      <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-white leading-tight truncate">
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-sm font-semibold leading-tight text-white">
           {transaction.merchant}
         </p>
-        <div className="flex items-center gap-1.5 mt-0.5">
-          <p className="text-xs text-white/40 truncate">
-            {formatTime(transaction.time)}
-          </p>
+        <div className="mt-0.5 flex items-center gap-1.5">
+          <p className="truncate text-xs text-white/40">{formatTime(transaction.time)}</p>
           {isPending && (
             <>
-              <span className="text-white/20 text-[10px]">•</span>
+              <span className="text-[10px] text-white/20">•</span>
               <span className="text-[10px] font-medium text-amber-400">Pending</span>
             </>
           )}
+          {isFailed && <span className="text-[10px] font-medium text-red-400">Not sent</span>}
         </div>
       </div>
 
       {/* Amount */}
-      <div className="flex flex-col items-end flex-shrink-0">
+      <div className="flex flex-shrink-0 flex-col items-end">
         <span
           className={cn(
             'text-sm font-semibold leading-tight',
             'tabular-nums',
-            isCredit
-              ? 'text-teal'
-              : isPending
-              ? 'text-white/50'
-              : 'text-white'
+            isFailed
+              ? 'text-white/40 line-through'
+              : isCredit
+                ? 'text-teal'
+                : isPending
+                  ? 'text-white/50'
+                  : 'text-white'
           )}
           style={{ fontVariantNumeric: 'tabular-nums', fontFeatureSettings: '"tnum" 1' }}
         >
-          {isCredit ? '+' : '-'}
+          {isFailed ? '' : isCredit ? '+' : '-'}
           {formatCurrency(displayAmount, displayCurrency)}
         </span>
       </div>
-    </div>
+    </button>
   )
 }
 
@@ -144,7 +152,9 @@ function CategoryIcon({ category }: { category: TransactionCategory }) {
     default:
       return (
         <svg {...props}>
-          <circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+          <circle cx="5" cy="12" r="1" />
         </svg>
       )
   }

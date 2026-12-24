@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
+import { topUpSchema } from '@/lib/demo-schema'
 import { getCurrencySymbol } from '@/lib/utils'
 
 const PRESETS: Record<string, { label: string; amount: number }[]> = {
@@ -65,18 +66,18 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
   }
 
   function handle(amount: number) {
-    addMoney(toNGN(amount))
+    const result = topUpSchema.safeParse(toNGN(amount))
+    if (!result.success) {
+      setError(result.error.issues[0]?.message ?? 'Enter a valid amount.')
+      return
+    }
+    addMoney(result.data)
     onClose()
   }
 
   function handleCustom() {
     const raw = custom.replace(/[^0-9.]/g, '')
-    const amount = parseFloat(raw)
-    if (!amount || amount <= 0) {
-      setError('Enter a valid amount')
-      return
-    }
-    handle(amount)
+    handle(parseFloat(raw))
   }
 
   return (

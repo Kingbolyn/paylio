@@ -41,7 +41,7 @@ export default function QuickActions() {
 
         <ActionLink
           label="History"
-          href="/demo/insights"
+          href="/demo/history"
           bgColor="rgba(255,255,255,0.07)"
           iconColor="rgba(255,255,255,0.55)"
         >

@@ -61,7 +61,7 @@ export default function DeveloperTeaser() {
                 {'    '}
                 <span className="text-white/60">bank</span>
                 <span className="text-white/50">:</span>{' '}
-                <span className="text-green-300">&apos;GTBank&apos;</span>
+                <span className="text-green-300">&apos;Harmattan Bank&apos;</span>
                 <span className="text-white/50">,</span>
                 {'\n'}
                 {'    '}

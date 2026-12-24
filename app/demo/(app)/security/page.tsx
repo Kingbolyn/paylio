@@ -13,21 +13,15 @@ import {
 } from '@/components/security'
 import { useDemoStore } from '@/lib/demo-store'
 import PinPad from '@/components/demo/PinPad'
+import ResetDemo from '@/components/demo/ResetDemo'
+import { nameSchema } from '@/lib/demo-schema'
 import { mockDeviceSessions } from '@/lib/data'
 
 type PinFlow = null | 'enter-new' | 'confirm-new' | 'verify-before-change'
 
 export default function SecurityPage() {
-  const {
-    pin,
-    setPin,
-    clearPin,
-    verifyPin,
-    biometricEnabled,
-    toggleBiometric,
-    userName,
-    setUserName,
-  } = useDemoStore()
+  const { setPin, verifyPin, biometricEnabled, toggleBiometric, userName, setUserName } =
+    useDemoStore()
 
   const [pinFlow, setPinFlow] = useState<PinFlow>(null)
   const [newPin, setNewPin] = useState('')
@@ -35,6 +29,7 @@ export default function SecurityPage() {
   const [pinSuccess, setPinSuccess] = useState('')
 
   // Name editing
+  const [nameError, setNameError] = useState('')
   const [editingName, setEditingName] = useState(false)
   const [nameInput, setNameInput] = useState(userName)
 
@@ -47,9 +42,9 @@ export default function SecurityPage() {
   const [largeTransferAlert, setLargeTransferAlert] = useState(true)
 
   /* ── PIN flow handlers ── */
-  function startSetPin() {
+  function startChangePin() {
     setPinError('')
-    setPinFlow('enter-new')
+    setPinFlow('verify-before-change')
   }
 
   function handleEnterNew(entered: string) {
@@ -62,10 +57,10 @@ export default function SecurityPage() {
       setPin(entered)
       setPinFlow(null)
       setNewPin('')
-      setPinSuccess('PIN set successfully.')
+      setPinSuccess('PIN changed.')
       setTimeout(() => setPinSuccess(''), 3000)
     } else {
-      setPinError("PINs don't match — try again.")
+      setPinError('Those PINs were different. Try again.')
       setTimeout(() => {
         setPinError('')
         setPinFlow('enter-new')
@@ -73,18 +68,12 @@ export default function SecurityPage() {
     }
   }
 
-  function startRemovePin() {
-    setPinFlow('verify-before-change')
-  }
-
   function handleVerifyBeforeChange(entered: string) {
     if (verifyPin(entered)) {
-      clearPin()
-      setPinFlow(null)
-      setPinSuccess('PIN removed.')
-      setTimeout(() => setPinSuccess(''), 3000)
+      setPinError('')
+      setPinFlow('enter-new')
     } else {
-      setPinError('Incorrect PIN.')
+      setPinError('Wrong PIN. Try again.')
       setTimeout(() => setPinError(''), 2200)
     }
   }
@@ -144,7 +133,7 @@ export default function SecurityPage() {
       } else if (name === 'NotSupportedError') {
         setBioError('Biometrics not supported on this device.')
       } else {
-        setBioError('Biometric setup failed — please try again.')
+        setBioError('Biometric setup did not work. Please try again.')
       }
       setTimeout(() => setBioError(''), 4000)
     }
@@ -152,8 +141,13 @@ export default function SecurityPage() {
 
   /* ── Name save ── */
   function saveName() {
-    const trimmed = nameInput.trim()
-    if (trimmed) setUserName(trimmed)
+    const result = nameSchema.safeParse(nameInput)
+    if (!result.success) {
+      setNameError(result.error.issues[0]?.message ?? 'Enter your name.')
+      return
+    }
+    setUserName(result.data)
+    setNameError('')
     setEditingName(false)
   }
 
@@ -161,8 +155,9 @@ export default function SecurityPage() {
   if (pinFlow === 'enter-new')
     return (
       <PinPad
-        title={pin ? 'Enter new PIN' : 'Set your PIN'}
-        subtitle="Choose a 4-digit PIN for your account"
+        key="new"
+        title="Choose a new PIN"
+        subtitle="Use a made-up one, not your bank PIN."
         onComplete={handleEnterNew}
         onCancel={() => setPinFlow(null)}
         error={pinError}
@@ -172,7 +167,8 @@ export default function SecurityPage() {
   if (pinFlow === 'confirm-new')
     return (
       <PinPad
-        title="Confirm PIN"
+        key="confirm"
+        title="Enter it again"
         subtitle="Re-enter the same 4 digits"
         onComplete={handleConfirmNew}
         onCancel={() => setPinFlow(null)}
@@ -183,8 +179,9 @@ export default function SecurityPage() {
   if (pinFlow === 'verify-before-change')
     return (
       <PinPad
-        title="Enter current PIN"
-        subtitle="Verify your identity to remove PIN"
+        key="current"
+        title="Enter your current PIN"
+        subtitle="We check it is you before changing it."
         onComplete={handleVerifyBeforeChange}
         onCancel={() => setPinFlow(null)}
         error={pinError}
@@ -225,6 +222,7 @@ export default function SecurityPage() {
               <button
                 onClick={() => {
                   setEditingName(false)
+                  setNameError('')
                   setNameInput(userName)
                 }}
                 className="rounded-xl bg-white/[0.07] px-3 py-2 text-xs font-medium text-white/50"
@@ -247,6 +245,12 @@ export default function SecurityPage() {
             </div>
           )}
         </div>
+
+        {nameError && (
+          <p role="alert" className="px-5 pt-2 text-xs text-red-400">
+            {nameError}
+          </p>
+        )}
 
         {/* ── Authentication ── */}
         <SectionLabel>Authentication</SectionLabel>
@@ -300,35 +304,16 @@ export default function SecurityPage() {
             </div>
             <div className="flex-1">
               <p className="text-sm font-semibold text-white">Transaction PIN</p>
-              <p className="text-xs text-white/40">
-                {pin ? 'Required before every transfer' : 'Not set — transfers skip PIN check'}
-              </p>
+              <p className="text-xs text-white/40">Required before every transfer</p>
               {pinSuccess && <p className="mt-1 text-xs font-medium text-teal">{pinSuccess}</p>}
             </div>
             <div className="flex flex-col items-end gap-1.5">
-              {pin ? (
-                <>
-                  <button
-                    onClick={startSetPin}
-                    className="text-xs font-medium text-teal transition-colors hover:text-teal-light"
-                  >
-                    Change
-                  </button>
-                  <button
-                    onClick={startRemovePin}
-                    className="text-xs font-medium text-red-400 transition-colors hover:text-red-300"
-                  >
-                    Remove
-                  </button>
-                </>
-              ) : (
-                <button
-                  onClick={startSetPin}
-                  className="rounded-full bg-teal/10 px-3 py-1.5 text-xs font-bold text-teal transition-all hover:bg-teal/20"
-                >
-                  Set PIN
-                </button>
-              )}
+              <button
+                onClick={startChangePin}
+                className="text-xs font-medium text-teal transition-colors hover:text-teal-light"
+              >
+                Change
+              </button>
             </div>
           </div>
         </div>
@@ -358,6 +343,16 @@ export default function SecurityPage() {
           {mockDeviceSessions.map((session) => (
             <DeviceCard key={session.id} session={session} />
           ))}
+        </div>
+
+        {/* ── Demo ── */}
+        <SectionLabel>Demo</SectionLabel>
+        <div className="mx-5 flex flex-col items-center gap-3 rounded-3xl border border-white/[0.07] bg-white/[0.03] px-4 py-5 text-center">
+          <p className="text-xs leading-relaxed text-white/55">
+            Your demo account is saved only in this browser. Reset it to start again from the
+            beginning.
+          </p>
+          <ResetDemo />
         </div>
 
         {/* Notice */}

@@ -4,10 +4,14 @@ import { useState } from 'react'
 import { Recipient } from '@/types'
 import { Avatar, Button } from '@/components/ui'
 import { cn, getCurrencySymbol } from '@/lib/utils'
-import { useDemoStore } from '@/lib/demo-store'
+import { MIN_TRANSFER, roundMoney, transferFee } from '@/lib/bank'
+import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
+import { useKeypad } from '@/lib/use-keypad'
 
 interface AmountEntryProps {
   recipient: Recipient
+  initialAmount: string
+  initialNote: string
   onConfirm: (amount: string, note: string) => void
   onBack: () => void
 }
@@ -30,12 +34,18 @@ function getDisplaySize(raw: string): string {
   return 'text-[32px] leading-[40px]'
 }
 
-export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntryProps) {
-  const { displayCurrency } = useDemoStore()
+export default function AmountEntry({
+  recipient,
+  initialAmount,
+  initialNote,
+  onConfirm,
+  onBack,
+}: AmountEntryProps) {
+  const { displayCurrency, balance, remainingToday, formatMoney, checkTransfer } = useDemoStore()
   const sym = getCurrencySymbol(displayCurrency)
-  const [raw, setRaw] = useState('0')
-  const [note, setNote] = useState('')
-  const [showNote, setShowNote] = useState(false)
+  const [raw, setRaw] = useState(initialAmount)
+  const [note, setNote] = useState(initialNote)
+  const [showNote, setShowNote] = useState(Boolean(initialNote))
 
   function press(key: string) {
     setRaw((prev) => {
@@ -58,7 +68,11 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
     })
   }
 
-  const isValid = parseFloat(raw) > 0
+  useKeypad(press)
+
+  const naira = roundMoney((parseFloat(raw) || 0) * CURRENCY_RATES[displayCurrency])
+  const problem = naira > 0 ? checkTransfer(recipient, naira) : null
+  const fee = transferFee(naira, recipient.bankName)
 
   const keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '.', '0', '⌫']
 
@@ -68,6 +82,7 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
       <div className="flex items-center gap-4 px-5 pb-2 pt-4">
         <button
           onClick={onBack}
+          aria-label="Back"
           className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-white/60 transition-all hover:bg-white/[0.11] hover:text-white"
         >
           <BackIcon />
@@ -102,8 +117,29 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
 
         <div className="mx-auto mt-1 h-[2px] w-16 rounded-full bg-teal/60" />
 
+        {/* Why it can't be sent, or what it will cost */}
+        <div
+          className="mt-4 flex min-h-[40px] max-w-xs items-start justify-center"
+          aria-live="polite"
+        >
+          {problem ? (
+            <p className="text-center text-sm font-medium leading-snug text-red-400">{problem}</p>
+          ) : (
+            <p className="text-center text-xs leading-relaxed text-white/50">
+              {naira >= MIN_TRANSFER && (
+                <span className="block text-white/70">
+                  {fee > 0 ? `Fee ${formatMoney(fee)}` : 'No fee'}
+                </span>
+              )}
+              Balance {formatMoney(balance)}
+              <br />
+              {formatMoney(remainingToday)} left to send today
+            </p>
+          )}
+        </div>
+
         {/* Note row */}
-        <div className="mt-5 w-full">
+        <div className="mt-4 w-full">
           {showNote ? (
             <input
               className="w-full bg-transparent text-center text-sm text-white/60 outline-none placeholder:text-white/25"
@@ -116,7 +152,7 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
           ) : (
             <button
               onClick={() => setShowNote(true)}
-              className="w-full text-center text-sm text-white/30 transition-colors hover:text-white/50"
+              className="w-full text-center text-sm text-white/50 transition-colors hover:text-white/75"
             >
               + Add a note
             </button>
@@ -131,6 +167,7 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
             <button
               key={key}
               onClick={() => press(key)}
+              aria-label={key === '⌫' ? 'Delete' : key === '.' ? 'Decimal point' : key}
               className={cn(
                 'flex h-[64px] items-center justify-center rounded-2xl',
                 'text-lg font-semibold text-white',
@@ -145,7 +182,12 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
           ))}
         </div>
 
-        <Button fullWidth size="lg" disabled={!isValid} onClick={() => onConfirm(raw, note)}>
+        <Button
+          fullWidth
+          size="lg"
+          disabled={naira <= 0 || problem !== null}
+          onClick={() => onConfirm(raw, note)}
+        >
           Continue
         </Button>
       </div>

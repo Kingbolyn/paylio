@@ -11,7 +11,7 @@ export default function HomeError({ reset }: Props) {
       <p className="mb-6 select-none text-7xl font-black leading-none text-white/[0.05]">!</p>
       <h2 className="mb-2 text-lg font-bold text-white">Something went wrong</h2>
       <p className="mb-8 max-w-xs text-sm leading-relaxed text-white/55">
-        This screen ran into a problem. Your account and balance are safe — try reloading.
+        This screen ran into a problem. Your account and balance are safe. Try reloading.
       </p>
       <button
         onClick={reset}

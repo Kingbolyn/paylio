@@ -23,6 +23,13 @@ export interface Transaction {
   time: string
   note?: string
   status: 'completed' | 'pending' | 'failed'
+  /** Charged on top of the amount */
+  fee?: number
+  reference?: string
+  balanceAfter?: number
+  failureReason?: string
+  /** Present on transfers the visitor sends */
+  recipient?: Pick<Recipient, 'name' | 'bankName' | 'accountNumber'>
 }
 
 // ─── Account ──────────────────────────────────────────────────
@@ -44,7 +51,7 @@ export type CardTheme =
   | 'apex-dollar'
   | 'apex-sterling'
   | 'apex-euro'
-  | 'apex-revolut'
+  | 'apex-travel'
 
 export interface Card {
   id: string

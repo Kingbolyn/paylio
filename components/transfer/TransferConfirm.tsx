@@ -1,11 +1,12 @@
 import { Recipient } from '@/types'
 import { Avatar, Button, Card } from '@/components/ui'
-import { formatCurrency, maskAccountNumber } from '@/lib/utils'
+import { roundMoney, transferFee } from '@/lib/bank'
 import { useDemoStore } from '@/lib/demo-store'
 
 interface TransferConfirmProps {
   recipient: Recipient
-  amount: string
+  /** In naira */
+  amount: number
   note: string
   onConfirm: () => void
   onBack: () => void
@@ -18,8 +19,9 @@ export default function TransferConfirm({
   onConfirm,
   onBack,
 }: TransferConfirmProps) {
-  const { displayCurrency } = useDemoStore()
-  const numeric = parseFloat(amount) || 0
+  const { formatMoney, balance } = useDemoStore()
+  const fee = transferFee(amount, recipient.bankName)
+  const total = roundMoney(amount + fee)
 
   return (
     <div className="flex min-h-dvh flex-col bg-navy">
@@ -27,6 +29,7 @@ export default function TransferConfirm({
       <div className="flex items-center gap-4 px-5 pb-5 pt-4">
         <button
           onClick={onBack}
+          aria-label="Back"
           className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-white/60 transition-all hover:bg-white/[0.11] hover:text-white"
         >
           <BackIcon />
@@ -41,14 +44,14 @@ export default function TransferConfirm({
             You are sending
           </p>
           <span
-            className="text-[44px] font-extrabold leading-none text-teal"
+            className="max-w-full break-words text-[36px] font-extrabold leading-none text-teal"
             style={{
               fontVariantNumeric: 'tabular-nums',
               fontFeatureSettings: '"tnum" 1',
               letterSpacing: '-0.04em',
             }}
           >
-            {formatCurrency(numeric, displayCurrency)}
+            {formatMoney(amount)}
           </span>
         </Card>
 
@@ -63,10 +66,26 @@ export default function TransferConfirm({
               <p className="text-base font-semibold leading-tight text-white">{recipient.name}</p>
               <p className="mt-0.5 text-sm text-white/45">
                 {recipient.bankName}&nbsp;·&nbsp;
-                {maskAccountNumber(recipient.accountNumber)}
+                {recipient.accountNumber}
               </p>
             </div>
           </div>
+        </Card>
+
+        {/* Cost */}
+        <Card padding="md">
+          <dl className="flex flex-col gap-2.5 text-sm">
+            {[
+              ['Fee', fee > 0 ? formatMoney(fee) : 'Free'],
+              ['Total', formatMoney(total)],
+              ['Balance after', formatMoney(roundMoney(balance - total))],
+            ].map(([label, value]) => (
+              <div key={label} className="flex items-center justify-between gap-4">
+                <dt className="text-white/50">{label}</dt>
+                <dd className="font-semibold tabular-nums text-white">{value}</dd>
+              </div>
+            ))}
+          </dl>
         </Card>
 
         {/* Note */}
@@ -82,8 +101,8 @@ export default function TransferConfirm({
         {/* Security notice */}
         <div className="flex items-start gap-2.5 px-1">
           <ShieldIcon />
-          <p className="text-xs leading-relaxed text-white/35">
-            Review the details above carefully. Once sent, this transfer cannot be reversed.
+          <p className="text-xs leading-relaxed text-white/50">
+            Check the name and account number. Once sent, a transfer cannot be reversed.
           </p>
         </div>
       </div>
@@ -91,7 +110,7 @@ export default function TransferConfirm({
       {/* Actions */}
       <div className="flex flex-col gap-3 px-5 pb-24 pt-4 lg:pb-8">
         <Button fullWidth size="lg" onClick={onConfirm}>
-          Confirm &amp; Send
+          Continue to PIN
         </Button>
         <Button fullWidth size="lg" variant="ghost" onClick={onBack}>
           Edit

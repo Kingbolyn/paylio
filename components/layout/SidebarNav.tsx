@@ -10,6 +10,7 @@ import { Avatar } from '@/components/ui'
 const NAV = [
   { label: 'Home', href: '/demo/home', Icon: HomeIcon },
   { label: 'Transfer', href: '/demo/transfer', Icon: TransferIcon },
+  { label: 'History', href: '/demo/history', Icon: HistoryIcon },
   { label: 'Insights', href: '/demo/insights', Icon: InsightsIcon },
   { label: 'Cards', href: '/demo/cards', Icon: CardsIcon },
   { label: 'Security', href: '/demo/security', Icon: SecurityIcon },
@@ -117,6 +118,23 @@ function TransferIcon({ active }: { active: boolean }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
+    </svg>
+  )
+}
+
+function HistoryIcon({ active }: { active: boolean }) {
+  const c = active ? '#14B8A6' : 'rgba(255,255,255,0.4)'
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle
+        cx="12"
+        cy="12"
+        r="9"
+        fill={active ? 'rgba(20,184,166,0.15)' : 'none'}
+        stroke={c}
+        strokeWidth="1.75"
+      />
+      <path d="M12 7v5l3 2" stroke={c} strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   )
 }

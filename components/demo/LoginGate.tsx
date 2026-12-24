@@ -1,14 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { useDemoStore } from '@/lib/demo-store'
+import { useDemoSession, useDemoStore } from '@/lib/demo-store'
 import PinPad from './PinPad'
+import ResetDemo from './ResetDemo'
 
 type Mode = 'biometric' | 'pin'
 type ScanState = 'idle' | 'scanning'
 
 export default function LoginGate() {
-  const { biometricEnabled, verifyPin, unlockSession, userName } = useDemoStore()
+  const { biometricEnabled, verifyPin, userName } = useDemoStore()
+  const { unlock } = useDemoSession()
   const [mode, setMode] = useState<Mode>(biometricEnabled ? 'biometric' : 'pin')
   const [scan, setScan] = useState<ScanState>('idle')
   const [pinError, setPinError] = useState('')
@@ -16,15 +18,15 @@ export default function LoginGate() {
   function startBiometric() {
     setScan('scanning')
     setTimeout(() => {
-      unlockSession()
+      unlock()
     }, 1600)
   }
 
   function handlePin(pin: string) {
     if (verifyPin(pin)) {
-      unlockSession()
+      unlock()
     } else {
-      setPinError('Incorrect PIN — try again.')
+      setPinError('Wrong PIN. Try again.')
       setTimeout(() => setPinError(''), 2200)
     }
   }
@@ -37,6 +39,7 @@ export default function LoginGate() {
         onComplete={handlePin}
         error={pinError}
         onCancel={biometricEnabled ? () => setMode('biometric') : undefined}
+        footer={<ResetDemo label="Forgot your PIN? Reset the demo" />}
       />
     )
   }

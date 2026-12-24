@@ -4,10 +4,10 @@ import { ReactNode, useEffect, useRef } from 'react'
 import { cn } from '@/lib/utils'
 
 interface BottomSheetProps {
-  open:       boolean
-  onClose:    () => void
-  children:   ReactNode
-  title?:     string
+  open: boolean
+  onClose: () => void
+  children: ReactNode
+  title?: string
   snapHeight?: 'auto' | 'half' | 'full'
   className?: string
 }
@@ -28,7 +28,9 @@ export default function BottomSheet({
     } else {
       document.body.style.overflow = ''
     }
-    return () => { document.body.style.overflow = '' }
+    return () => {
+      document.body.style.overflow = ''
+    }
   }, [open])
 
   useEffect(() => {
@@ -42,15 +44,22 @@ export default function BottomSheet({
   if (!open) return null
 
   const heightClass =
-    snapHeight === 'full' ? 'max-h-[92dvh]' :
-    snapHeight === 'half' ? 'max-h-[55dvh]' :
-    'max-h-[90dvh]'
+    snapHeight === 'full'
+      ? 'max-h-[92dvh]'
+      : snapHeight === 'half'
+        ? 'max-h-[55dvh]'
+        : 'max-h-[90dvh]'
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end justify-center max-w-mobile mx-auto">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center lg:items-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-navy-deep/70 backdrop-blur-sm animate-fade-in"
+        className="absolute inset-0 animate-fade-in bg-navy-deep/70 backdrop-blur-sm"
         onClick={onClose}
       />
 
@@ -58,27 +67,28 @@ export default function BottomSheet({
       <div
         ref={sheetRef}
         className={cn(
-          'relative w-full',
-          'bg-navy-mid border-t border-white/[0.08]',
+          'relative w-full max-w-mobile lg:rounded-[28px]',
+          'border-t border-white/[0.08] bg-navy-mid',
           'rounded-t-[28px]',
-          'overflow-hidden flex flex-col',
+          'flex flex-col overflow-hidden',
           'animate-slide-up',
           heightClass,
           className
         )}
       >
         {/* Handle */}
-        <div className="flex justify-center pt-3 pb-1 flex-shrink-0">
-          <div className="w-10 h-1 rounded-full bg-white/20" />
+        <div className="flex flex-shrink-0 justify-center pb-1 pt-3">
+          <div className="h-1 w-10 rounded-full bg-white/20" />
         </div>
 
         {/* Header */}
         {title && (
-          <div className="flex items-center justify-between px-5 py-3 flex-shrink-0 border-b border-white/[0.06]">
+          <div className="flex flex-shrink-0 items-center justify-between border-b border-white/[0.06] px-5 py-3">
             <h3 className="text-base font-semibold text-white">{title}</h3>
             <button
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-white/[0.08] flex items-center justify-center text-white/60 hover:text-white hover:bg-white/[0.12] transition-all"
+              aria-label="Close"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.08] text-white/60 transition-all hover:bg-white/[0.12] hover:text-white"
             >
               <CloseIcon />
             </button>
@@ -86,9 +96,7 @@ export default function BottomSheet({
         )}
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto overscroll-contain">
-          {children}
-        </div>
+        <div className="flex-1 overflow-y-auto overscroll-contain">{children}</div>
       </div>
     </div>
   )
@@ -97,7 +105,12 @@ export default function BottomSheet({
 function CloseIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-      <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+      <path
+        d="M1 1l12 12M13 1L1 13"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
     </svg>
   )
 }

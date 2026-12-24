@@ -1,12 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { useKeypad } from '@/lib/use-keypad'
 
 interface PinPadProps {
   title?: string
   subtitle?: string
   onComplete: (pin: string) => void
   onCancel?: () => void
+  cancelLabel?: string
+  footer?: ReactNode
   error?: string
 }
 
@@ -17,6 +20,8 @@ export default function PinPad({
   subtitle,
   onComplete,
   onCancel,
+  cancelLabel = 'Cancel',
+  footer,
   error,
 }: PinPadProps) {
   const [digits, setDigits] = useState<string[]>([])
@@ -26,7 +31,7 @@ export default function PinPad({
       setDigits((d) => d.slice(0, -1))
       return
     }
-    if (key === '' || digits.length >= 4) return
+    if (!/^\d$/.test(key) || digits.length >= 4) return
 
     const next = [...digits, key]
     setDigits(next)
@@ -38,6 +43,8 @@ export default function PinPad({
       }, 120)
     }
   }
+
+  useKeypad(press)
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-navy px-6 py-10">
@@ -63,7 +70,7 @@ export default function PinPad({
       </div>
 
       <h2 className="mb-1 text-xl font-bold text-white">{title}</h2>
-      {subtitle && <p className="mb-8 text-sm text-white/40">{subtitle}</p>}
+      {subtitle && <p className="mb-8 max-w-xs text-center text-sm text-white/55">{subtitle}</p>}
       {!subtitle && <div className="mb-8" />}
 
       {/* Dots */}
@@ -88,7 +95,11 @@ export default function PinPad({
 
       {/* Error */}
       <div className="mb-4 h-5">
-        {error && <p className="text-center text-sm font-medium text-red-400">{error}</p>}
+        {error && (
+          <p role="alert" className="text-center text-sm font-medium text-red-400">
+            {error}
+          </p>
+        )}
       </div>
 
       {/* Keypad */}
@@ -115,9 +126,11 @@ export default function PinPad({
           onClick={onCancel}
           className="mt-8 text-sm text-white/35 transition-colors hover:text-white/60"
         >
-          Cancel
+          {cancelLabel}
         </button>
       )}
+
+      {footer && <div className="mt-8">{footer}</div>}
     </div>
   )
 }

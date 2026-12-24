@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { formatCurrency } from '@/lib/utils'
+import { balanceEffect, toLocalDate } from '@/lib/bank'
 import { useDemoStore } from '@/lib/demo-store'
 import { CURRENCY_RATES, CURRENCY_LABELS, type SupportedCurrency } from '@/lib/demo-store'
 import AddMoneySheet from '@/components/demo/AddMoneySheet'
@@ -14,7 +15,7 @@ function convertBalance(balanceNGN: number, currency: SupportedCurrency): number
 }
 
 export default function BalanceCard() {
-  const { balance, transactions, displayCurrency, setCurrency } = useDemoStore()
+  const { balance, accountNumber, transactions, displayCurrency, setCurrency } = useDemoStore()
   const [visible, setVisible] = useState(true)
   const [showAdd, setShowAdd] = useState(false)
   const [showCurrencyPicker, setShowCurrencyPicker] = useState(false)
@@ -51,13 +52,10 @@ export default function BalanceCard() {
     }
   }, [balance])
 
-  const now = new Date()
-  const monthStart = new Date(now.getFullYear(), now.getMonth(), 1)
-  const monthTxns = transactions.filter((t) => new Date(t.date) >= monthStart)
-  const totalReceived = monthTxns
-    .filter((t) => t.type === 'credit')
-    .reduce((s, t) => s + t.amount, 0)
-  const totalSpent = monthTxns.filter((t) => t.type === 'debit').reduce((s, t) => s + t.amount, 0)
+  const month = toLocalDate(new Date()).slice(0, 7)
+  const effects = transactions.filter((t) => t.date.startsWith(month)).map(balanceEffect)
+  const totalReceived = effects.filter((n) => n > 0).reduce((s, n) => s + n, 0)
+  const totalSpent = effects.filter((n) => n < 0).reduce((s, n) => s - n, 0)
 
   return (
     <>
@@ -212,7 +210,7 @@ export default function BalanceCard() {
 
           {/* Account label + rate note */}
           <div className="mb-6 flex items-center gap-2">
-            <p className="text-xs text-white/50">Main Account&nbsp;&nbsp;••••&nbsp;6789</p>
+            <p className="text-xs text-white/50">Main Account&nbsp;&nbsp;{accountNumber}</p>
             {displayCurrency !== 'NGN' && (
               <span className="text-[10px] text-white/30">
                 · ~₦{CURRENCY_RATES[displayCurrency].toLocaleString()} per {displayCurrency}

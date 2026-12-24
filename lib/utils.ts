@@ -47,7 +47,8 @@ export function getCurrencySymbol(currency: string): string {
 
 // ─── Date formatting ──────────────────────────────────────────
 export function formatDate(dateString: string): string {
-  const date = new Date(dateString)
+  // Read as a day in the visitor's own time zone, not as midnight UTC
+  const date = new Date(`${dateString}T00:00`)
   const today = new Date()
   const yesterday = new Date(today)
   yesterday.setDate(yesterday.getDate() - 1)

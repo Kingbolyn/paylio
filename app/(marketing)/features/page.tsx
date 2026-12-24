@@ -71,7 +71,7 @@ const PhoneMockup = ({ type }: { type: string }) => {
             </div>
             <div>
               <p className="text-xs font-medium text-white/80">Adebayo Okafor</p>
-              <p className="text-[10px] text-white/35">Zenith Bank • 0112345678</p>
+              <p className="text-[10px] text-white/35">Adirefield Bank • 0112345678</p>
             </div>
           </div>
           <div className="mb-3 rounded-xl border border-white/[0.07] bg-white/[0.04] p-3">
