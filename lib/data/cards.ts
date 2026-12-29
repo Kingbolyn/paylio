@@ -81,7 +81,7 @@ export const mockCards: Card[] = [
   },
   {
     id: 'card_007',
-    label: 'Revolut',
+    label: 'Travel Card',
     last4: '2034',
     fullNumber: '5335 9901 7763 2034',
     cvv: '758',
@@ -90,7 +90,7 @@ export const mockCards: Card[] = [
     status: 'active',
     isVirtual: true,
     currency: 'GBP',
-    theme: 'apex-revolut',
+    theme: 'apex-travel',
   },
 ]
 

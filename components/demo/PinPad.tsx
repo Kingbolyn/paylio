@@ -1,12 +1,16 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { useKeypad } from '@/lib/use-keypad'
+import PayloLogo from '@/components/marketing/PayloLogo'
 
 interface PinPadProps {
   title?: string
   subtitle?: string
   onComplete: (pin: string) => void
   onCancel?: () => void
+  cancelLabel?: string
+  footer?: ReactNode
   error?: string
 }
 
@@ -17,6 +21,8 @@ export default function PinPad({
   subtitle,
   onComplete,
   onCancel,
+  cancelLabel = 'Cancel',
+  footer,
   error,
 }: PinPadProps) {
   const [digits, setDigits] = useState<string[]>([])
@@ -26,7 +32,7 @@ export default function PinPad({
       setDigits((d) => d.slice(0, -1))
       return
     }
-    if (key === '' || digits.length >= 4) return
+    if (!/^\d$/.test(key) || digits.length >= 4) return
 
     const next = [...digits, key]
     setDigits(next)
@@ -39,36 +45,21 @@ export default function PinPad({
     }
   }
 
-  return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-navy px-6 py-10">
-      {/* Lock icon */}
-      <div
-        className="mb-5 flex h-16 w-16 items-center justify-center rounded-full"
-        style={{ background: 'rgba(20,184,166,0.1)' }}
-      >
-        <svg
-          width="28"
-          height="28"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#14B8A6"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="11" width="18" height="11" rx="2" />
-          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-        </svg>
-      </div>
+  useKeypad(press)
 
-      <h2 className="mb-1 text-xl font-bold text-white">{title}</h2>
-      {subtitle && <p className="mb-8 text-sm text-white/40">{subtitle}</p>}
+  return (
+    <div className="flex min-h-svh flex-col items-center justify-center bg-white px-6 pb-20 pt-6 lg:py-10">
+      <span className="mb-4 text-navy">
+        <PayloLogo size={40} wordmark={false} />
+      </span>
+
+      <h2 className="mb-1 text-xl font-semibold text-navy">{title}</h2>
+      {subtitle && <p className="mb-6 max-w-xs text-center text-sm text-soft">{subtitle}</p>}
       {!subtitle && <div className="mb-8" />}
 
       {/* Dots */}
       <div
-        className="mb-8 flex items-center gap-5"
+        className="mb-4 flex items-center gap-5"
         aria-label={`${digits.length} of 4 digits entered`}
       >
         {[0, 1, 2, 3].map((i) => (
@@ -76,10 +67,7 @@ export default function PinPad({
             key={i}
             className="h-4 w-4 rounded-full transition-all duration-150"
             style={{
-              background:
-                i < digits.length
-                  ? 'linear-gradient(135deg, #14B8A6, #7C3AED)'
-                  : 'rgba(255,255,255,0.12)',
+              background: i < digits.length ? '#0b1e3d' : '#e2e7e8',
               transform: i < digits.length ? 'scale(1.2)' : 'scale(1)',
             }}
           />
@@ -87,8 +75,12 @@ export default function PinPad({
       </div>
 
       {/* Error */}
-      <div className="mb-4 h-5">
-        {error && <p className="text-center text-sm font-medium text-red-400">{error}</p>}
+      <div className="mb-3 h-5">
+        {error && (
+          <p role="alert" className="text-center text-sm font-medium text-red-700">
+            {error}
+          </p>
+        )}
       </div>
 
       {/* Keypad */}
@@ -99,10 +91,10 @@ export default function PinPad({
             onClick={() => press(key)}
             disabled={key === ''}
             aria-label={key === '⌫' ? 'Delete' : key === '' ? undefined : key}
-            className="flex h-[68px] w-full items-center justify-center rounded-2xl text-xl font-semibold transition-all duration-100 active:scale-95 disabled:invisible"
+            className="flex h-[clamp(48px,8.4svh,68px)] w-full items-center justify-center rounded-2xl text-xl font-semibold transition-all duration-100 active:opacity-80 disabled:invisible"
             style={{
-              background: key === '⌫' ? 'transparent' : 'rgba(255,255,255,0.06)',
-              color: key === '⌫' ? 'rgba(255,255,255,0.45)' : 'white',
+              background: key === '⌫' ? 'transparent' : '#f1f5f4',
+              color: key === '⌫' ? '#56647b' : '#0b1e3d',
             }}
           >
             {key}
@@ -113,11 +105,13 @@ export default function PinPad({
       {onCancel && (
         <button
           onClick={onCancel}
-          className="mt-8 text-sm text-white/35 transition-colors hover:text-white/60"
+          className="mt-4 py-2 text-sm text-soft transition-colors hover:text-navy"
         >
-          Cancel
+          {cancelLabel}
         </button>
       )}
+
+      {footer && <div className="mt-4">{footer}</div>}
     </div>
   )
 }

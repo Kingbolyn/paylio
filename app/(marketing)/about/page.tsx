@@ -1,4 +1,4 @@
-﻿import Link from 'next/link'
+import Link from 'next/link'
 
 export const metadata = {
   title: 'About — Paylio',
@@ -52,19 +52,19 @@ export default function AboutPage() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden pb-16 pt-24 sm:pb-24 sm:pt-32">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(0,200,170,0.10),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,#ebf6f3,transparent)]" />
         <div className="relative mx-auto max-w-7xl px-5 text-center lg:px-8">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-teal">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/25 bg-wash px-3.5 py-1.5 text-xs font-semibold text-teal">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal" />
             About
           </div>
-          <h1 className="mx-auto mb-6 max-w-4xl text-5xl font-black leading-[0.95] tracking-tight lg:text-7xl">
+          <h1 className="mx-auto mb-6 max-w-4xl text-5xl font-medium leading-[0.95] tracking-tight lg:text-7xl">
             Built by people who were frustrated with{' '}
-            <span className="bg-gradient-to-r from-teal to-teal-light bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-teal to-teal bg-clip-text text-transparent">
               existing banking apps.
             </span>
           </h1>
-          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-white/50">
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-soft">
             Paylio started as a question: what would a Nigerian fintech look like if it was built by
             designers and engineers who cared equally about how it worked and how it felt?
           </p>
@@ -74,24 +74,22 @@ export default function AboutPage() {
       {/* Mission statement */}
       <section className="pb-24">
         <div className="mx-auto max-w-4xl px-5 lg:px-8">
-          <div className="rounded-2xl border border-teal/15 bg-gradient-to-br from-teal/[0.07] to-transparent p-10 text-center lg:p-14">
-            <p className="text-2xl font-black leading-tight tracking-tight text-white lg:text-3xl">
+          <div className="rounded-2xl border border-teal/25 bg-gradient-to-br from-teal/[0.07] to-transparent p-10 text-center lg:p-14">
+            <p className="text-2xl font-medium leading-tight tracking-tight text-navy lg:text-3xl">
               &ldquo;Money should be simple to understand, fast to move, and completely within your
               control. That is the whole idea.&rdquo;
             </p>
-            <p className="mt-6 text-sm text-white/35">Paylio founding principle</p>
+            <p className="mt-6 text-sm text-soft">Paylio founding principle</p>
           </div>
         </div>
       </section>
 
       {/* Values */}
-      <section className="border-t border-white/[0.05] py-24">
+      <section className="border-t border-line py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mb-16 text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-teal/70">
-              What we believe
-            </p>
-            <h2 className="text-4xl font-black tracking-tight lg:text-5xl">
+            <p className="mb-3 text-xs font-semibold text-teal">What we believe</p>
+            <h2 className="text-4xl font-medium tracking-tight lg:text-5xl">
               Four principles. Every decision runs through them.
             </h2>
           </div>
@@ -99,11 +97,11 @@ export default function AboutPage() {
             {values.map((v, i) => (
               <div
                 key={v.title}
-                className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-8 transition-all duration-200 hover:border-teal/20"
+                className="rounded-2xl border border-line bg-mist p-8 transition-all duration-200 hover:border-teal/25"
               >
-                <p className="mb-4 text-5xl font-black leading-none text-teal/10">0{i + 1}</p>
-                <h3 className="mb-3 text-xl font-bold text-white">{v.title}</h3>
-                <p className="text-sm leading-relaxed text-white/45">{v.body}</p>
+                <p className="mb-4 text-5xl font-medium leading-none text-teal/10">0{i + 1}</p>
+                <h3 className="mb-3 text-xl font-semibold text-navy">{v.title}</h3>
+                <p className="text-sm leading-relaxed text-soft">{v.body}</p>
               </div>
             ))}
           </div>
@@ -111,37 +109,37 @@ export default function AboutPage() {
       </section>
 
       {/* Timeline */}
-      <section className="border-t border-white/[0.05] py-24">
+      <section className="border-t border-line py-24">
         <div className="mx-auto max-w-4xl px-5 lg:px-8">
           <div className="mb-16 text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-teal/70">
-              How we got here
-            </p>
-            <h2 className="text-4xl font-black tracking-tight lg:text-5xl">The build, in order.</h2>
+            <p className="mb-3 text-xs font-semibold text-teal">How we got here</p>
+            <h2 className="text-4xl font-medium tracking-tight lg:text-5xl">
+              The build, in order.
+            </h2>
           </div>
           <div className="relative">
-            <div className="absolute bottom-0 left-[19px] top-0 w-px bg-white/[0.07]" />
+            <div className="absolute bottom-0 left-[19px] top-0 w-px bg-mist" />
             <div className="flex flex-col gap-12 pl-12">
               {timeline.map((item, i) => (
                 <div key={item.year} className="relative">
                   <div
-                    className={`absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 ${i === 0 ? 'border-teal bg-teal/20' : i === 1 ? 'border-teal/60 bg-navy' : 'border-white/15 bg-navy'}`}
+                    className={`absolute -left-[41px] top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 ${i === 0 ? 'border-teal bg-wash' : i === 1 ? 'border-teal/25 bg-white' : 'border-line bg-white'}`}
                   >
                     {i <= 1 && (
                       <div
-                        className={`h-1.5 w-1.5 rounded-full ${i === 0 ? 'bg-teal' : 'bg-teal/50'}`}
+                        className={`h-1.5 w-1.5 rounded-full ${i === 0 ? 'bg-teal' : 'bg-teal/40'}`}
                       />
                     )}
                   </div>
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
                     <span
-                      className={`w-20 flex-shrink-0 text-sm font-black ${i <= 1 ? 'text-teal' : 'text-white/25'}`}
+                      className={`w-20 flex-shrink-0 text-sm font-medium ${i <= 1 ? 'text-teal' : 'text-soft'}`}
                     >
                       {item.year}
                     </span>
                     <div>
-                      <p className="mb-1 text-base font-bold text-white">{item.label}</p>
-                      <p className="text-sm leading-relaxed text-white/45">{item.body}</p>
+                      <p className="mb-1 text-base font-semibold text-navy">{item.label}</p>
+                      <p className="text-sm leading-relaxed text-soft">{item.body}</p>
                     </div>
                   </div>
                 </div>
@@ -152,15 +150,15 @@ export default function AboutPage() {
       </section>
 
       {/* Portfolio note */}
-      <section className="border-t border-white/[0.05] py-20">
+      <section className="border-t border-line py-20">
         <div className="mx-auto max-w-3xl px-5 lg:px-8">
-          <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-8 text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-white/30">Note</p>
-            <p className="text-sm leading-relaxed text-white/40">
+          <div className="rounded-2xl border border-line bg-mist p-8 text-center">
+            <p className="mb-3 text-xs font-semibold text-soft">Note</p>
+            <p className="text-sm leading-relaxed text-soft">
               Paylio is a portfolio concept built by{' '}
               <Link
                 href="https://apexcodestudio.com.ng"
-                className="text-teal/70 transition-colors hover:text-teal"
+                className="text-teal transition-colors hover:text-teal"
               >
                 Apex Code Studio
               </Link>
@@ -172,20 +170,20 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-white/[0.05] py-24">
+      <section className="border-t border-line py-24">
         <div className="mx-auto max-w-3xl px-5 text-center lg:px-8">
-          <h2 className="mb-5 text-4xl font-black tracking-tight">See what we built.</h2>
-          <p className="mb-10 text-white/45">The full product is interactive in the demo.</p>
+          <h2 className="mb-5 text-4xl font-medium tracking-tight">See what we built.</h2>
+          <p className="mb-10 text-soft">The full product is interactive in the demo.</p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/demo/home"
-              className="inline-flex h-12 items-center rounded-full bg-teal px-8 text-sm font-bold text-navy shadow-teal transition-all hover:bg-teal-light"
+              className="inline-flex h-12 items-center rounded-[14px] bg-navy px-8 text-sm font-semibold text-white transition-all hover:bg-navy-soft"
             >
               Open the Demo
             </Link>
             <Link
               href="/case-study"
-              className="inline-flex h-12 items-center rounded-full border border-white/15 px-8 text-sm font-medium text-white/70 transition-all hover:border-white/30 hover:text-white"
+              className="inline-flex h-12 items-center rounded-[14px] border border-line px-8 text-sm font-medium text-navy transition-all hover:border-line hover:text-navy"
             >
               Read the Case Study
             </Link>

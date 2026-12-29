@@ -29,16 +29,16 @@ export default function SecurityRow({
 
   return (
     <div className="flex items-center gap-4 px-5 py-4">
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-white/[0.06] text-white/50">
+      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-mist text-soft">
         {icon}
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold leading-tight text-white">{label}</p>
-        <p className="mt-0.5 text-xs leading-snug text-white/55">{description}</p>
+        <p className="text-sm font-semibold leading-tight text-navy">{label}</p>
+        <p className="mt-0.5 text-xs leading-snug text-soft">{description}</p>
       </div>
       {!readonly && <Toggle checked={value} onChange={handle} label={label} />}
       {readonly && (
-        <span className="flex-shrink-0 rounded-full bg-teal/10 px-2.5 py-1 text-xs font-semibold text-teal">
+        <span className="flex-shrink-0 rounded-full bg-wash px-2.5 py-1 text-xs font-semibold text-teal">
           Active
         </span>
       )}

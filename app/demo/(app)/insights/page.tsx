@@ -1,14 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { PageShell } from '@/components/layout'
-import {
-  PeriodSelector,
-  InsightsSummary,
-  SpendingDonut,
-  CategoryBreakdown,
-} from '@/components/insights'
+import { PageShell, PageTitle } from '@/components/layout'
+import { PeriodSelector, InsightsSummary, CategoryBreakdown } from '@/components/insights'
 import { useDemoStore, computeInsights, CURRENCY_RATES } from '@/lib/demo-store'
+import { formatCurrency } from '@/lib/utils'
 
 type Period = 'week' | 'month' | 'year'
 
@@ -26,26 +22,23 @@ export default function InsightsPage() {
     categories: raw.categories.map((c) => ({ ...c, amount: c.amount / rate })),
   }
 
+  const top = [...insight.categories].sort((a, b) => b.amount - a.amount)[0]
+
   return (
-    <PageShell>
-      <div className="flex flex-col gap-5 px-5 pb-6 pt-2">
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl font-bold text-white">Spending Insights</h1>
-          <PeriodSelector active={period} onChange={setPeriod} />
-        </div>
-        <InsightsSummary insight={insight} currency={displayCurrency} />
-        <SpendingDonut
-          key={period}
-          categories={insight.categories}
-          totalSpent={insight.totalSpent}
-          currency={displayCurrency}
+    <PageShell
+      hero={
+        <PageTitle
+          title={top ? `${top.label} took ${top.percentage}%` : 'Nothing spent yet'}
+          subtitle={`of the ${formatCurrency(insight.totalSpent, displayCurrency, true)} spent this ${period}`}
         />
-        <div>
-          <p className="mb-1 px-1 text-xs font-semibold uppercase tracking-[0.07em] text-white/35">
-            Breakdown
-          </p>
-          <CategoryBreakdown categories={insight.categories} currency={displayCurrency} />
+      }
+    >
+      <div className="flex flex-col gap-7 px-5 pb-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <PeriodSelector active={period} onChange={setPeriod} />
+          <InsightsSummary insight={insight} currency={displayCurrency} />
         </div>
+        <CategoryBreakdown categories={insight.categories} currency={displayCurrency} />
       </div>
     </PageShell>
   )

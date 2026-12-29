@@ -2,12 +2,16 @@
 
 import { useState } from 'react'
 import { Recipient } from '@/types'
-import { Avatar, Button } from '@/components/ui'
+import { Avatar, Button, Daylight } from '@/components/ui'
 import { cn, getCurrencySymbol } from '@/lib/utils'
-import { useDemoStore } from '@/lib/demo-store'
+import { MIN_TRANSFER, roundMoney, transferFee } from '@/lib/bank'
+import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
+import { useKeypad } from '@/lib/use-keypad'
 
 interface AmountEntryProps {
   recipient: Recipient
+  initialAmount: string
+  initialNote: string
   onConfirm: (amount: string, note: string) => void
   onBack: () => void
 }
@@ -25,17 +29,23 @@ function formatDisplay(raw: string, sym: string): string {
 
 function getDisplaySize(raw: string): string {
   const len = raw.replace('.', '').length
-  if (len <= 5) return 'text-[52px] leading-[60px]'
-  if (len <= 8) return 'text-[40px] leading-[48px]'
-  return 'text-[32px] leading-[40px]'
+  if (len <= 5) return 'text-[52px]'
+  if (len <= 8) return 'text-[40px]'
+  return 'text-[32px]'
 }
 
-export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntryProps) {
-  const { displayCurrency } = useDemoStore()
+export default function AmountEntry({
+  recipient,
+  initialAmount,
+  initialNote,
+  onConfirm,
+  onBack,
+}: AmountEntryProps) {
+  const { displayCurrency, balance, remainingToday, formatMoney, checkTransfer } = useDemoStore()
   const sym = getCurrencySymbol(displayCurrency)
-  const [raw, setRaw] = useState('0')
-  const [note, setNote] = useState('')
-  const [showNote, setShowNote] = useState(false)
+  const [raw, setRaw] = useState(initialAmount)
+  const [note, setNote] = useState(initialNote)
+  const [showNote, setShowNote] = useState(Boolean(initialNote))
 
   function press(key: string) {
     setRaw((prev) => {
@@ -58,86 +68,103 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
     })
   }
 
-  const isValid = parseFloat(raw) > 0
+  useKeypad(press)
+
+  const naira = roundMoney((parseFloat(raw) || 0) * CURRENCY_RATES[displayCurrency])
+  const problem = naira > 0 ? checkTransfer(recipient, naira) : null
+  const fee = transferFee(naira, recipient.bankName)
 
   const keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '.', '0', '⌫']
 
   return (
-    <div className="flex min-h-dvh flex-col bg-navy">
-      {/* Header */}
-      <div className="flex items-center gap-4 px-5 pb-2 pt-4">
-        <button
-          onClick={onBack}
-          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-white/60 transition-all hover:bg-white/[0.11] hover:text-white"
-        >
-          <BackIcon />
-        </button>
-        <h1 className="text-lg font-bold text-white">How much?</h1>
-      </div>
-
-      {/* Recipient pill */}
-      <div className="px-5 pb-4 pt-2">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.06] px-3 py-2">
-          <Avatar initials={recipient.avatarInitials} colorSeed={recipient.name} size="xs" />
-          <span className="text-sm font-semibold text-white">{recipient.name}</span>
-          <span className="text-xs text-white/40">{recipient.bankName}</span>
-        </div>
-      </div>
-
-      {/* Amount display */}
-      <div className="flex flex-1 flex-col items-center justify-center px-5">
-        <div
-          className={cn(
-            'text-center font-extrabold text-white transition-all duration-100',
-            getDisplaySize(raw)
-          )}
-          style={{
-            fontVariantNumeric: 'tabular-nums',
-            fontFeatureSettings: '"tnum" 1',
-            letterSpacing: '-0.04em',
-          }}
-        >
-          {formatDisplay(raw, sym)}
+    <div className="flex min-h-svh flex-col bg-white">
+      <Daylight horizon className="flex flex-1 flex-col pb-9">
+        {/* Header, with who it is going to */}
+        <div className="mx-auto flex w-full max-w-xl items-center gap-3 px-5 pb-2 pt-3">
+          <button
+            onClick={onBack}
+            aria-label="Back"
+            className="in-light-quiet flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full transition-colors"
+          >
+            <BackIcon />
+          </button>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-lg font-semibold leading-tight text-current">How much?</h1>
+            <p className="truncate text-sm leading-tight">
+              To {recipient.name}, {recipient.bankName}
+            </p>
+          </div>
+          <Avatar initials={recipient.avatarInitials} colorSeed={recipient.name} size="sm" />
         </div>
 
-        <div className="mx-auto mt-1 h-[2px] w-16 rounded-full bg-teal/60" />
+        {/* Amount display */}
+        <div className="flex flex-1 flex-col items-center justify-center px-5">
+          <div
+            className={cn(
+              'flex h-[60px] items-center justify-center text-center font-medium text-current',
+              getDisplaySize(raw)
+            )}
+            style={{
+              fontVariantNumeric: 'tabular-nums',
+              fontFeatureSettings: '"tnum" 1',
+              letterSpacing: '-0.04em',
+            }}
+          >
+            {formatDisplay(raw, sym)}
+          </div>
 
-        {/* Note row */}
-        <div className="mt-5 w-full">
-          {showNote ? (
-            <input
-              className="w-full bg-transparent text-center text-sm text-white/60 outline-none placeholder:text-white/25"
-              placeholder="Add a note (optional)"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              maxLength={80}
-              autoFocus
-            />
-          ) : (
-            <button
-              onClick={() => setShowNote(true)}
-              className="w-full text-center text-sm text-white/30 transition-colors hover:text-white/50"
-            >
-              + Add a note
-            </button>
-          )}
+          <div className="mx-auto mt-1 h-[2px] w-16 rounded-full bg-current opacity-40" />
+
+          {/* Why it can't be sent, or what it will cost */}
+          <div className="mt-3 flex h-10 w-full items-start justify-center" aria-live="polite">
+            {problem ? (
+              <p className="text-center text-sm font-semibold leading-snug">{problem}</p>
+            ) : (
+              <p className="text-center text-xs leading-5 text-current">
+                Balance {formatMoney(balance)}
+                {naira >= MIN_TRANSFER && (fee > 0 ? `, fee ${formatMoney(fee)}` : ', no fee')}
+                <br />
+                {formatMoney(remainingToday)} left to send today
+              </p>
+            )}
+          </div>
+
+          {/* Note row */}
+          <div className="mt-1 flex h-9 w-full items-center">
+            {showNote ? (
+              <input
+                className="w-full bg-transparent text-center text-base text-current outline-none placeholder:text-current"
+                placeholder="Add a note (optional)"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                maxLength={80}
+                autoFocus
+              />
+            ) : (
+              <button
+                onClick={() => setShowNote(true)}
+                className="w-full text-center text-sm text-current transition-colors hover:text-current"
+              >
+                + Add a note
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </Daylight>
 
       {/* Keypad */}
-      <div className="px-5 pb-24 lg:pb-3">
-        <div className="mb-4 grid grid-cols-3 gap-2.5">
+      <div className="mx-auto w-full max-w-xl px-5 pb-[76px] lg:pb-3">
+        <div className="mb-3 grid grid-cols-3 gap-2">
           {keys.map((key) => (
             <button
               key={key}
               onClick={() => press(key)}
+              aria-label={key === '⌫' ? 'Delete' : key === '.' ? 'Decimal point' : key}
               className={cn(
-                'flex h-[64px] items-center justify-center rounded-2xl',
-                'text-lg font-semibold text-white',
-                'select-none transition-all duration-100 active:scale-95',
-                key === '⌫'
-                  ? 'bg-white/[0.05] text-white/50'
-                  : 'bg-white/[0.07] hover:bg-white/[0.10]'
+                'flex h-[clamp(44px,calc((100svh-456px)/4),64px)] items-center justify-center rounded-2xl',
+                'text-lg font-semibold text-navy',
+                'select-none transition-all duration-100 active:opacity-80',
+                key === '⌫' ? 'bg-mist text-soft' : 'bg-mist hover:bg-line'
               )}
             >
               {key === '⌫' ? <BackspaceIcon /> : key}
@@ -145,7 +172,12 @@ export default function AmountEntry({ recipient, onConfirm, onBack }: AmountEntr
           ))}
         </div>
 
-        <Button fullWidth size="lg" disabled={!isValid} onClick={() => onConfirm(raw, note)}>
+        <Button
+          fullWidth
+          size="lg"
+          disabled={naira <= 0 || problem !== null}
+          onClick={() => onConfirm(raw, note)}
+        >
           Continue
         </Button>
       </div>

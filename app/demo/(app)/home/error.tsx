@@ -8,14 +8,14 @@ interface Props {
 export default function HomeError({ reset }: Props) {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center px-5 text-center">
-      <p className="mb-6 select-none text-7xl font-black leading-none text-white/[0.05]">!</p>
-      <h2 className="mb-2 text-lg font-bold text-white">Something went wrong</h2>
-      <p className="mb-8 max-w-xs text-sm leading-relaxed text-white/55">
-        This screen ran into a problem. Your account and balance are safe — try reloading.
+      <p className="mb-6 select-none text-7xl font-medium leading-none text-soft">!</p>
+      <h2 className="mb-2 text-lg font-semibold text-navy">Something went wrong</h2>
+      <p className="mb-8 max-w-xs text-sm leading-relaxed text-soft">
+        This screen ran into a problem. Your account and balance are safe. Try reloading.
       </p>
       <button
         onClick={reset}
-        className="h-11 rounded-full bg-teal px-7 text-sm font-bold text-navy shadow-teal transition-all hover:bg-teal-light active:scale-[0.97]"
+        className="h-11 rounded-[14px] bg-navy px-7 text-sm font-semibold text-white transition-all hover:bg-navy-soft active:opacity-80"
       >
         Try again
       </button>

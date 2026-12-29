@@ -19,99 +19,37 @@ export default function ProductShowcase() {
             <div
               className="pointer-events-none absolute inset-0 opacity-25 blur-3xl"
               style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(20,184,166,0.3), transparent 70%)',
+                background: 'radial-gradient(ellipse at center, #ebf6f3, transparent 70%)',
               }}
             />
             <div className="relative flex items-end gap-4">
               <div
-                className="relative hidden w-[190px] translate-y-8 overflow-hidden rounded-[34px] opacity-70 sm:block"
+                className="relative hidden w-[190px] translate-y-8 overflow-hidden rounded-[34px] sm:block"
                 style={{
-                  background: 'linear-gradient(145deg, #0F2547, #071628)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
+                  background: '#ffffff',
+                  border: '5px solid #0b1e3d',
                 }}
               >
-                <div className="min-h-[380px] bg-[#0B1E3D] px-3 pb-4 pt-7">
-                  <p className="mb-3 text-[9px] font-bold text-white">Spending Insights</p>
-                  <div className="mb-3 flex justify-center">
-                    <svg viewBox="0 0 100 100" className="h-20 w-20" aria-hidden="true">
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="36"
-                        fill="none"
-                        stroke="rgba(255,255,255,0.06)"
-                        strokeWidth="14"
-                      />
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="36"
-                        fill="none"
-                        stroke="#A78BFA"
-                        strokeWidth="14"
-                        strokeDasharray="113 226"
-                        strokeDashoffset="0"
-                        transform="rotate(-90 50 50)"
-                      />
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="36"
-                        fill="none"
-                        stroke="#14B8A6"
-                        strokeWidth="14"
-                        strokeDasharray="64 275"
-                        strokeDashoffset="-113"
-                        transform="rotate(-90 50 50)"
-                      />
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r="36"
-                        fill="none"
-                        stroke="#60A5FA"
-                        strokeWidth="14"
-                        strokeDasharray="32 307"
-                        strokeDashoffset="-177"
-                        transform="rotate(-90 50 50)"
-                      />
-                      <text
-                        x="50"
-                        y="47"
-                        textAnchor="middle"
-                        fill="rgba(255,255,255,0.4)"
-                        fontSize="5.5"
-                        fontWeight="600"
-                      >
-                        SPENT
-                      </text>
-                      <text
-                        x="50"
-                        y="56"
-                        textAnchor="middle"
-                        fill="white"
-                        fontSize="7.5"
-                        fontWeight="800"
-                      >
-                        ₦163.4K
-                      </text>
-                    </svg>
-                  </div>
+                <div className="min-h-[380px] bg-white px-3 pb-4 pt-7">
+                  <p className="text-[8px] text-soft">Spent this month</p>
+                  <p className="mb-5 text-lg font-medium tabular-nums text-navy">₦163.4K</p>
                   {[
-                    ['Shopping', '#A78BFA', '59%'],
-                    ['Food', '#14B8A6', '18%'],
-                    ['Transport', '#60A5FA', '13%'],
-                  ].map(([l, c, p]) => (
-                    <div key={l} className="mb-1.5 flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <div className="h-2 w-2 rounded-full" style={{ background: c }} />
-                        <p className="text-[7px] text-white/50">{l}</p>
+                    ['Shopping', '#6a55cf', 59],
+                    ['Food', '#0a7a70', 18],
+                    ['Transport', '#0b1e3d', 13],
+                    ['Bills', '#8fa3b8', 10],
+                  ].map(([label, colour, share]) => (
+                    <div key={label} className="mb-4">
+                      <div className="mb-1.5 flex justify-between text-[8px] font-medium text-navy">
+                        <span>{label}</span>
+                        <span className="tabular-nums">{share}%</span>
                       </div>
-                      <p className="text-[7px] font-bold" style={{ color: c }}>
-                        {p}
-                      </p>
+                      <div className="h-1.5 rounded-full bg-mist">
+                        <div
+                          className="h-full rounded-full"
+                          style={{ width: `${share}%`, background: String(colour) }}
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -119,65 +57,61 @@ export default function ProductShowcase() {
               <div
                 className="relative z-10 w-[210px] overflow-hidden rounded-[38px]"
                 style={{
-                  background: 'linear-gradient(145deg, #1a3a6b, #071628)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  boxShadow: '0 32px 64px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08)',
+                  background: '#ffffff',
+                  border: '5px solid #0b1e3d',
+                  boxShadow: '0 30px 60px -28px rgb(11 30 61 / 0.4)',
                 }}
               >
-                <div className="absolute left-1/2 top-3 z-10 h-3.5 w-14 -translate-x-1/2 rounded-full bg-navy-deep" />
-                <div className="min-h-[420px] bg-[#0B1E3D] px-3.5 pb-4 pt-8">
+                <div className="min-h-[420px] bg-white px-3.5 pb-4 pt-8">
                   <div className="mb-4 flex items-center gap-1.5">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-teal text-[8px] font-bold text-navy">
+                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-navy text-[8px] font-semibold text-white">
                       AO
                     </div>
-                    <p className="text-[10px] font-semibold text-white">Adebayo</p>
+                    <p className="text-[10px] font-semibold text-navy">Adebayo</p>
                   </div>
                   <div
                     className="mb-3 rounded-xl p-3"
                     style={{
-                      background: 'linear-gradient(145deg, #0F2547, #071628)',
-                      border: '1px solid rgba(255,255,255,0.07)',
+                      background: 'linear-gradient(#cfe9e0, #fce6c2)',
                     }}
                   >
-                    <p className="mb-0.5 text-[7px] uppercase tracking-wider text-white/35">
-                      Total Balance
-                    </p>
+                    <p className="mb-0.5 text-[7px] text-navy">Total Balance</p>
                     <p
-                      className="text-xl font-extrabold text-white"
+                      className="text-xl font-medium text-navy"
                       style={{ fontVariantNumeric: 'tabular-nums' }}
                     >
                       ₦2,560,450.50
                     </p>
                     <p className="mt-0.5 text-[7px] text-teal">+12.6% from last month</p>
                     <div className="mt-2.5 flex gap-2">
-                      <div className="flex h-6 flex-1 items-center justify-center rounded-lg bg-teal text-[7px] font-bold text-navy">
+                      <div className="flex h-6 flex-1 items-center justify-center rounded-lg bg-navy text-[7px] font-semibold text-white">
                         Send Money
                       </div>
-                      <div className="flex h-6 flex-1 items-center justify-center rounded-lg bg-white/[0.08] text-[7px] font-semibold text-white/70">
+                      <div className="flex h-6 flex-1 items-center justify-center rounded-lg bg-white/65 text-[7px] font-semibold text-navy">
                         Add Money
                       </div>
                     </div>
                   </div>
-                  <p className="mb-2 text-[8px] font-bold text-white">Recent Transactions</p>
+                  <p className="mb-2 text-[8px] font-semibold text-navy">Recent Transactions</p>
                   {(
                     [
-                      { n: 'Netflix', a: '-₦4,500', c: '#EF4444', icon: 'subscription' },
-                      { n: 'Salary', a: '+₦450K', c: '#14B8A6', icon: 'income' },
-                      { n: 'Shoprite', a: '-₦12.5K', c: '#EF4444', icon: 'shopping' },
+                      { n: 'Netflix', a: '-₦4,500', c: '#0b1e3d', icon: 'subscription' },
+                      { n: 'Salary', a: '+₦450K', c: '#0a7a70', icon: 'income' },
+                      { n: 'Shoprite', a: '-₦12.5K', c: '#0b1e3d', icon: 'shopping' },
                     ] satisfies { n: string; a: string; c: string; icon: MockIconName }[]
                   ).map((t) => (
                     <div
                       key={t.n}
-                      className="flex items-center justify-between border-b border-white/[0.05] py-1.5"
+                      className="flex items-center justify-between border-b border-line py-1.5"
                     >
                       <div className="flex items-center gap-2">
-                        <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-white/[0.06]">
-                          <MockIcon name={t.icon} color="#CBD5E1" size={9} />
+                        <div className="flex h-5 w-5 items-center justify-center rounded-lg bg-mist">
+                          <MockIcon name={t.icon} color="#56647b" size={9} />
                         </div>
-                        <p className="text-[7px] text-white/70">{t.n}</p>
+                        <p className="text-[7px] text-navy">{t.n}</p>
                       </div>
                       <p
-                        className="text-[8px] font-bold"
+                        className="text-[8px] font-semibold"
                         style={{ color: t.c, fontVariantNumeric: 'tabular-nums' }}
                       >
                         {t.a}
@@ -191,27 +125,14 @@ export default function ProductShowcase() {
 
           {/* Copy */}
           <div className="order-1 flex flex-col gap-6 lg:order-2">
-            <p
-              className="text-xs font-bold uppercase tracking-[0.12em]"
-              style={{ color: '#2DD4BF' }}
-            >
+            <p className="text-xs font-semibold" style={{ color: '#0a7a70' }}>
               Product
             </p>
-            <h2 className="text-4xl font-extrabold leading-tight tracking-tight lg:text-5xl">
-              Every naira,
-              <br className="hidden sm:block" />
-              <span
-                style={{
-                  background: 'linear-gradient(135deg, #2DD4BF 0%, #A78BFA 100%)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                }}
-              >
-                one screen.
-              </span>
+            <h2 className="text-4xl font-medium leading-tight tracking-tight lg:text-5xl">
+              Every naira, <br className="hidden sm:block" />
+              <span>one screen.</span>
             </h2>
-            <p className="text-lg leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>
+            <p className="text-lg leading-relaxed" style={{ color: '#56647b' }}>
               Income, transactions, and spending patterns — one dashboard. Quick actions up front,
               full history one tap away. No app-switching.
             </p>
@@ -220,13 +141,13 @@ export default function ProductShowcase() {
                 const [title, desc] = item.split(' — ')
                 return (
                   <li key={title} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-teal/15">
+                    <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-wash">
                       <svg
                         width="10"
                         height="10"
                         viewBox="0 0 24 24"
                         fill="none"
-                        stroke="#14B8A6"
+                        stroke="#0a7a70"
                         strokeWidth="3"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -236,8 +157,8 @@ export default function ProductShowcase() {
                       </svg>
                     </div>
                     <div>
-                      <span className="text-sm font-semibold text-white">{title}</span>
-                      <span className="text-sm text-white/40"> — {desc}</span>
+                      <span className="text-sm font-semibold text-navy">{title}</span>
+                      <span className="text-sm text-soft"> — {desc}</span>
                     </div>
                   </li>
                 )
@@ -246,13 +167,13 @@ export default function ProductShowcase() {
             <div className="mt-2 flex gap-3">
               <Link
                 href="/demo/home"
-                className="inline-flex h-11 items-center justify-center rounded-full bg-teal px-6 text-sm font-bold text-navy shadow-teal transition-all hover:bg-teal-light"
+                className="inline-flex h-11 items-center justify-center rounded-[14px] bg-navy px-6 text-sm font-semibold text-white transition-all hover:bg-navy-soft"
               >
                 Get Started
               </Link>
               <Link
                 href="/product"
-                className="inline-flex h-11 items-center justify-center rounded-full border border-white/[0.12] px-6 text-sm font-semibold text-white/65 transition-all hover:bg-white/[0.05] hover:text-white"
+                className="inline-flex h-11 items-center justify-center rounded-[14px] border border-line px-6 text-sm font-semibold text-navy transition-all hover:bg-line hover:text-navy"
               >
                 View Product
               </Link>

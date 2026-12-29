@@ -1,9 +1,29 @@
 'use client'
 
-import { createContext, useContext, useReducer, useEffect, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { mockTransactions, getTransactionsByDate } from '@/lib/data/transactions'
 import { mockCards } from '@/lib/data/cards'
-import { recentRecipients as defaultRecentRecipients } from '@/lib/data/recipients'
+import { recentRecipients as sampleRecipients } from '@/lib/data/recipients'
+import {
+  applyTopUp,
+  applyTransfer,
+  balanceEffect,
+  checkTransfer,
+  openAccount,
+  remainingToday,
+  toLocalDate,
+} from '@/lib/bank'
+import { accountSchema, type DemoAccount } from '@/lib/demo-schema'
+import { formatCurrency } from '@/lib/utils'
 import type {
   Transaction,
   TransactionCategory,
@@ -30,21 +50,24 @@ export function computeInsights(
   transactions: Transaction[],
   period: 'week' | 'month' | 'year'
 ): SpendingInsight {
-  const now = new Date()
-  const cutoff = new Date(now)
-  if (period === 'week') cutoff.setDate(now.getDate() - 7)
-  else if (period === 'month') cutoff.setMonth(now.getMonth() - 1)
-  else cutoff.setFullYear(now.getFullYear() - 1)
-
-  const filtered = transactions.filter((t) => new Date(t.date) >= cutoff)
-  const debits = filtered.filter((t) => t.type === 'debit')
-  const credits = filtered.filter((t) => t.type === 'credit')
-
-  const totalSpent = debits.reduce((s, t) => s + t.amount, 0)
-  const totalReceived = credits.reduce((s, t) => s + t.amount, 0)
+  const cutoff = new Date()
+  if (period === 'week') cutoff.setDate(cutoff.getDate() - 7)
+  else if (period === 'month') cutoff.setMonth(cutoff.getMonth() - 1)
+  else cutoff.setFullYear(cutoff.getFullYear() - 1)
+  const from = toLocalDate(cutoff)
 
   const byCat: Record<string, number> = {}
-  for (const t of debits) byCat[t.category] = (byCat[t.category] ?? 0) + t.amount
+  let totalSpent = 0
+  let totalReceived = 0
+  for (const t of transactions) {
+    if (t.date < from) continue
+    const effect = balanceEffect(t)
+    if (effect > 0) totalReceived += effect
+    if (effect < 0) {
+      totalSpent -= effect
+      byCat[t.category] = (byCat[t.category] ?? 0) - effect
+    }
+  }
 
   const categories: SpendingCategory[] = Object.entries(byCat)
     .map(([cat, amount]) => ({
@@ -59,33 +82,8 @@ export function computeInsights(
   return { period, totalSpent, totalReceived, categories }
 }
 
-// ── State ──────────────────────────────────────────────────────
-interface DemoState {
-  userName: string
-  balance: number
-  transactions: Transaction[]
-  cards: Card[]
-  recentRecipients: Recipient[]
-  pin: string | null
-  biometricEnabled: boolean
-  sessionUnlocked: boolean
-  displayCurrency: SupportedCurrency
-}
-
-type Action =
-  | { type: 'SET_NAME'; name: string }
-  | { type: 'SEND_MONEY'; amount: number; merchant: string; category: TransactionCategory }
-  | { type: 'ADD_MONEY'; amount: number }
-  | { type: 'SET_PIN'; pin: string }
-  | { type: 'CLEAR_PIN' }
-  | { type: 'TOGGLE_BIOMETRIC' }
-  | { type: 'UNLOCK_SESSION' }
-  | { type: 'SET_CURRENCY'; currency: SupportedCurrency }
-  | { type: 'SET_CARD_LIMIT'; cardId: string; limit: number }
-  | { type: 'ADD_RECENT_RECIPIENT'; recipient: Recipient }
-  | { type: 'HYDRATE'; partial: Partial<DemoState> }
-
-export type SupportedCurrency = 'NGN' | 'USD' | 'GBP' | 'EUR'
+// ── Currency ───────────────────────────────────────────────────
+export type SupportedCurrency = DemoAccount['displayCurrency']
 
 export const CURRENCY_RATES: Record<SupportedCurrency, number> = {
   NGN: 1,
@@ -106,176 +104,173 @@ function getInitials(name: string): string {
   return parts.map((w) => w[0]?.toUpperCase() ?? '').join('') || 'P'
 }
 
-const INITIAL_BALANCE = 50_000_000
+// ── Saved account ──────────────────────────────────────────────
+// The whole account lives in the visitor's own browser. Nothing is sent anywhere.
+const LS_KEY = 'paylio_demo_v2'
+const OLD_KEY = 'paylio_demo_v1'
 
-const INITIAL: DemoState = {
-  userName: '',
-  balance: INITIAL_BALANCE,
-  transactions: mockTransactions,
-  cards: mockCards,
-  recentRecipients: defaultRecentRecipients,
-  pin: null,
-  biometricEnabled: false,
-  sessionUnlocked: false,
-  displayCurrency: 'NGN',
-}
-
-function reducer(state: DemoState, action: Action): DemoState {
-  switch (action.type) {
-    case 'SET_NAME':
-      return { ...state, userName: action.name }
-
-    case 'SEND_MONEY': {
-      const now = new Date()
-      const txn: Transaction = {
-        id: `txn_live_${Date.now()}`,
-        merchant: action.merchant,
-        category: action.category,
-        amount: action.amount,
-        currency: 'NGN',
-        type: 'debit',
-        date: now.toISOString().slice(0, 10),
-        time: now.toTimeString().slice(0, 5),
-        status: 'completed',
-      }
-      return {
-        ...state,
-        balance: state.balance - action.amount,
-        transactions: [txn, ...state.transactions],
-      }
-    }
-
-    case 'ADD_MONEY': {
-      const now = new Date()
-      const txn: Transaction = {
-        id: `txn_live_${Date.now()}`,
-        merchant: 'Funds Added',
-        category: 'transfer',
-        amount: action.amount,
-        currency: 'NGN',
-        type: 'credit',
-        date: now.toISOString().slice(0, 10),
-        time: now.toTimeString().slice(0, 5),
-        status: 'completed',
-      }
-      return {
-        ...state,
-        balance: state.balance + action.amount,
-        transactions: [txn, ...state.transactions],
-      }
-    }
-
-    case 'SET_PIN':
-      return { ...state, pin: action.pin }
-
-    case 'CLEAR_PIN':
-      return { ...state, pin: null }
-
-    case 'TOGGLE_BIOMETRIC':
-      return { ...state, biometricEnabled: !state.biometricEnabled }
-
-    case 'UNLOCK_SESSION':
-      return { ...state, sessionUnlocked: true }
-
-    case 'SET_CURRENCY':
-      return { ...state, displayCurrency: action.currency }
-
-    case 'SET_CARD_LIMIT':
-      return {
-        ...state,
-        cards: state.cards.map((c) =>
-          c.id === action.cardId
-            ? { ...c, spendingLimit: action.limit, spendingUsed: c.spendingUsed ?? 0 }
-            : c
-        ),
-      }
-
-    case 'ADD_RECENT_RECIPIENT': {
-      const exists = state.recentRecipients.some((r) => r.id === action.recipient.id)
-      const updated = exists
-        ? state.recentRecipients
-        : [action.recipient, ...state.recentRecipients].slice(0, 10)
-      return { ...state, recentRecipients: updated }
-    }
-
-    case 'HYDRATE':
-      return { ...state, ...action.partial }
-
-    default:
-      return state
+function parseAccount(raw: string | null): DemoAccount | null {
+  if (!raw) return null
+  try {
+    const result = accountSchema.safeParse(JSON.parse(raw))
+    return result.success ? result.data : null
+  } catch {
+    return null
   }
 }
 
-// ── Store interface ────────────────────────────────────────────
-export interface DemoStore extends DemoState {
-  userInitials: string
-  setUserName: (name: string) => void
-  sendMoney: (amount: number, merchant: string, category?: TransactionCategory) => void
-  addMoney: (amount: number) => void
-  setPin: (pin: string) => void
-  clearPin: () => void
-  verifyPin: (pin: string) => boolean
-  toggleBiometric: () => void
-  unlockSession: () => void
-  setCurrency: (currency: SupportedCurrency) => void
-  setCardLimit: (cardId: string, limit: number) => void
-  addRecentRecipient: (recipient: Recipient) => void
-  groupedTransactions: [string, Transaction[]][]
+// ── Session: decides between opening an account and using one ──
+interface DemoSession {
+  /** False until the browser's saved account has been read */
+  ready: boolean
+  account: DemoAccount | null
+  start: (account: DemoAccount) => void
+  reset: () => void
+  update: (change: (current: DemoAccount) => DemoAccount) => void
+  current: () => DemoAccount | null
+  unlocked: boolean
+  unlock: () => void
 }
 
-const Ctx = createContext<DemoStore | null>(null)
-const LS_KEY = 'paylio_demo_v1'
+const SessionCtx = createContext<DemoSession | null>(null)
 
 export function DemoProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, INITIAL)
+  const [ready, setReady] = useState(false)
+  const [account, setAccount] = useState<DemoAccount | null>(null)
+  const [unlocked, setUnlocked] = useState(false)
+  // Always the latest account, so two quick actions can never both spend the same money
+  const latest = useRef<DemoAccount | null>(null)
 
-  useEffect(() => {
+  const save = useCallback((next: DemoAccount | null) => {
+    latest.current = next
+    setAccount(next)
     try {
-      const raw = localStorage.getItem(LS_KEY)
-      if (raw) {
-        const saved = JSON.parse(raw) as Partial<DemoState>
-        dispatch({ type: 'HYDRATE', partial: { ...saved, sessionUnlocked: false } })
-      }
-    } catch {}
+      if (next) localStorage.setItem(LS_KEY, JSON.stringify(next))
+      else localStorage.removeItem(LS_KEY)
+    } catch {
+      // Storage is blocked or full: the demo still works until the page is closed
+    }
   }, [])
 
   useEffect(() => {
     try {
-      localStorage.setItem(
-        LS_KEY,
-        JSON.stringify({
-          userName: state.userName,
-          pin: state.pin,
-          biometricEnabled: state.biometricEnabled,
-          displayCurrency: state.displayCurrency,
-        })
-      )
-    } catch {}
-  }, [state.userName, state.pin, state.biometricEnabled, state.displayCurrency, state.cards])
+      localStorage.removeItem(OLD_KEY)
+      latest.current = parseAccount(localStorage.getItem(LS_KEY))
+      setAccount(latest.current)
+    } catch {
+      // Storage is blocked: start with no saved account
+    }
+    setReady(true)
 
-  const store: DemoStore = {
-    ...state,
-    userInitials: getInitials(state.userName),
-    setUserName: (name) => dispatch({ type: 'SET_NAME', name }),
-    sendMoney: (amount, merchant, category = 'transfer') =>
-      dispatch({ type: 'SEND_MONEY', amount, merchant, category }),
-    addMoney: (amount) => dispatch({ type: 'ADD_MONEY', amount }),
-    setPin: (pin) => dispatch({ type: 'SET_PIN', pin }),
-    clearPin: () => dispatch({ type: 'CLEAR_PIN' }),
-    verifyPin: (pin) => state.pin === pin,
-    toggleBiometric: () => dispatch({ type: 'TOGGLE_BIOMETRIC' }),
-    unlockSession: () => dispatch({ type: 'UNLOCK_SESSION' }),
-    setCurrency: (currency) => dispatch({ type: 'SET_CURRENCY', currency }),
-    setCardLimit: (cardId, limit) => dispatch({ type: 'SET_CARD_LIMIT', cardId, limit }),
-    addRecentRecipient: (recipient) => dispatch({ type: 'ADD_RECENT_RECIPIENT', recipient }),
-    groupedTransactions: getTransactionsByDate(state.transactions),
-  }
+    // Keep a second open tab on the same balance
+    function onStorage(e: StorageEvent) {
+      if (e.key !== LS_KEY && e.key !== null) return
+      latest.current = parseAccount(e.newValue)
+      setAccount(latest.current)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
-  return <Ctx.Provider value={store}>{children}</Ctx.Provider>
+  const session = useMemo<DemoSession>(
+    () => ({
+      ready,
+      account,
+      unlocked,
+      unlock: () => setUnlocked(true),
+      current: () => latest.current,
+      start: (next) => {
+        save(next)
+        setUnlocked(true)
+      },
+      reset: () => {
+        save(null)
+        setUnlocked(false)
+      },
+      update: (change) => {
+        if (latest.current) save(change(latest.current))
+      },
+    }),
+    [ready, account, unlocked, save]
+  )
+
+  return <SessionCtx.Provider value={session}>{children}</SessionCtx.Provider>
 }
 
-export function useDemoStore(): DemoStore {
-  const ctx = useContext(Ctx)
-  if (!ctx) throw new Error('useDemoStore must be used within DemoProvider')
+export function useDemoSession(): DemoSession {
+  const ctx = useContext(SessionCtx)
+  if (!ctx) throw new Error('useDemoSession must be used within DemoProvider')
   return ctx
+}
+
+export function createDemoAccount(userName: string, pin: string): DemoAccount {
+  return openAccount({
+    userName,
+    pin,
+    sampleTransactions: mockTransactions,
+    recentRecipients: sampleRecipients,
+  })
+}
+
+// ── Store: everything the signed-in screens use ────────────────
+export interface DemoStore extends Omit<DemoAccount, 'transactions' | 'pin'> {
+  transactions: Transaction[]
+  cards: Card[]
+  userInitials: string
+  groupedTransactions: [string, Transaction[]][]
+  remainingToday: number
+  /** Shows a naira amount in the currency the visitor picked */
+  formatMoney: (naira: number) => string
+  setUserName: (name: string) => void
+  checkTransfer: (recipient: Recipient, amount: number) => string | null
+  /** Records the transfer as completed or failed, and returns its record */
+  sendMoney: (input: {
+    recipient: Recipient
+    amount: number
+    note?: string
+    refusedBecause?: string
+  }) => Transaction
+  addMoney: (amount: number) => void
+  setPin: (pin: string) => void
+  verifyPin: (pin: string) => boolean
+  toggleBiometric: () => void
+  setCurrency: (currency: SupportedCurrency) => void
+  setCardLimit: (cardId: string, limit: number) => void
+}
+
+/** Only for screens inside the demo shell, which renders them once an account exists. */
+export function useDemoStore(): DemoStore {
+  const { account, current, update } = useDemoSession()
+  if (!account) throw new Error('useDemoStore needs an open demo account')
+
+  const { pin: _pin, ...open } = account
+  const rate = CURRENCY_RATES[account.displayCurrency]
+  const formatMoney = (naira: number) => formatCurrency(naira / rate, account.displayCurrency)
+
+  return {
+    ...open,
+    cards: mockCards.map((card) => {
+      const limit = account.cardLimits[card.id]
+      return limit === undefined ? card : { ...card, spendingLimit: limit, spendingUsed: 0 }
+    }),
+    userInitials: getInitials(account.userName),
+    groupedTransactions: getTransactionsByDate(account.transactions),
+    remainingToday: remainingToday(account.transactions, new Date()),
+    formatMoney,
+    setUserName: (userName) => update((a) => ({ ...a, userName })),
+    checkTransfer: (recipient, amount) =>
+      checkTransfer(account, recipient, amount, new Date(), formatMoney),
+    sendMoney: (input) => {
+      const result = applyTransfer(current() ?? account, input, new Date(), formatMoney)
+      update(() => result.account)
+      return result.transaction
+    },
+    addMoney: (amount) => update((a) => applyTopUp(a, amount, new Date()).account),
+    setPin: (pin) => update((a) => ({ ...a, pin })),
+    verifyPin: (pin) => account.pin === pin,
+    toggleBiometric: () => update((a) => ({ ...a, biometricEnabled: !a.biometricEnabled })),
+    setCurrency: (displayCurrency) => update((a) => ({ ...a, displayCurrency })),
+    setCardLimit: (cardId, limit) =>
+      update((a) => ({ ...a, cardLimits: { ...a.cardLimits, [cardId]: limit } })),
+  }
 }

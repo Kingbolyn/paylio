@@ -1,4 +1,4 @@
-﻿import Link from 'next/link'
+import Link from 'next/link'
 
 export const metadata = {
   title: 'Security — Paylio',
@@ -50,27 +50,27 @@ export default function SecurityPage() {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden pb-16 pt-24 sm:pb-24 sm:pt-32">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(0,200,170,0.10),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,#ebf6f3,transparent)]" />
         <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
             <div>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-teal">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-teal/25 bg-wash px-3.5 py-1.5 text-xs font-semibold text-teal">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-teal" />
                 Security
               </div>
-              <h1 className="mb-6 text-5xl font-black leading-[0.95] tracking-tight lg:text-6xl">
+              <h1 className="mb-6 text-5xl font-medium leading-[0.95] tracking-tight lg:text-6xl">
                 Your money is safe.{' '}
-                <span className="bg-gradient-to-r from-teal to-teal-light bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-teal to-teal bg-clip-text text-transparent">
                   We can prove it.
                 </span>
               </h1>
-              <p className="mb-10 max-w-lg text-lg leading-relaxed text-white/50">
+              <p className="mb-10 max-w-lg text-lg leading-relaxed text-soft">
                 Security is not a feature added on top of Paylio. It is the foundation every other
                 feature is built on.
               </p>
               <Link
                 href="/demo/home"
-                className="inline-flex h-12 items-center rounded-full bg-teal px-7 text-sm font-bold text-navy shadow-teal transition-all hover:bg-teal-light"
+                className="inline-flex h-12 items-center rounded-[14px] bg-navy px-7 text-sm font-semibold text-white transition-all hover:bg-navy-soft"
               >
                 See the Security Screen
               </Link>
@@ -80,23 +80,23 @@ export default function SecurityPage() {
             <div className="flex justify-center lg:justify-end">
               <div className="relative h-72 w-72">
                 <div
-                  className="absolute inset-0 animate-ping rounded-full border border-teal/10"
+                  className="absolute inset-0 animate-ping rounded-full border border-teal/25"
                   style={{ animationDuration: '3s' }}
                 />
-                <div className="absolute inset-6 rounded-full border border-teal/15" />
-                <div className="absolute inset-12 rounded-full border border-teal/20" />
+                <div className="absolute inset-6 rounded-full border border-teal/25" />
+                <div className="absolute inset-12 rounded-full border border-teal/25" />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-teal/25 bg-teal/10 backdrop-blur-sm">
+                  <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-teal/25 bg-wash backdrop-blur-sm">
                     <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2Z"
-                        fill="rgba(0,200,170,0.15)"
-                        stroke="#00C8AA"
+                        fill="#ebf6f3"
+                        stroke="#0a7a70"
                         strokeWidth="1.5"
                       />
                       <path
                         d="M9 12l2 2.5 4-4.5"
-                        stroke="#00C8AA"
+                        stroke="#0a7a70"
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -127,12 +127,9 @@ export default function SecurityPage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {certBadges.map((b) => (
-              <div
-                key={b.label}
-                className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 text-center"
-              >
-                <p className="mb-1 text-2xl font-black text-teal">{b.label}</p>
-                <p className="text-xs text-white/35">{b.sub}</p>
+              <div key={b.label} className="rounded-2xl border border-line bg-mist p-6 text-center">
+                <p className="mb-1 text-2xl font-medium text-teal">{b.label}</p>
+                <p className="text-xs text-soft">{b.sub}</p>
               </div>
             ))}
           </div>
@@ -140,13 +137,11 @@ export default function SecurityPage() {
       </section>
 
       {/* Security layers */}
-      <section className="border-t border-white/[0.05] py-24">
+      <section className="border-t border-line py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mb-16 text-center">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.15em] text-teal/70">
-              Six layers of protection
-            </p>
-            <h2 className="text-4xl font-black tracking-tight lg:text-5xl">
+            <p className="mb-3 text-xs font-semibold text-teal">Six layers of protection</p>
+            <h2 className="text-4xl font-medium tracking-tight lg:text-5xl">
               Security that goes all the way down.
             </h2>
           </div>
@@ -154,11 +149,13 @@ export default function SecurityPage() {
             {layers.map((layer) => (
               <div
                 key={layer.number}
-                className="group rounded-2xl border border-white/[0.07] bg-white/[0.02] p-7 transition-all duration-200 hover:border-teal/20 hover:bg-white/[0.04]"
+                className="group rounded-2xl border border-line bg-mist p-7 transition-all duration-200 hover:border-teal/25 hover:bg-line"
               >
-                <p className="mb-4 text-4xl font-black leading-none text-teal/15">{layer.number}</p>
-                <h3 className="mb-3 text-base font-bold text-white">{layer.title}</h3>
-                <p className="text-sm leading-relaxed text-white/45">{layer.body}</p>
+                <p className="mb-4 text-4xl font-medium leading-none text-teal/15">
+                  {layer.number}
+                </p>
+                <h3 className="mb-3 text-base font-semibold text-navy">{layer.title}</h3>
+                <p className="text-sm leading-relaxed text-soft">{layer.body}</p>
               </div>
             ))}
           </div>
@@ -166,23 +163,21 @@ export default function SecurityPage() {
       </section>
 
       {/* Live app callout */}
-      <section className="border-t border-white/[0.05] py-24">
+      <section className="border-t border-line py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-teal/15 bg-gradient-to-br from-teal/[0.07] to-transparent p-10 lg:grid-cols-2 lg:p-16">
+          <div className="grid grid-cols-1 items-center gap-10 rounded-2xl border border-teal/25 bg-gradient-to-br from-teal/[0.07] to-transparent p-10 lg:grid-cols-2 lg:p-16">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-teal/70">
-                In the demo
-              </p>
-              <h2 className="mb-4 text-3xl font-black tracking-tight lg:text-4xl">
+              <p className="mb-4 text-xs font-semibold text-teal">In the demo</p>
+              <h2 className="mb-4 text-3xl font-medium tracking-tight lg:text-4xl">
                 The Security screen is fully interactive.
               </h2>
-              <p className="mb-8 leading-relaxed text-white/50">
+              <p className="mb-8 leading-relaxed text-soft">
                 Toggle biometric lock, review connected devices, and trigger the account lock flow
                 inside the demo app. Every control is wired up.
               </p>
               <Link
                 href="/demo/security"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-teal px-6 text-sm font-bold text-navy shadow-teal transition-all hover:bg-teal-light"
+                className="inline-flex h-11 items-center gap-2 rounded-[14px] bg-navy px-6 text-sm font-semibold text-white transition-all hover:bg-navy-soft"
               >
                 Open Security Screen
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -203,21 +198,18 @@ export default function SecurityPage() {
                 { label: 'Transaction Alerts', status: 'Enabled', on: true },
                 { label: 'Device Trust', status: '2 devices', on: false },
               ].map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-4"
-                >
+                <div key={item.label} className="rounded-xl border border-line bg-mist p-4">
                   <div className="mb-2 flex items-start justify-between">
-                    <p className="text-xs leading-tight text-white/60">{item.label}</p>
+                    <p className="text-xs leading-tight text-navy">{item.label}</p>
                     <div
-                      className={`relative h-3 w-6 flex-shrink-0 rounded-full ${item.on ? 'bg-teal' : 'bg-white/10'}`}
+                      className={`relative h-3 w-6 flex-shrink-0 rounded-full ${item.on ? 'bg-navy' : 'bg-mist'}`}
                     >
                       <div
                         className={`absolute top-0.5 h-2 w-2 rounded-full bg-white transition-all ${item.on ? 'right-0.5' : 'left-0.5'}`}
                       />
                     </div>
                   </div>
-                  <p className={`text-xs font-semibold ${item.on ? 'text-teal' : 'text-white/30'}`}>
+                  <p className={`text-xs font-semibold ${item.on ? 'text-teal' : 'text-soft'}`}>
                     {item.status}
                   </p>
                 </div>

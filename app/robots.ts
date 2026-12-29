@@ -7,7 +7,13 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/demo/transfer', '/demo/insights', '/demo/cards', '/demo/security'],
+        disallow: [
+          '/demo/transfer',
+          '/demo/history',
+          '/demo/insights',
+          '/demo/cards',
+          '/demo/security',
+        ],
       },
     ],
     sitemap: `${env.appUrl}/sitemap.xml`,

@@ -18,13 +18,8 @@ const sizes: Record<AvatarSize, { container: string; text: string }> = {
 }
 
 const palette = [
-  { bg: 'rgba(20, 184, 166, 0.20)', text: '#14B8A6' },
-  { bg: 'rgba(59, 130, 246, 0.20)', text: '#60A5FA' },
-  { bg: 'rgba(139, 92, 246, 0.20)', text: '#A78BFA' },
-  { bg: 'rgba(245, 158, 11, 0.20)', text: '#FCD34D' },
-  { bg: 'rgba(236, 72, 153, 0.20)', text: '#F472B6' },
-  { bg: 'rgba(16, 185, 129, 0.20)', text: '#34D399' },
-  { bg: 'rgba(249, 115, 22, 0.20)', text: '#FB923C' },
+  { bg: '#d9eeea', text: '#075f57' },
+  { bg: '#e6e1f8', text: '#4a37a8' },
 ]
 
 function pickColor(seed: string) {

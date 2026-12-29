@@ -106,7 +106,7 @@ export function ShieldIcon() {
       height="14"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="rgba(20,184,166,0.6)"
+      stroke="#ebf6f3"
       strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"

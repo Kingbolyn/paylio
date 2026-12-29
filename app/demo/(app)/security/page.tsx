@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { PageShell } from '@/components/layout'
+import { PageShell, PageTitle } from '@/components/layout'
 import { DeviceCard } from '@/components/security'
 import {
   FingerprintIcon,
@@ -13,21 +13,15 @@ import {
 } from '@/components/security'
 import { useDemoStore } from '@/lib/demo-store'
 import PinPad from '@/components/demo/PinPad'
+import ResetDemo from '@/components/demo/ResetDemo'
+import { nameSchema } from '@/lib/demo-schema'
 import { mockDeviceSessions } from '@/lib/data'
 
 type PinFlow = null | 'enter-new' | 'confirm-new' | 'verify-before-change'
 
 export default function SecurityPage() {
-  const {
-    pin,
-    setPin,
-    clearPin,
-    verifyPin,
-    biometricEnabled,
-    toggleBiometric,
-    userName,
-    setUserName,
-  } = useDemoStore()
+  const { setPin, verifyPin, biometricEnabled, toggleBiometric, userName, setUserName } =
+    useDemoStore()
 
   const [pinFlow, setPinFlow] = useState<PinFlow>(null)
   const [newPin, setNewPin] = useState('')
@@ -35,6 +29,7 @@ export default function SecurityPage() {
   const [pinSuccess, setPinSuccess] = useState('')
 
   // Name editing
+  const [nameError, setNameError] = useState('')
   const [editingName, setEditingName] = useState(false)
   const [nameInput, setNameInput] = useState(userName)
 
@@ -47,9 +42,9 @@ export default function SecurityPage() {
   const [largeTransferAlert, setLargeTransferAlert] = useState(true)
 
   /* ── PIN flow handlers ── */
-  function startSetPin() {
+  function startChangePin() {
     setPinError('')
-    setPinFlow('enter-new')
+    setPinFlow('verify-before-change')
   }
 
   function handleEnterNew(entered: string) {
@@ -62,10 +57,10 @@ export default function SecurityPage() {
       setPin(entered)
       setPinFlow(null)
       setNewPin('')
-      setPinSuccess('PIN set successfully.')
+      setPinSuccess('PIN changed.')
       setTimeout(() => setPinSuccess(''), 3000)
     } else {
-      setPinError("PINs don't match — try again.")
+      setPinError('Those PINs were different. Try again.')
       setTimeout(() => {
         setPinError('')
         setPinFlow('enter-new')
@@ -73,18 +68,12 @@ export default function SecurityPage() {
     }
   }
 
-  function startRemovePin() {
-    setPinFlow('verify-before-change')
-  }
-
   function handleVerifyBeforeChange(entered: string) {
     if (verifyPin(entered)) {
-      clearPin()
-      setPinFlow(null)
-      setPinSuccess('PIN removed.')
-      setTimeout(() => setPinSuccess(''), 3000)
+      setPinError('')
+      setPinFlow('enter-new')
     } else {
-      setPinError('Incorrect PIN.')
+      setPinError('Wrong PIN. Try again.')
       setTimeout(() => setPinError(''), 2200)
     }
   }
@@ -144,7 +133,7 @@ export default function SecurityPage() {
       } else if (name === 'NotSupportedError') {
         setBioError('Biometrics not supported on this device.')
       } else {
-        setBioError('Biometric setup failed — please try again.')
+        setBioError('Biometric setup did not work. Please try again.')
       }
       setTimeout(() => setBioError(''), 4000)
     }
@@ -152,8 +141,13 @@ export default function SecurityPage() {
 
   /* ── Name save ── */
   function saveName() {
-    const trimmed = nameInput.trim()
-    if (trimmed) setUserName(trimmed)
+    const result = nameSchema.safeParse(nameInput)
+    if (!result.success) {
+      setNameError(result.error.issues[0]?.message ?? 'Enter your name.')
+      return
+    }
+    setUserName(result.data)
+    setNameError('')
     setEditingName(false)
   }
 
@@ -161,8 +155,9 @@ export default function SecurityPage() {
   if (pinFlow === 'enter-new')
     return (
       <PinPad
-        title={pin ? 'Enter new PIN' : 'Set your PIN'}
-        subtitle="Choose a 4-digit PIN for your account"
+        key="new"
+        title="Choose a new PIN"
+        subtitle="Use a made-up one, not your bank PIN."
         onComplete={handleEnterNew}
         onCancel={() => setPinFlow(null)}
         error={pinError}
@@ -172,7 +167,8 @@ export default function SecurityPage() {
   if (pinFlow === 'confirm-new')
     return (
       <PinPad
-        title="Confirm PIN"
+        key="confirm"
+        title="Enter it again"
         subtitle="Re-enter the same 4 digits"
         onComplete={handleConfirmNew}
         onCancel={() => setPinFlow(null)}
@@ -183,8 +179,9 @@ export default function SecurityPage() {
   if (pinFlow === 'verify-before-change')
     return (
       <PinPad
-        title="Enter current PIN"
-        subtitle="Verify your identity to remove PIN"
+        key="current"
+        title="Enter your current PIN"
+        subtitle="We check it is you before changing it."
         onComplete={handleVerifyBeforeChange}
         onCancel={() => setPinFlow(null)}
         error={pinError}
@@ -192,20 +189,14 @@ export default function SecurityPage() {
     )
 
   return (
-    <PageShell>
-      <div className="flex flex-col gap-1 pb-6 pt-2">
-        {/* Header */}
-        <div className="mb-4 px-5">
-          <h1 className="text-xl font-bold text-white">Security</h1>
-          <p className="mt-1 text-sm text-white/55">
-            Your money, protected. Here&rsquo;s exactly how.
-          </p>
-        </div>
-
+    <PageShell
+      hero={<PageTitle title="Security" subtitle="Your money, protected. Here’s exactly how." />}
+    >
+      <div className="flex flex-col gap-1 pb-6">
         {/* ── Profile ── */}
         <SectionLabel>Profile</SectionLabel>
-        <div className="mx-5 overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.03] px-4 py-4">
-          <p className="mb-1 text-xs font-semibold text-white/40">Display name</p>
+        <div className="mx-5 overflow-hidden rounded-3xl border border-line bg-mist px-4 py-4">
+          <p className="mb-1 text-xs font-semibold text-soft">Display name</p>
           {editingName ? (
             <div className="flex items-center gap-2">
               <input
@@ -213,34 +204,35 @@ export default function SecurityPage() {
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && saveName()}
-                className="flex-1 rounded-xl bg-white/[0.07] px-3 py-2 text-sm text-white outline-none"
-                style={{ border: '1px solid rgba(20,184,166,0.4)' }}
+                className="min-w-0 flex-1 rounded-xl bg-white px-3 py-2 text-base text-navy outline-none"
+                style={{ border: '1px solid #c4ddd8' }}
               />
               <button
                 onClick={saveName}
-                className="rounded-xl bg-teal px-3 py-2 text-xs font-bold text-navy"
+                className="rounded-xl bg-navy px-3 py-2 text-xs font-semibold text-white"
               >
                 Save
               </button>
               <button
                 onClick={() => {
                   setEditingName(false)
+                  setNameError('')
                   setNameInput(userName)
                 }}
-                className="rounded-xl bg-white/[0.07] px-3 py-2 text-xs font-medium text-white/50"
+                className="rounded-xl bg-white px-3 py-2 text-xs font-medium text-soft"
               >
                 Cancel
               </button>
             </div>
           ) : (
             <div className="flex items-center justify-between">
-              <p className="text-sm font-semibold text-white">{userName}</p>
+              <p className="text-sm font-semibold text-navy">{userName}</p>
               <button
                 onClick={() => {
                   setEditingName(true)
                   setNameInput(userName)
                 }}
-                className="text-xs font-medium text-teal transition-colors hover:text-teal-light"
+                className="text-xs font-medium text-teal transition-colors hover:text-teal"
               >
                 Edit
               </button>
@@ -248,17 +240,23 @@ export default function SecurityPage() {
           )}
         </div>
 
+        {nameError && (
+          <p role="alert" className="px-5 pt-2 text-xs text-red-700">
+            {nameError}
+          </p>
+        )}
+
         {/* ── Authentication ── */}
         <SectionLabel>Authentication</SectionLabel>
-        <div className="mx-5 divide-y divide-white/[0.06] overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.03]">
+        <div className="mx-5 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-mist">
           {/* Biometric */}
           <div className="flex items-center gap-4 px-4 py-4">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white/[0.06]">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white">
               <FingerprintIcon />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-semibold text-white">Biometric Login</p>
-              <p className={`text-xs ${bioError ? 'text-red-400' : 'text-white/40'}`}>
+              <p className="text-sm font-semibold text-navy">Biometric Login</p>
+              <p className={`text-xs ${bioError ? 'text-red-700' : 'text-soft'}`}>
                 {bioError
                   ? bioError
                   : bioScan === 'scanning'
@@ -270,7 +268,7 @@ export default function SecurityPage() {
               onClick={handleBiometricToggle}
               aria-pressed={biometricEnabled}
               className="relative h-6 w-11 rounded-full transition-all duration-300 focus:outline-none"
-              style={{ background: biometricEnabled ? '#14B8A6' : 'rgba(255,255,255,0.12)' }}
+              style={{ background: biometricEnabled ? '#0a7a70' : '#aab4bf' }}
             >
               <span
                 className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300"
@@ -281,61 +279,42 @@ export default function SecurityPage() {
 
           {/* 2FA */}
           <div className="flex items-center gap-4 px-4 py-4">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white/[0.06]">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white">
               <ShieldCheckIcon />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-semibold text-white">Two-Factor Authentication</p>
-              <p className="text-xs text-white/40">Extra layer of security on every login</p>
+              <p className="text-sm font-semibold text-navy">Two-Factor Authentication</p>
+              <p className="text-xs text-soft">Extra layer of security on every login</p>
             </div>
-            <span className="rounded-full bg-teal/10 px-2.5 py-1 text-[10px] font-bold text-teal">
+            <span className="rounded-full bg-wash px-2.5 py-1 text-xs font-semibold text-teal">
               ON
             </span>
           </div>
 
           {/* Transaction PIN */}
           <div className="flex items-start gap-4 px-4 py-4">
-            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white/[0.06]">
+            <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white">
               <KeyIcon />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-semibold text-white">Transaction PIN</p>
-              <p className="text-xs text-white/40">
-                {pin ? 'Required before every transfer' : 'Not set — transfers skip PIN check'}
-              </p>
+              <p className="text-sm font-semibold text-navy">Transaction PIN</p>
+              <p className="text-xs text-soft">Required before every transfer</p>
               {pinSuccess && <p className="mt-1 text-xs font-medium text-teal">{pinSuccess}</p>}
             </div>
             <div className="flex flex-col items-end gap-1.5">
-              {pin ? (
-                <>
-                  <button
-                    onClick={startSetPin}
-                    className="text-xs font-medium text-teal transition-colors hover:text-teal-light"
-                  >
-                    Change
-                  </button>
-                  <button
-                    onClick={startRemovePin}
-                    className="text-xs font-medium text-red-400 transition-colors hover:text-red-300"
-                  >
-                    Remove
-                  </button>
-                </>
-              ) : (
-                <button
-                  onClick={startSetPin}
-                  className="rounded-full bg-teal/10 px-3 py-1.5 text-xs font-bold text-teal transition-all hover:bg-teal/20"
-                >
-                  Set PIN
-                </button>
-              )}
+              <button
+                onClick={startChangePin}
+                className="text-xs font-medium text-teal transition-colors hover:text-teal"
+              >
+                Change
+              </button>
             </div>
           </div>
         </div>
 
         {/* ── Alerts ── */}
         <SectionLabel>Alerts</SectionLabel>
-        <div className="mx-5 divide-y divide-white/[0.06] overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.03]">
+        <div className="mx-5 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-mist">
           <ToggleRow
             icon={<BellIcon />}
             label="Login Alerts"
@@ -354,16 +333,26 @@ export default function SecurityPage() {
 
         {/* ── Active Devices ── */}
         <SectionLabel>Active Devices</SectionLabel>
-        <div className="mx-5 divide-y divide-white/[0.06] overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.03]">
+        <div className="mx-5 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-mist">
           {mockDeviceSessions.map((session) => (
             <DeviceCard key={session.id} session={session} />
           ))}
         </div>
 
+        {/* ── Demo ── */}
+        <SectionLabel>Demo</SectionLabel>
+        <div className="mx-5 flex flex-col items-center gap-3 rounded-3xl border border-line bg-mist px-4 py-5 text-center">
+          <p className="text-xs leading-relaxed text-soft">
+            Your demo account is saved only in this browser. Reset it to start again from the
+            beginning.
+          </p>
+          <ResetDemo />
+        </div>
+
         {/* Notice */}
-        <div className="mx-5 mt-2 flex items-start gap-2.5 rounded-2xl border border-teal/[0.15] bg-teal/[0.05] px-4 py-3">
+        <div className="mx-5 mt-2 flex items-start gap-2.5 rounded-2xl border border-teal/25 bg-wash px-4 py-3">
           <ShieldIcon />
-          <p className="text-xs leading-relaxed text-white/60">
+          <p className="text-xs leading-relaxed text-navy">
             New device detected. Confirm it&rsquo;s you before continuing.
           </p>
         </div>
@@ -373,11 +362,7 @@ export default function SecurityPage() {
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="px-5 pb-2 pt-4 text-xs font-semibold uppercase tracking-[0.07em] text-white/50">
-      {children}
-    </p>
-  )
+  return <p className="px-5 pb-2 pt-4 text-xs font-semibold text-soft">{children}</p>
 }
 
 function ToggleRow({
@@ -395,18 +380,18 @@ function ToggleRow({
 }) {
   return (
     <div className="flex items-center gap-4 px-4 py-4">
-      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white/[0.06]">
+      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-white">
         {icon}
       </div>
       <div className="flex-1">
-        <p className="text-sm font-semibold text-white">{label}</p>
-        <p className="text-xs text-white/40">{description}</p>
+        <p className="text-sm font-semibold text-navy">{label}</p>
+        <p className="text-xs text-soft">{description}</p>
       </div>
       <button
         onClick={onToggle}
         aria-pressed={checked}
         className="relative h-6 w-11 rounded-full transition-all duration-300 focus:outline-none"
-        style={{ background: checked ? '#14B8A6' : 'rgba(255,255,255,0.12)' }}
+        style={{ background: checked ? '#0a7a70' : '#aab4bf' }}
       >
         <span
           className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-all duration-300"

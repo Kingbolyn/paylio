@@ -16,7 +16,7 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_002',
-    merchant: 'Salary — Zenith Tech Ltd',
+    merchant: 'Salary, Brightwave Tech Ltd',
     category: 'transfer',
     amount: 450_000,
     currency: 'NGN',
@@ -73,7 +73,7 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_007',
-    merchant: 'EKEDC — Electricity',
+    merchant: 'EKEDC Electricity',
     category: 'utilities',
     amount: 15_000,
     currency: 'NGN',
@@ -152,7 +152,7 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_014',
-    merchant: 'Yellow Card',
+    merchant: 'Currency exchange',
     category: 'transfer',
     amount: 120_000,
     currency: 'NGN',
@@ -160,7 +160,7 @@ export const mockTransactions: Transaction[] = [
     date: toDemoDate('2026-06-12'),
     time: '15:22',
     status: 'completed',
-    note: 'USDT conversion',
+    note: 'Dollar conversion',
   },
   {
     id: 'txn_015',
@@ -186,7 +186,7 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_017',
-    merchant: 'Cinema — Filmhouse Lekki',
+    merchant: 'Filmhouse Cinema, Lekki',
     category: 'entertainment',
     amount: 5_500,
     currency: 'NGN',
@@ -208,7 +208,7 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_019',
-    merchant: 'Transfer — Freelance',
+    merchant: 'Freelance client',
     category: 'transfer',
     amount: 200_000,
     currency: 'NGN',
@@ -220,7 +220,7 @@ export const mockTransactions: Transaction[] = [
   },
   {
     id: 'txn_020',
-    merchant: 'Lawma Waste — Levy',
+    merchant: 'Lawma Waste Levy',
     category: 'utilities',
     amount: 3_500,
     currency: 'NGN',
@@ -240,7 +240,9 @@ export function getTransactionsByDate(transactions: Transaction[]) {
     groups[txn.date] = entry
   }
 
-  return Object.entries(groups).sort(([a], [b]) => new Date(b).getTime() - new Date(a).getTime())
+  for (const day of Object.values(groups)) day.sort((a, b) => b.time.localeCompare(a.time))
+
+  return Object.entries(groups).sort(([a], [b]) => b.localeCompare(a))
 }
 
 export function getRecentTransactions(count = 5): Transaction[] {

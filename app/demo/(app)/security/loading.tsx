@@ -1,6 +1,6 @@
 export default function SecurityLoading() {
   return (
-    <div className="flex min-h-dvh w-full flex-col overflow-y-auto bg-navy pb-24">
+    <div className="flex min-h-svh w-full flex-col overflow-y-auto bg-white pb-24">
       {/* App header */}
       <div className="flex items-center justify-between px-5 pb-3 pt-4">
         <div className="flex items-center gap-3">
@@ -22,7 +22,7 @@ export default function SecurityLoading() {
 
         {/* Section: Authentication */}
         <div className="skeleton mx-5 mb-3 mt-4 h-2.5 w-28 rounded-full" />
-        <div className="mx-5 divide-y divide-white/[0.06] overflow-hidden rounded-3xl border border-white/[0.07]">
+        <div className="mx-5 divide-y divide-line overflow-hidden rounded-3xl border border-line">
           {[...Array(3)].map((_, i) => (
             <div key={i} className="flex items-center gap-4 px-5 py-4">
               <div className="skeleton h-10 w-10 flex-shrink-0 rounded-2xl" />
@@ -37,7 +37,7 @@ export default function SecurityLoading() {
 
         {/* Section: Alerts */}
         <div className="skeleton mx-5 mb-3 mt-6 h-2.5 w-16 rounded-full" />
-        <div className="mx-5 divide-y divide-white/[0.06] overflow-hidden rounded-3xl border border-white/[0.07]">
+        <div className="mx-5 divide-y divide-line overflow-hidden rounded-3xl border border-line">
           {[...Array(2)].map((_, i) => (
             <div key={i} className="flex items-center gap-4 px-5 py-4">
               <div className="skeleton h-10 w-10 flex-shrink-0 rounded-2xl" />
@@ -52,7 +52,7 @@ export default function SecurityLoading() {
 
         {/* Section: Active Devices */}
         <div className="skeleton mx-5 mb-3 mt-6 h-2.5 w-28 rounded-full" />
-        <div className="mx-5 divide-y divide-white/[0.06] overflow-hidden rounded-3xl border border-white/[0.07]">
+        <div className="mx-5 divide-y divide-line overflow-hidden rounded-3xl border border-line">
           {[...Array(2)].map((_, i) => (
             <div key={i} className="flex items-center gap-3.5 px-5 py-4">
               <div className="skeleton h-10 w-10 flex-shrink-0 rounded-2xl" />

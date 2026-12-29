@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Recipient } from '@/types'
+import { useRouter } from 'next/navigation'
+import type { Recipient, Transaction } from '@/types'
 import {
   RecipientSearch,
   AmountEntry,
@@ -9,105 +10,102 @@ import {
   TransferSuccess,
 } from '@/components/transfer'
 import PinPad from '@/components/demo/PinPad'
+import { MAX_PIN_TRIES, roundMoney } from '@/lib/bank'
 import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
-import { getCurrencySymbol, formatCurrency } from '@/lib/utils'
 
-type Step = 'recipient' | 'amount' | 'confirm' | 'pin' | 'success'
+type Step = 'recipient' | 'amount' | 'confirm' | 'pin' | 'result'
 
 export default function TransferPage() {
-  const { pin, sendMoney, verifyPin, displayCurrency, addRecentRecipient } = useDemoStore()
+  const { sendMoney, verifyPin, displayCurrency, formatMoney } = useDemoStore()
+  const router = useRouter()
 
   const [step, setStep] = useState<Step>('recipient')
   const [recipient, setRecipient] = useState<Recipient | null>(null)
-  const [amount, setAmount] = useState('')
+  const [typedAmount, setTypedAmount] = useState('0')
   const [note, setNote] = useState('')
-  const [pinError, setPinError] = useState('')
+  const [wrongPins, setWrongPins] = useState(0)
+  const [result, setResult] = useState<Transaction | null>(null)
 
-  const sym = getCurrencySymbol(displayCurrency)
+  const amount = roundMoney((parseFloat(typedAmount) || 0) * CURRENCY_RATES[displayCurrency])
 
-  function handleRecipientSelect(r: Recipient) {
-    setRecipient(r)
-    setStep('amount')
-  }
-
-  function handleAmountConfirm(a: string, n: string) {
-    setAmount(a)
-    setNote(n)
-    setStep('confirm')
-  }
-
-  function handleConfirm() {
-    if (pin) {
-      setStep('pin')
-    } else {
-      completeSend()
+  function handlePin(entered: string) {
+    if (!recipient) return
+    const correct = verifyPin(entered)
+    const wrong = correct ? wrongPins : wrongPins + 1
+    if (!correct && wrong < MAX_PIN_TRIES) {
+      setWrongPins(wrong)
+      return
     }
-  }
-
-  function handlePinEntry(entered: string) {
-    if (verifyPin(entered)) {
-      completeSend()
-    } else {
-      setPinError('Incorrect PIN — try again.')
-      setTimeout(() => setPinError(''), 2400)
-    }
-  }
-
-  function completeSend() {
-    const numeric = parseFloat(amount) || 0
-    if (recipient && numeric > 0) {
-      const rate = CURRENCY_RATES[displayCurrency] ?? 1
-      const amountNGN = displayCurrency === 'NGN' ? numeric : numeric * rate
-      sendMoney(amountNGN, recipient.name, 'transfer')
-      addRecentRecipient(recipient)
-    }
-    setStep('success')
+    setResult(
+      sendMoney({
+        recipient,
+        amount,
+        note,
+        refusedBecause: correct ? undefined : `The wrong PIN was entered ${MAX_PIN_TRIES} times.`,
+      })
+    )
+    setStep('result')
   }
 
   function handleReset() {
     setStep('recipient')
     setRecipient(null)
-    setAmount('')
+    setTypedAmount('0')
     setNote('')
-    setPinError('')
+    setWrongPins(0)
+    setResult(null)
   }
 
-  if (step === 'recipient')
-    return <RecipientSearch onSelect={handleRecipientSelect} onBack={() => window.history.back()} />
+  if (step === 'result' && result)
+    return <TransferSuccess transaction={result} onSendAnother={handleReset} />
 
-  if (step === 'amount' && recipient)
+  if (step === 'recipient' || !recipient)
+    return (
+      <RecipientSearch
+        onSelect={(r) => {
+          setRecipient(r)
+          setStep('amount')
+        }}
+        onBack={() => router.push('/demo/home')}
+      />
+    )
+
+  if (step === 'amount')
     return (
       <AmountEntry
         recipient={recipient}
-        onConfirm={handleAmountConfirm}
+        initialAmount={typedAmount}
+        initialNote={note}
+        onConfirm={(a, n) => {
+          setTypedAmount(a)
+          setNote(n)
+          setStep('confirm')
+        }}
         onBack={() => setStep('recipient')}
       />
     )
 
-  if (step === 'confirm' && recipient)
+  if (step === 'confirm')
     return (
       <TransferConfirm
         recipient={recipient}
         amount={amount}
         note={note}
-        onConfirm={handleConfirm}
+        onConfirm={() => setStep('pin')}
         onBack={() => setStep('amount')}
       />
     )
 
-  if (step === 'pin')
-    return (
-      <PinPad
-        title="Confirm with PIN"
-        subtitle={`Sending ${amount ? `${sym}${parseFloat(amount).toLocaleString()}` : ''} to ${recipient?.name ?? ''}`}
-        onComplete={handlePinEntry}
-        onCancel={() => setStep('confirm')}
-        error={pinError}
-      />
-    )
-
-  if (step === 'success' && recipient)
-    return <TransferSuccess recipient={recipient} amount={amount} onSendAnother={handleReset} />
-
-  return null
+  const triesLeft = MAX_PIN_TRIES - wrongPins
+  return (
+    <PinPad
+      title="Confirm with your PIN"
+      subtitle={`Sending ${formatMoney(amount)} to ${recipient.name}`}
+      onComplete={handlePin}
+      onCancel={() => setStep('confirm')}
+      error={
+        wrongPins > 0 ? `Wrong PIN. ${triesLeft} ${triesLeft === 1 ? 'try' : 'tries'} left.` : ''
+      }
+    />
+  )
 }

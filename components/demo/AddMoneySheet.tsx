@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
+import { topUpSchema } from '@/lib/demo-schema'
 import { getCurrencySymbol } from '@/lib/utils'
 
 const PRESETS: Record<string, { label: string; amount: number }[]> = {
@@ -65,25 +66,25 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
   }
 
   function handle(amount: number) {
-    addMoney(toNGN(amount))
+    const result = topUpSchema.safeParse(toNGN(amount))
+    if (!result.success) {
+      setError(result.error.issues[0]?.message ?? 'Enter a valid amount.')
+      return
+    }
+    addMoney(result.data)
     onClose()
   }
 
   function handleCustom() {
     const raw = custom.replace(/[^0-9.]/g, '')
-    const amount = parseFloat(raw)
-    if (!amount || amount <= 0) {
-      setError('Enter a valid amount')
-      return
-    }
-    handle(amount)
+    handle(parseFloat(raw))
   }
 
   return (
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-40 bg-navy/40 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -92,15 +93,15 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
       <div
         className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 rounded-t-[32px] px-5 pb-10 pt-5 lg:bottom-auto lg:top-1/2 lg:max-w-sm lg:-translate-y-1/2 lg:rounded-3xl"
         style={{
-          background: 'linear-gradient(145deg, #0F2547, #0B1E3D)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          background: 'linear-gradient(145deg, #ffffff, #ffffff)',
+          border: '1px solid #e2e7e8',
         }}
       >
         {/* Drag pill */}
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/20 lg:hidden" />
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line lg:hidden" />
 
-        <h3 className="mb-1 text-lg font-bold text-white">Add Money</h3>
-        <p className="mb-5 text-sm text-white/40">Select a preset or enter any amount.</p>
+        <h3 className="mb-1 text-lg font-semibold text-navy">Add Money</h3>
+        <p className="mb-5 text-sm text-soft">Select a preset or enter any amount.</p>
 
         {/* Presets — 4 cols */}
         <div className="mb-4 grid grid-cols-4 gap-2">
@@ -108,10 +109,10 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
             <button
               key={label}
               onClick={() => handle(amount)}
-              className="rounded-2xl py-3.5 text-xs font-bold text-white transition-all duration-100 hover:scale-[1.04] active:scale-[0.97]"
+              className="rounded-2xl py-3.5 text-xs font-semibold text-navy transition-all duration-100 active:opacity-80"
               style={{
-                background: 'rgba(20,184,166,0.1)',
-                border: '1px solid rgba(20,184,166,0.22)',
+                background: '#ebf6f3',
+                border: '1px solid #c4ddd8',
               }}
             >
               {label}
@@ -123,7 +124,7 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
         <div className="mb-1">
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-white/40">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-soft">
                 {sym}
               </span>
               <input
@@ -136,23 +137,23 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
                   setError('')
                 }}
                 onKeyDown={(e) => e.key === 'Enter' && handleCustom()}
-                className="w-full rounded-2xl bg-white/[0.06] py-3.5 pl-8 pr-4 text-sm text-white placeholder-white/25 outline-none ring-1 ring-white/10 transition focus:ring-teal/50"
+                className="w-full rounded-2xl bg-mist py-3.5 pl-8 pr-4 text-base text-navy placeholder-soft outline-none ring-1 ring-mist transition focus:ring-teal/50"
               />
             </div>
             <button
               onClick={handleCustom}
-              className="rounded-2xl px-5 text-sm font-bold text-navy transition-all hover:brightness-110 active:scale-[0.97]"
-              style={{ background: '#14B8A6' }}
+              className="rounded-2xl px-5 text-sm font-semibold text-white transition-all hover:brightness-110 active:opacity-80"
+              style={{ background: '#0a7a70' }}
             >
               Add
             </button>
           </div>
-          {error && <p className="mt-1.5 pl-1 text-xs text-red-400">{error}</p>}
+          {error && <p className="mt-1.5 pl-1 text-xs text-red-700">{error}</p>}
         </div>
 
         <button
           onClick={onClose}
-          className="mt-4 w-full rounded-full py-3 text-sm font-medium text-white/40 transition-colors hover:text-white/65"
+          className="mt-4 w-full rounded-full py-3 text-sm font-medium text-soft transition-colors hover:text-navy"
         >
           Cancel
         </button>
