@@ -9,15 +9,11 @@ const phases = [
   {
     number: '01',
     phase: 'Problem definition',
-    duration: '2 weeks',
     body: 'Started by mapping the failure modes of existing Nigerian banking apps. Three consistent problems emerged: transfer delays with no feedback, zero spending visibility, and card management locked behind bank branches. These became the product brief.',
-    detail:
-      'Ran informal interviews with 20 people across Lagos. Common pain: "I send money and I do not know if it went." The anxiety of uncertainty was as damaging as actual delays.',
   },
   {
     number: '02',
     phase: 'Design system',
-    duration: '3 weeks',
     body: 'Paylio now runs on its second look. The first was dark navy. This one is white and spacious, with navy text, teal for money coming in, and a panel of light behind the balance that follows the hour of the day. The typeface is Host Grotesk.',
     detail:
       'The constraint of a locked design system forced every later decision to be deliberate. No one-off colours, no ad-hoc sizing. This is why the finished product feels visually consistent across every screen.',
@@ -25,7 +21,6 @@ const phases = [
   {
     number: '03',
     phase: 'App screens',
-    duration: '4 weeks',
     body: 'Five screens: Home, Transfer, Insights, Security, Cards. Each treated as a separate design and engineering problem. The transfer flow went through six iterations before the three-step model (recipient, amount, confirm) was settled.',
     detail:
       'Insights now opens with a plain sentence about where most of the money went, then shows each category as a bar with its share. Bars are easier to compare than slices.',
@@ -33,7 +28,6 @@ const phases = [
   {
     number: '04',
     phase: 'Marketing site',
-    duration: '3 weeks',
     body: 'Nine-page full-width marketing site built after the app was complete. The brief: sell the product clearly, show the product honestly, never mislead about what Paylio actually is as a portfolio piece.',
     detail:
       'The phones on the marketing site are drawn in code with the same colours, type and light as the app, not pasted screenshots. The site and the demo share one codebase.',
@@ -77,8 +71,8 @@ export default function CaseStudyPage() {
               </span>
             </h1>
             <p className="mb-6 text-lg leading-relaxed text-soft">
-              Paylio took twelve weeks from problem definition to a live, interactive product. This
-              is the process: what worked, what was rebuilt, and why.
+              From problem definition to a live, interactive product. This is the process: what
+              worked, what was rebuilt, and why.
             </p>
             <div className="flex items-center gap-4 text-sm text-soft">
               <span>Apex Code Studio</span>
@@ -110,9 +104,7 @@ export default function CaseStudyPage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="mb-16">
             <p className="mb-3 text-xs font-semibold text-teal">The process</p>
-            <h2 className="text-4xl font-medium tracking-tight lg:text-5xl">
-              Four phases, twelve weeks.
-            </h2>
+            <h2 className="text-4xl font-medium tracking-tight lg:text-5xl">Four phases.</h2>
           </div>
           <div className="space-y-5">
             {phases.map((phase) => (
@@ -127,16 +119,15 @@ export default function CaseStudyPage() {
                   <div>
                     <div className="mb-3 flex flex-wrap items-center gap-3">
                       <h3 className="text-xl font-semibold capitalize text-navy">{phase.phase}</h3>
-                      <span className="rounded-full bg-mist px-2.5 py-1 text-xs text-soft">
-                        {phase.duration}
-                      </span>
                     </div>
                     <p className="text-sm leading-relaxed text-soft">{phase.body}</p>
                   </div>
-                  <div className="rounded-xl border border-teal/25 bg-wash p-5">
-                    <p className="mb-2 text-xs font-semibold text-teal">Key insight</p>
-                    <p className="text-sm leading-relaxed text-soft">{phase.detail}</p>
-                  </div>
+                  {phase.detail && (
+                    <div className="rounded-xl border border-teal/25 bg-wash p-5">
+                      <p className="mb-2 text-xs font-semibold text-teal">Key insight</p>
+                      <p className="text-sm leading-relaxed text-soft">{phase.detail}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
@@ -155,8 +146,7 @@ export default function CaseStudyPage() {
               </h2>
               <p className="mb-6 leading-relaxed text-soft">
                 The marketing site and the demo app live in the same Next.js project, separated by
-                route groups. The app components are used directly inside the marketing mockups, so
-                the two never go out of sync visually.
+                route groups. The marketing mockups use the same colours, type and light as the app.
               </p>
               <p className="text-sm leading-relaxed text-soft">
                 Route group{' '}
