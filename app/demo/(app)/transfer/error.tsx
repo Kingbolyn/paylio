@@ -15,7 +15,7 @@ export default function TransferError({ reset }: Props) {
       </p>
       <button
         onClick={reset}
-        className="h-11 rounded-[14px] bg-navy px-7 text-sm font-semibold text-white transition-all hover:bg-navy-soft active:scale-[0.97]"
+        className="h-11 rounded-[14px] bg-navy px-7 text-sm font-semibold text-white transition-all hover:bg-navy-soft active:opacity-80"
       >
         Try again
       </button>

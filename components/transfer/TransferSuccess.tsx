@@ -13,7 +13,7 @@ export default function TransferSuccess({ transaction, onSendAnother }: Transfer
   const failed = transaction.status === 'failed'
 
   return (
-    <div className="flex min-h-dvh flex-col items-center bg-white pb-28 text-center lg:pb-10">
+    <div className="flex min-h-svh flex-col items-center bg-white pb-28 text-center lg:pb-10">
       <Daylight horizon swell={!failed} className="mb-2 w-full px-5 pb-20 pt-14">
         <h1 className="mb-2 text-[40px] leading-tight">{failed ? 'Not sent' : 'Sent'}</h1>
         <p className="text-lg">

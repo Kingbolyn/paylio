@@ -45,10 +45,10 @@ export default function BottomSheet({
 
   const heightClass =
     snapHeight === 'full'
-      ? 'max-h-[92dvh]'
+      ? 'max-h-[92svh]'
       : snapHeight === 'half'
-        ? 'max-h-[55dvh]'
-        : 'max-h-[90dvh]'
+        ? 'max-h-[55svh]'
+        : 'max-h-[90svh]'
 
   return (
     <div

@@ -23,7 +23,7 @@ export default function RecipientCard({
           initials={recipient.avatarInitials}
           colorSeed={recipient.name}
           size="lg"
-          className="transition-transform duration-150 group-active:scale-95"
+          className="transition-transform duration-150 group-active:opacity-80"
         />
         <span className="max-w-[56px] truncate text-center text-xs font-semibold leading-tight text-navy transition-colors group-hover:text-navy">
           {recipient.name.split(' ')[0]}

@@ -204,7 +204,7 @@ export default function SecurityPage() {
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && saveName()}
-                className="flex-1 rounded-xl bg-white px-3 py-2 text-sm text-navy outline-none"
+                className="min-w-0 flex-1 rounded-xl bg-white px-3 py-2 text-base text-navy outline-none"
                 style={{ border: '1px solid #c4ddd8' }}
               />
               <button

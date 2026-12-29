@@ -24,7 +24,7 @@ export default function TransferConfirm({
   const total = roundMoney(amount + fee)
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col bg-white">
+    <div className="mx-auto flex min-h-svh w-full max-w-xl flex-col bg-white">
       {/* Header */}
       <div className="flex items-center gap-4 px-5 pb-5 pt-4">
         <button

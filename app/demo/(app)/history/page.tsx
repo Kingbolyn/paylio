@@ -86,23 +86,26 @@ export default function HistoryPage() {
         </p>
       </div>
 
-      {shown.length > 0 ? (
-        <TransactionList grouped={getTransactionsByDate(shown)} />
-      ) : (
-        <div className="flex flex-col items-center gap-3 px-5 py-14 text-center">
-          <p className="text-sm text-soft">Nothing here matches.</p>
-          <button
-            onClick={() => {
-              setQuery('')
-              setKind('all')
-              setPeriod('all')
-            }}
-            className="rounded-full bg-wash px-5 py-2.5 text-sm font-semibold text-teal transition-colors hover:bg-wash"
-          >
-            Show everything
-          </button>
-        </div>
-      )}
+      {/* Keeps its height while results narrow, so the field stays put under the thumb */}
+      <div className="min-h-svh">
+        {shown.length > 0 ? (
+          <TransactionList grouped={getTransactionsByDate(shown)} />
+        ) : (
+          <div className="flex flex-col items-center gap-3 px-5 py-14 text-center">
+            <p className="text-sm text-soft">Nothing here matches.</p>
+            <button
+              onClick={() => {
+                setQuery('')
+                setKind('all')
+                setPeriod('all')
+              }}
+              className="rounded-full bg-wash px-5 py-2.5 text-sm font-semibold text-teal transition-colors hover:bg-wash"
+            >
+              Show everything
+            </button>
+          </div>
+        )}
+      </div>
     </PageShell>
   )
 }

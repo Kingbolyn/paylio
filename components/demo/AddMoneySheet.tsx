@@ -109,7 +109,7 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
             <button
               key={label}
               onClick={() => handle(amount)}
-              className="rounded-2xl py-3.5 text-xs font-semibold text-navy transition-all duration-100 hover:scale-[1.04] active:scale-[0.97]"
+              className="rounded-2xl py-3.5 text-xs font-semibold text-navy transition-all duration-100 active:opacity-80"
               style={{
                 background: '#ebf6f3',
                 border: '1px solid #c4ddd8',
@@ -137,12 +137,12 @@ export default function AddMoneySheet({ onClose }: AddMoneySheetProps) {
                   setError('')
                 }}
                 onKeyDown={(e) => e.key === 'Enter' && handleCustom()}
-                className="w-full rounded-2xl bg-mist py-3.5 pl-8 pr-4 text-sm text-navy placeholder-soft outline-none ring-1 ring-mist transition focus:ring-teal/50"
+                className="w-full rounded-2xl bg-mist py-3.5 pl-8 pr-4 text-base text-navy placeholder-soft outline-none ring-1 ring-mist transition focus:ring-teal/50"
               />
             </div>
             <button
               onClick={handleCustom}
-              className="rounded-2xl px-5 text-sm font-semibold text-white transition-all hover:brightness-110 active:scale-[0.97]"
+              className="rounded-2xl px-5 text-sm font-semibold text-white transition-all hover:brightness-110 active:opacity-80"
               style={{ background: '#0a7a70' }}
             >
               Add

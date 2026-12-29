@@ -10,7 +10,7 @@ interface PageShellProps {
 
 export default function PageShell({ children, hero }: PageShellProps) {
   return (
-    <div className="flex min-h-dvh w-full flex-col overflow-x-hidden bg-white">
+    <div className="flex min-h-svh w-full flex-col overflow-x-clip bg-white">
       <Daylight horizon className="pb-12">
         <div className="mx-auto w-full max-w-4xl">
           <AppHeader />

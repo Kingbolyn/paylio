@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import AddMoneySheet from '@/components/demo/AddMoneySheet'
 
 const action =
-  'flex h-[50px] items-center justify-center rounded-[14px] text-[15px] font-medium transition-colors active:scale-[0.98]'
+  'flex h-[50px] items-center justify-center rounded-[14px] text-[15px] font-medium transition-colors active:opacity-80'
 const quiet = 'bg-mist text-navy hover:bg-line hover:text-navy'
 
 export default function QuickActions() {

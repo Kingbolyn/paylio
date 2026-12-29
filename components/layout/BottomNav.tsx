@@ -65,7 +65,7 @@ export default function BottomNav() {
               <span
                 className={cn(
                   'transition-transform duration-200',
-                  active ? 'scale-100' : 'group-active:scale-90'
+                  active ? 'scale-100' : 'group-active:opacity-80'
                 )}
               >
                 {item.icon(active)}

@@ -14,11 +14,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-navy text-white font-semibold hover:bg-navy-soft active:scale-[0.97]',
-  secondary: 'bg-mist text-navy font-medium border border-line hover:bg-line active:scale-[0.97]',
-  ghost: 'bg-transparent text-teal font-medium hover:bg-wash active:scale-[0.97]',
+  primary: 'bg-navy text-white font-semibold hover:bg-navy-soft active:opacity-80',
+  secondary: 'bg-mist text-navy font-medium border border-line hover:bg-line active:opacity-80',
+  ghost: 'bg-transparent text-teal font-medium hover:bg-wash active:opacity-80',
   danger:
-    'bg-red-50 text-red-700 font-medium border border-red-200 hover:bg-red-50 active:scale-[0.97]',
+    'bg-red-50 text-red-700 font-medium border border-red-200 hover:bg-red-50 active:opacity-80',
 }
 
 const sizes: Record<Size, string> = {

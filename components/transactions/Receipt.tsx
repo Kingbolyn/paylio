@@ -102,7 +102,7 @@ export default function Receipt({ transaction: t }: { transaction: Transaction }
       <p className="mt-3 text-center text-xs text-soft">Demo receipt. Not proof of payment.</p>
       <button
         onClick={share}
-        className="mt-3 h-11 w-full rounded-[14px] border border-line bg-mist text-sm font-semibold text-navy transition-all hover:bg-line hover:text-navy active:scale-[0.98]"
+        className="mt-3 h-11 w-full rounded-[14px] border border-line bg-mist text-sm font-semibold text-navy transition-all hover:bg-line hover:text-navy active:opacity-80"
       >
         <span aria-live="polite">{shared || 'Share receipt'}</span>
       </button>

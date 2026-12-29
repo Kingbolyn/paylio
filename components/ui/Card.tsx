@@ -35,8 +35,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
           'rounded-3xl',
           variants[variant],
           paddings[padding],
-          pressable &&
-            'cursor-pointer transition-all duration-150 hover:bg-line active:scale-[0.98]',
+          pressable && 'cursor-pointer transition-all duration-150 hover:bg-line active:opacity-80',
           className
         )}
         {...props}

@@ -1,6 +1,6 @@
 export default function CardsLoading() {
   return (
-    <div className="flex min-h-dvh w-full flex-col overflow-y-auto bg-white pb-24">
+    <div className="flex min-h-svh w-full flex-col overflow-y-auto bg-white pb-24">
       {/* App header */}
       <div className="flex items-center justify-between px-5 pb-3 pt-4">
         <div className="flex items-center gap-3">

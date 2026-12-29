@@ -46,7 +46,7 @@ export default function LoginGate() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-white px-6">
+    <div className="flex min-h-svh flex-col items-center justify-center bg-white px-6">
       <div className="flex flex-col items-center gap-5 text-center">
         <p className="text-sm text-soft">Welcome back</p>
         <h1 className="text-2xl font-semibold text-navy">{userName}</h1>
@@ -55,7 +55,7 @@ export default function LoginGate() {
         <button
           onClick={startBiometric}
           disabled={scan === 'scanning'}
-          className="relative mt-4 flex h-32 w-32 items-center justify-center rounded-full transition-all duration-300 active:scale-95"
+          className="relative mt-4 flex h-32 w-32 items-center justify-center rounded-full transition-all duration-300 active:opacity-80"
           aria-label="Authenticate with biometrics"
           style={{
             background: scan === 'scanning' ? '#ebf6f3' : '#f1f5f4',

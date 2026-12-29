@@ -76,6 +76,10 @@ html {
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  /* No zoom on a quick double tap. Pinching to zoom still works. */
+  touch-action: manipulation;
 }
 
 body {
@@ -88,15 +92,16 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ─── App Shell ─────────────────────────────────────────────── */
 #app-shell {
   position: relative;
   width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
   background-color: #ffffff;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ─── Typography ────────────────────────────────────────────── */
@@ -164,7 +169,8 @@ input,
 textarea,
 select {
   font-family: var(--font-sans), var(--font-naira), system-ui, sans-serif;
-  font-size: inherit;
+  /* iPhones zoom the page into any field smaller than 16px */
+  font-size: 16px;
   color: var(--color-text-primary);
   background: var(--color-surface);
   border: 1px solid var(--color-border);

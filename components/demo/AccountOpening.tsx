@@ -119,7 +119,6 @@ export default function AccountOpening() {
         </label>
         <input
           id="account-name"
-          autoFocus
           type="text"
           autoComplete="off"
           value={name}
@@ -151,7 +150,7 @@ export default function AccountOpening() {
 
 function Stage({ children }: { children: ReactNode }) {
   return (
-    <Daylight className="flex min-h-dvh flex-col items-center justify-center px-6 py-10">
+    <Daylight className="flex min-h-svh flex-col items-center justify-center px-6 py-10">
       <div className="flex w-full max-w-sm animate-fade-in flex-col items-center gap-7 rounded-[28px] bg-white px-6 py-9 text-navy">
         {children}
       </div>
@@ -183,7 +182,7 @@ function PrimaryButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      className="w-full rounded-[14px] bg-navy py-4 text-base font-semibold text-white transition-all duration-150 hover:bg-navy-soft active:scale-[0.98] disabled:opacity-30"
+      className="w-full rounded-[14px] bg-navy py-4 text-base font-semibold text-white transition-all duration-150 hover:bg-navy-soft active:opacity-80 disabled:opacity-30"
     >
       {children}
     </button>

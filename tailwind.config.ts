@@ -3,6 +3,8 @@ import type { Config } from 'tailwindcss'
 const config: Config = {
   content: ['./app/**/*.{js,ts,jsx,tsx,mdx}', './components/**/*.{js,ts,jsx,tsx,mdx}'],
   darkMode: 'class',
+  // Hover styles stay off touch screens, where they stick after a swipe
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       screens: {

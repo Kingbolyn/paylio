@@ -48,18 +48,18 @@ export default function PinPad({
   useKeypad(press)
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-white px-6 py-10">
-      <span className="mb-6 text-navy">
+    <div className="flex min-h-svh flex-col items-center justify-center bg-white px-6 pb-20 pt-6 lg:py-10">
+      <span className="mb-4 text-navy">
         <PayloLogo size={40} wordmark={false} />
       </span>
 
       <h2 className="mb-1 text-xl font-semibold text-navy">{title}</h2>
-      {subtitle && <p className="mb-8 max-w-xs text-center text-sm text-soft">{subtitle}</p>}
+      {subtitle && <p className="mb-6 max-w-xs text-center text-sm text-soft">{subtitle}</p>}
       {!subtitle && <div className="mb-8" />}
 
       {/* Dots */}
       <div
-        className="mb-8 flex items-center gap-5"
+        className="mb-4 flex items-center gap-5"
         aria-label={`${digits.length} of 4 digits entered`}
       >
         {[0, 1, 2, 3].map((i) => (
@@ -75,7 +75,7 @@ export default function PinPad({
       </div>
 
       {/* Error */}
-      <div className="mb-4 h-5">
+      <div className="mb-3 h-5">
         {error && (
           <p role="alert" className="text-center text-sm font-medium text-red-700">
             {error}
@@ -91,7 +91,7 @@ export default function PinPad({
             onClick={() => press(key)}
             disabled={key === ''}
             aria-label={key === '⌫' ? 'Delete' : key === '' ? undefined : key}
-            className="flex h-[68px] w-full items-center justify-center rounded-2xl text-xl font-semibold transition-all duration-100 active:scale-95 disabled:invisible"
+            className="flex h-[clamp(48px,8.4svh,68px)] w-full items-center justify-center rounded-2xl text-xl font-semibold transition-all duration-100 active:opacity-80 disabled:invisible"
             style={{
               background: key === '⌫' ? 'transparent' : '#f1f5f4',
               color: key === '⌫' ? '#56647b' : '#0b1e3d',
@@ -105,13 +105,13 @@ export default function PinPad({
       {onCancel && (
         <button
           onClick={onCancel}
-          className="mt-8 text-sm text-soft transition-colors hover:text-navy"
+          className="mt-4 py-2 text-sm text-soft transition-colors hover:text-navy"
         >
           {cancelLabel}
         </button>
       )}
 
-      {footer && <div className="mt-8">{footer}</div>}
+      {footer && <div className="mt-4">{footer}</div>}
     </div>
   )
 }

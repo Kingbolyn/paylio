@@ -80,7 +80,7 @@ export default function Nav() {
             <Link
               href="/demo/home"
               className={cn(
-                'hidden h-9 items-center justify-center rounded-[14px] px-5 text-sm font-semibold transition-all duration-150 active:scale-[0.97] sm:inline-flex',
+                'hidden h-9 items-center justify-center rounded-[14px] px-5 text-sm font-semibold transition-all duration-150 active:opacity-80 sm:inline-flex',
                 overEvening
                   ? 'bg-white text-navy hover:bg-white hover:text-navy'
                   : 'bg-navy text-white hover:bg-navy-soft hover:text-white'

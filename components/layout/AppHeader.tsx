@@ -36,7 +36,7 @@ function NotificationButton() {
   return (
     <button
       aria-label="Notifications"
-      className="relative flex h-11 w-11 items-center justify-center rounded-full transition-transform active:scale-95"
+      className="relative flex h-11 w-11 items-center justify-center rounded-full transition-transform active:opacity-80"
     >
       <svg
         width="18"

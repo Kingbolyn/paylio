@@ -78,7 +78,7 @@ export default function CardActions({ card }: CardActionsProps) {
             onClick={action.onClick}
             className={cn(
               'flex flex-col items-center gap-2 rounded-2xl py-3.5',
-              'border transition-all duration-150 active:scale-95',
+              'border transition-all duration-150 active:opacity-80',
               'disabled:pointer-events-none disabled:opacity-30',
               action.danger
                 ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-50'
@@ -121,7 +121,7 @@ export default function CardActions({ card }: CardActionsProps) {
               </span>
               <input
                 autoFocus
-                className="w-full rounded-2xl border border-line bg-mist py-3.5 pl-8 pr-4 text-sm text-navy placeholder:text-soft focus:border-teal/25 focus:outline-none focus:ring-1 focus:ring-teal/20"
+                className="w-full rounded-2xl border border-line bg-mist py-3.5 pl-8 pr-4 text-base text-navy placeholder:text-soft focus:border-teal/25 focus:outline-none focus:ring-1 focus:ring-teal/20"
                 placeholder="e.g. 200,000"
                 value={limitInput}
                 inputMode="numeric"
@@ -134,7 +134,7 @@ export default function CardActions({ card }: CardActionsProps) {
               onClick={handleSaveLimit}
               disabled={!limitInput || saved}
               className={cn(
-                'mb-2 flex h-12 w-full items-center justify-center rounded-2xl text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-35',
+                'mb-2 flex h-12 w-full items-center justify-center rounded-2xl text-sm font-semibold transition-all active:opacity-80 disabled:opacity-35',
                 saved ? 'bg-wash text-teal' : 'bg-navy text-white'
               )}
             >

@@ -71,7 +71,7 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
 
   if (showNewForm) {
     return (
-      <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col bg-white">
+      <div className="mx-auto flex min-h-svh w-full max-w-xl flex-col bg-white">
         {/* Header */}
         <div className="flex items-center gap-4 px-5 pb-3 pt-4">
           <button
@@ -83,16 +83,15 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
           <h1 className="text-lg font-semibold text-navy">New Recipient</h1>
         </div>
 
-        <div className="flex flex-1 flex-col gap-4 overflow-y-auto px-5 pb-32 pt-2">
+        <div className="flex flex-1 flex-col gap-4 px-5 pb-32 pt-2">
           {/* Name */}
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-soft">Full Name</label>
             <input
-              className="w-full rounded-2xl border border-line bg-mist px-4 py-3.5 text-sm text-navy placeholder:text-soft focus:border-teal/25 focus:outline-none focus:ring-1 focus:ring-teal/20"
+              className="w-full rounded-2xl border border-line bg-mist px-4 py-3.5 text-base text-navy placeholder:text-soft focus:border-teal/25 focus:outline-none focus:ring-1 focus:ring-teal/20"
               placeholder="e.g. Amaka Johnson"
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
-              autoFocus
             />
           </div>
 
@@ -116,12 +115,11 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
                 <div className="absolute left-0 right-0 top-full z-20 mt-1 overflow-hidden rounded-2xl border border-line bg-white shadow-2xl">
                   <div className="border-b border-line p-2">
                     <input
-                      className="w-full rounded-xl bg-mist px-3 py-2 text-sm text-navy placeholder:text-soft focus:outline-none"
+                      className="w-full rounded-xl bg-mist px-3 py-2 text-base text-navy placeholder:text-soft focus:outline-none"
                       placeholder="Search banks..."
                       value={bankQuery}
                       onChange={(e) => setBankQuery(e.target.value)}
                       onClick={(e) => e.stopPropagation()}
-                      autoFocus
                     />
                   </div>
                   <div className="max-h-64 overflow-y-auto">
@@ -159,7 +157,7 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
           <div>
             <label className="mb-1.5 block text-xs font-semibold text-soft">Account Number</label>
             <input
-              className="w-full rounded-2xl border border-line bg-mist px-4 py-3.5 text-sm text-navy placeholder:text-soft focus:border-teal/25 focus:outline-none focus:ring-1 focus:ring-teal/20"
+              className="w-full rounded-2xl border border-line bg-mist px-4 py-3.5 text-base text-navy placeholder:text-soft focus:border-teal/25 focus:outline-none focus:ring-1 focus:ring-teal/20"
               placeholder="10-digit account number"
               value={newAccount}
               onChange={(e) => setNewAccount(e.target.value.replace(/\D/g, '').slice(0, 10))}
@@ -176,7 +174,7 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
           <button
             onClick={handleNewRecipient}
             disabled={!newName.trim() || !newBank || newAccount.length < 10}
-            className="flex h-14 w-full items-center justify-center rounded-2xl bg-navy text-sm font-semibold text-white transition-all active:scale-[0.98] disabled:opacity-35"
+            className="flex h-14 w-full items-center justify-center rounded-2xl bg-navy text-sm font-semibold text-white transition-all active:opacity-80 disabled:opacity-35"
           >
             Continue
           </button>
@@ -186,7 +184,7 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col bg-white">
+    <div className="mx-auto flex min-h-svh w-full max-w-xl flex-col bg-white">
       {/* Header */}
       <div className="flex items-center gap-4 px-5 pb-3 pt-4">
         <button
@@ -206,16 +204,15 @@ export default function RecipientSearch({ onSelect, onBack }: RecipientSearchPro
           onChange={(e) => setQuery(e.target.value)}
           onClear={() => setQuery('')}
           leftIcon={<SearchIcon />}
-          autoFocus
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1">
         {/* Recent — only shown when not searching */}
         {!query && recentRecipients.length > 0 && (
           <div className="mb-5">
             <p className="mb-3 px-5 text-xs font-semibold text-soft">Recent</p>
-            <div className="flex items-start gap-5 overflow-x-auto px-5 pb-1">
+            <div className="flex items-start gap-5 overflow-x-auto overscroll-x-contain px-5 pb-1">
               {recentRecipients.map((r) => (
                 <RecipientCard key={r.id} recipient={r} onSelect={onSelect} compact />
               ))}
