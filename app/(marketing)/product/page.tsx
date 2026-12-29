@@ -161,7 +161,7 @@ export default function ProductPage() {
               <span className="h-3 w-3 rounded-full bg-mist" />
               <span className="h-3 w-3 rounded-full bg-mist" />
               <div className="mx-4 flex h-6 flex-1 items-center rounded bg-mist px-3">
-                <span className="text-[11px] text-soft">paylio.app/dashboard</span>
+                <span className="text-[11px] text-soft">paylio-taupe.vercel.app/demo</span>
               </div>
             </div>
             {/* Dashboard layout */}

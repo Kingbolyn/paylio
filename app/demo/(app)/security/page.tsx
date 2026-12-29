@@ -109,7 +109,7 @@ export default function SecurityPage() {
             id: new Uint8Array([
               80, 97, 121, 108, 105, 111, 68, 101, 109, 111, 85, 115, 101, 114, 49, 0,
             ]),
-            name: 'demo@paylio.app',
+            name: 'Paylio demo',
             displayName: 'Paylio User',
           },
           pubKeyCredParams: [
