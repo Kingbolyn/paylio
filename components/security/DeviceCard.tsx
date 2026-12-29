@@ -8,32 +8,30 @@ interface DeviceCardProps {
 
 export default function DeviceCard({ session }: DeviceCardProps) {
   return (
-    <div
-      className={cn('flex items-center gap-3.5 px-5 py-4', session.isCurrent && 'bg-teal/[0.04]')}
-    >
-      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-white/[0.06] text-white/45">
+    <div className={cn('flex items-center gap-3.5 px-5 py-4', session.isCurrent && 'bg-wash')}>
+      <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-mist text-soft">
         <DeviceIcon name={session.deviceName} />
       </div>
 
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
-          <p className="truncate text-sm font-semibold leading-tight text-white">
+          <p className="truncate text-sm font-semibold leading-tight text-navy">
             {session.deviceName}
           </p>
           {session.isCurrent && (
-            <Badge variant="positive" dot className="flex-shrink-0 px-2 py-0.5 text-[10px]">
+            <Badge variant="positive" dot className="flex-shrink-0 px-2 py-0.5 text-xs">
               This device
             </Badge>
           )}
         </div>
-        <p className="mt-0.5 text-xs text-white/55">
+        <p className="mt-0.5 text-xs text-soft">
           {session.location}&nbsp;·&nbsp;{session.lastActive}
         </p>
       </div>
 
       {!session.isCurrent && (
         <button
-          className="flex-shrink-0 text-xs font-semibold text-red-400 transition-colors hover:text-red-300"
+          className="flex-shrink-0 text-xs font-semibold text-red-700 transition-colors hover:text-red-700"
           aria-label={`Revoke access for ${session.deviceName}`}
         >
           Revoke

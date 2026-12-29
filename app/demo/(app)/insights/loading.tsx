@@ -1,6 +1,6 @@
 export default function InsightsLoading() {
   return (
-    <div className="flex min-h-dvh w-full flex-col overflow-y-auto bg-navy pb-24">
+    <div className="flex min-h-dvh w-full flex-col overflow-y-auto bg-white pb-24">
       {/* App header */}
       <div className="flex items-center justify-between px-5 pb-3 pt-4">
         <div className="flex items-center gap-3">
@@ -24,11 +24,6 @@ export default function InsightsLoading() {
         <div className="grid grid-cols-2 gap-3">
           <div className="skeleton h-20 rounded-2xl" />
           <div className="skeleton h-20 rounded-2xl" />
-        </div>
-
-        {/* Donut chart */}
-        <div className="flex items-center justify-center py-4">
-          <div className="skeleton h-44 w-44 rounded-full" />
         </div>
 
         {/* Breakdown label */}

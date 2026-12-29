@@ -81,14 +81,12 @@ export default function CardActions({ card }: CardActionsProps) {
               'border transition-all duration-150 active:scale-95',
               'disabled:pointer-events-none disabled:opacity-30',
               action.danger
-                ? 'border-red-500/[0.15] bg-red-500/[0.07] text-red-400 hover:bg-red-500/[0.12]'
-                : 'border-white/[0.08] bg-white/[0.06] text-white/60 hover:bg-white/[0.10] hover:text-white/80'
+                ? 'border-red-200 bg-red-50 text-red-700 hover:bg-red-50'
+                : 'border-line bg-mist text-navy hover:bg-line hover:text-navy'
             )}
           >
             <span className="flex h-5 w-5 items-center justify-center">{action.icon}</span>
-            <span className="text-center text-[9px] font-semibold leading-tight">
-              {action.label}
-            </span>
+            <span className="text-center text-xs font-semibold leading-tight">{action.label}</span>
           </button>
         ))}
       </div>
@@ -97,33 +95,33 @@ export default function CardActions({ card }: CardActionsProps) {
       {showLimit && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-navy/40 backdrop-blur-sm"
             onClick={() => setShowLimit(false)}
           />
-          <div className="fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl border-t border-white/[0.10] bg-[#071628] px-5 pb-10 pt-5 lg:left-auto lg:right-auto lg:mx-auto lg:max-w-md">
+          <div className="fixed bottom-0 left-0 right-0 z-50 rounded-t-3xl border-t border-line bg-white px-5 pb-10 pt-5 lg:left-auto lg:right-auto lg:mx-auto lg:max-w-md">
             <div className="mb-1 flex items-center justify-between">
-              <p className="text-base font-bold text-white">Spending Limit</p>
+              <p className="text-base font-semibold text-navy">Spending Limit</p>
               <button
                 onClick={() => setShowLimit(false)}
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.08] text-white/50 hover:text-white"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-mist text-soft hover:text-navy"
               >
                 <CloseIcon />
               </button>
             </div>
-            <p className="mb-5 text-xs text-white/40">
+            <p className="mb-5 text-xs text-soft">
               {card.label} &middot; ending {card.last4}
             </p>
 
-            <label className="mb-1.5 block text-[11px] font-semibold uppercase tracking-widest text-white/40">
+            <label className="mb-1.5 block text-xs font-semibold text-soft">
               Monthly limit ({displayCurrency})
             </label>
             <div className="relative mb-4">
-              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-white/40">
+              <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-soft">
                 {sym}
               </span>
               <input
                 autoFocus
-                className="w-full rounded-2xl border border-white/[0.10] bg-white/[0.06] py-3.5 pl-8 pr-4 text-sm text-white placeholder:text-white/20 focus:border-teal/40 focus:outline-none focus:ring-1 focus:ring-teal/20"
+                className="w-full rounded-2xl border border-line bg-mist py-3.5 pl-8 pr-4 text-sm text-navy placeholder:text-soft focus:border-teal/25 focus:outline-none focus:ring-1 focus:ring-teal/20"
                 placeholder="e.g. 200,000"
                 value={limitInput}
                 inputMode="numeric"
@@ -136,8 +134,8 @@ export default function CardActions({ card }: CardActionsProps) {
               onClick={handleSaveLimit}
               disabled={!limitInput || saved}
               className={cn(
-                'mb-2 flex h-12 w-full items-center justify-center rounded-2xl text-sm font-bold transition-all active:scale-[0.98] disabled:opacity-35',
-                saved ? 'bg-teal/20 text-teal' : 'bg-teal text-navy'
+                'mb-2 flex h-12 w-full items-center justify-center rounded-2xl text-sm font-semibold transition-all active:scale-[0.98] disabled:opacity-35',
+                saved ? 'bg-wash text-teal' : 'bg-navy text-white'
               )}
             >
               {saved ? 'Limit saved!' : 'Save Limit'}
@@ -146,7 +144,7 @@ export default function CardActions({ card }: CardActionsProps) {
             {card.spendingLimit ? (
               <button
                 onClick={handleRemoveLimit}
-                className="flex h-10 w-full items-center justify-center text-xs font-semibold text-red-400 transition-colors hover:text-red-300"
+                className="flex h-10 w-full items-center justify-center text-xs font-semibold text-red-700 transition-colors hover:text-red-700"
               >
                 Remove limit
               </button>

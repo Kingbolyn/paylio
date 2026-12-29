@@ -59,7 +59,7 @@ export default function BottomSheet({
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 animate-fade-in bg-navy-deep/70 backdrop-blur-sm"
+        className="absolute inset-0 animate-fade-in bg-navy/40 backdrop-blur-sm"
         onClick={onClose}
       />
 
@@ -68,7 +68,7 @@ export default function BottomSheet({
         ref={sheetRef}
         className={cn(
           'relative w-full max-w-mobile lg:rounded-[28px]',
-          'border-t border-white/[0.08] bg-navy-mid',
+          'border-t border-line bg-white',
           'rounded-t-[28px]',
           'flex flex-col overflow-hidden',
           'animate-slide-up',
@@ -78,17 +78,17 @@ export default function BottomSheet({
       >
         {/* Handle */}
         <div className="flex flex-shrink-0 justify-center pb-1 pt-3">
-          <div className="h-1 w-10 rounded-full bg-white/20" />
+          <div className="h-1 w-10 rounded-full bg-line" />
         </div>
 
         {/* Header */}
         {title && (
-          <div className="flex flex-shrink-0 items-center justify-between border-b border-white/[0.06] px-5 py-3">
-            <h3 className="text-base font-semibold text-white">{title}</h3>
+          <div className="flex flex-shrink-0 items-center justify-between border-b border-line px-5 py-3">
+            <h3 className="text-base font-semibold text-navy">{title}</h3>
             <button
               onClick={onClose}
               aria-label="Close"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.08] text-white/60 transition-all hover:bg-white/[0.12] hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-mist text-navy transition-all hover:bg-line hover:text-navy"
             >
               <CloseIcon />
             </button>

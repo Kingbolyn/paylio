@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { PageShell } from '@/components/layout'
+import { PageShell, PageTitle } from '@/components/layout'
 import { TransactionList } from '@/components/home'
 import { Input } from '@/components/ui'
 import { getTransactionsByDate } from '@/lib/data'
@@ -63,10 +63,8 @@ export default function HistoryPage() {
   const moneyOut = effects.filter((n) => n < 0).reduce((s, n) => s - n, 0)
 
   return (
-    <PageShell>
-      <div className="flex flex-col gap-4 px-5 pb-3 pt-2">
-        <h1 className="text-xl font-bold text-white">History</h1>
-
+    <PageShell hero={<PageTitle title="History" />}>
+      <div className="flex flex-col gap-4 px-5 pb-3">
         <Input
           aria-label="Search your transactions"
           placeholder="Search name, amount or reference"
@@ -78,7 +76,7 @@ export default function HistoryPage() {
         <Chips label="Type" options={KINDS} value={kind} onChange={setKind} />
         <Chips label="Period" options={PERIODS} value={period} onChange={setPeriod} />
 
-        <p className="text-xs text-white/50" aria-live="polite">
+        <p className="text-xs text-soft" aria-live="polite">
           {shown.length} transaction{shown.length === 1 ? '' : 's'}
           {shown.length > 0 && (
             <>
@@ -92,14 +90,14 @@ export default function HistoryPage() {
         <TransactionList grouped={getTransactionsByDate(shown)} />
       ) : (
         <div className="flex flex-col items-center gap-3 px-5 py-14 text-center">
-          <p className="text-sm text-white/55">Nothing here matches.</p>
+          <p className="text-sm text-soft">Nothing here matches.</p>
           <button
             onClick={() => {
               setQuery('')
               setKind('all')
               setPeriod('all')
             }}
-            className="rounded-full bg-teal/10 px-5 py-2.5 text-sm font-semibold text-teal transition-colors hover:bg-teal/20"
+            className="rounded-full bg-wash px-5 py-2.5 text-sm font-semibold text-teal transition-colors hover:bg-wash"
           >
             Show everything
           </button>
@@ -130,8 +128,8 @@ function Chips<T extends string>({
           className={cn(
             'rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors duration-150',
             o.value === value
-              ? 'border-teal/40 bg-teal/15 text-teal'
-              : 'border-white/[0.09] bg-white/[0.04] text-white/60 hover:text-white'
+              ? 'border-teal/25 bg-wash text-teal'
+              : 'border-line bg-mist text-navy hover:text-navy'
           )}
         >
           {o.label}

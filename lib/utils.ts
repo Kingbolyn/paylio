@@ -106,21 +106,6 @@ export function getCategoryLabel(category: TransactionCategory): string {
   return labels[category] ?? 'Other'
 }
 
-export function getCategoryColor(category: TransactionCategory): string {
-  const colors: Record<TransactionCategory, string> = {
-    food: '#F59E0B',
-    transport: '#3B82F6',
-    shopping: '#8B5CF6',
-    entertainment: '#EC4899',
-    utilities: '#14B8A6',
-    health: '#10B981',
-    transfer: '#6B7280',
-    subscription: '#F97316',
-    other: '#9CA3AF',
-  }
-  return colors[category] ?? '#9CA3AF'
-}
-
 // ─── Class merging ────────────────────────────────────────────
 export function cn(...classes: (string | undefined | null | false)[]): string {
   return classes.filter(Boolean).join(' ')

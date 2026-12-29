@@ -6,16 +6,13 @@ export default function FeaturesSection() {
     <section className="py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="mx-auto mb-14 max-w-xl text-center">
-          <p
-            className="mb-4 text-xs font-bold uppercase tracking-[0.14em]"
-            style={{ color: '#2DD4BF' }}
-          >
+          <p className="mb-4 text-xs font-semibold" style={{ color: '#0a7a70' }}>
             What&apos;s inside
           </p>
-          <h2 className="mb-5 text-4xl font-extrabold tracking-tight lg:text-5xl">
+          <h2 className="mb-5 text-4xl font-medium tracking-tight lg:text-5xl">
             Four things. Done right.
           </h2>
-          <p className="text-lg leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
+          <p className="text-lg leading-relaxed" style={{ color: '#56647b' }}>
             No bloat. No 47 features you&apos;ll never use. Just the four things that actually
             matter when money&apos;s involved.
           </p>
@@ -28,16 +25,14 @@ export default function FeaturesSection() {
             href="/product"
             className="group relative overflow-hidden rounded-3xl p-8 transition-all duration-300 hover:scale-[1.015] lg:col-span-2"
             style={{
-              background:
-                'linear-gradient(135deg, rgba(20,184,166,0.09) 0%, rgba(20,184,166,0.04) 100%)',
-              border: '1px solid rgba(20,184,166,0.15)',
+              background: 'linear-gradient(135deg, #ebf6f3 0%, #ebf6f3 100%)',
+              border: '1px solid #c4ddd8',
             }}
           >
             <div
               className="absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               style={{
-                background:
-                  'radial-gradient(ellipse at 20% 20%, rgba(20,184,166,0.07) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at 20% 20%, #ebf6f3 0%, transparent 70%)',
               }}
             />
             <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
@@ -45,17 +40,17 @@ export default function FeaturesSection() {
                 <div
                   className="flex h-12 w-12 items-center justify-center rounded-2xl"
                   style={{
-                    background: 'rgba(20,184,166,0.12)',
-                    boxShadow: '0 0 24px rgba(20,184,166,0.2)',
+                    background: '#ebf6f3',
+                    boxShadow: 'none',
                   }}
                 >
-                  <Landmark size={22} color="#2DD4BF" strokeWidth={1.75} aria-hidden="true" />
+                  <Landmark size={22} color="#0a7a70" strokeWidth={1.75} aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="mb-2 text-xl font-bold text-white">Banking</h3>
+                  <h3 className="mb-2 text-xl font-semibold text-navy">Banking</h3>
                   <p
                     className="text-sm leading-relaxed"
-                    style={{ color: 'rgba(255,255,255,0.45)', maxWidth: '300px' }}
+                    style={{ color: '#56647b', maxWidth: '300px' }}
                   >
                     Your balance, statements, and multiple accounts on one screen. No switching
                     apps, no logging in twice.
@@ -66,31 +61,28 @@ export default function FeaturesSection() {
               <div
                 className="hidden shrink-0 rounded-2xl p-4 sm:block"
                 style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.07)',
+                  background: '#f1f5f4',
+                  border: '1px solid #e2e7e8',
                   minWidth: '152px',
                 }}
               >
-                <p
-                  className="mb-1 text-[10px] font-bold uppercase tracking-widest"
-                  style={{ color: 'rgba(255,255,255,0.3)' }}
-                >
+                <p className="mb-1 text-[10px] font-semibold" style={{ color: '#56647b' }}>
                   Balance
                 </p>
                 <p
-                  className="mb-0.5 text-2xl font-extrabold text-white"
+                  className="mb-0.5 text-2xl font-medium text-navy"
                   style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.03em' }}
                 >
                   ₦487K
                 </p>
-                <p className="text-xs font-semibold" style={{ color: '#2DD4BF' }}>
+                <p className="text-xs font-semibold" style={{ color: '#0a7a70' }}>
                   +12.6% this month
                 </p>
               </div>
             </div>
             <div
               className="relative z-10 mt-5 flex items-center gap-1.5 text-xs font-semibold"
-              style={{ color: '#14B8A6' }}
+              style={{ color: '#0a7a70' }}
             >
               Learn more
               <svg
@@ -113,31 +105,29 @@ export default function FeaturesSection() {
             href="/security"
             className="group relative overflow-hidden rounded-3xl p-8 transition-all duration-300 hover:scale-[1.015] lg:row-span-2"
             style={{
-              background:
-                'linear-gradient(160deg, rgba(124,58,237,0.1) 0%, rgba(217,70,239,0.06) 100%)',
-              border: '1px solid rgba(124,58,237,0.2)',
+              background: 'linear-gradient(160deg, #ece8fa 0%, #ece8fa 100%)',
+              border: '1px solid #d9d2f3',
             }}
           >
             <div
               className="absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               style={{
-                background:
-                  'radial-gradient(ellipse at 50% 20%, rgba(124,58,237,0.09) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at 50% 20%, #ece8fa 0%, transparent 70%)',
               }}
             />
             <div className="relative z-10 flex h-full flex-col gap-5">
               <div
                 className="flex h-12 w-12 items-center justify-center rounded-2xl"
                 style={{
-                  background: 'rgba(124,58,237,0.15)',
-                  boxShadow: '0 0 24px rgba(124,58,237,0.25)',
+                  background: '#ece8fa',
+                  boxShadow: 'none',
                 }}
               >
-                <ShieldCheck size={22} color="#A78BFA" strokeWidth={1.75} aria-hidden="true" />
+                <ShieldCheck size={22} color="#6a55cf" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <div>
-                <h3 className="mb-2 text-xl font-bold text-white">Security</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                <h3 className="mb-2 text-xl font-semibold text-navy">Security</h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#56647b' }}>
                   Biometrics, 2FA, and real-time alerts. You set the thresholds — Paylio watches.
                 </p>
               </div>
@@ -151,12 +141,9 @@ export default function FeaturesSection() {
                   <li key={f} className="flex items-center gap-2.5">
                     <span
                       className="h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ background: '#A78BFA', boxShadow: '0 0 6px #A78BFA' }}
+                      style={{ background: '#6a55cf', boxShadow: '0 0 6px #6a55cf' }}
                     />
-                    <span
-                      className="text-sm font-medium"
-                      style={{ color: 'rgba(255,255,255,0.6)' }}
-                    >
+                    <span className="text-sm font-medium" style={{ color: '#0b1e3d' }}>
                       {f}
                     </span>
                   </li>
@@ -164,7 +151,7 @@ export default function FeaturesSection() {
               </ul>
               <div
                 className="mt-auto flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: '#A78BFA' }}
+                style={{ color: '#6a55cf' }}
               >
                 Learn more
                 <svg
@@ -188,37 +175,35 @@ export default function FeaturesSection() {
             href="/features"
             className="group relative overflow-hidden rounded-3xl p-7 transition-all duration-300 hover:scale-[1.015]"
             style={{
-              background:
-                'linear-gradient(135deg, rgba(96,165,250,0.08) 0%, rgba(96,165,250,0.03) 100%)',
-              border: '1px solid rgba(96,165,250,0.15)',
+              background: 'linear-gradient(135deg, #ece8fa 0%, #ece8fa 100%)',
+              border: '1px solid #d9d2f3',
             }}
           >
             <div
               className="absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               style={{
-                background:
-                  'radial-gradient(ellipse at 80% 80%, rgba(96,165,250,0.08) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at 80% 80%, #ece8fa 0%, transparent 70%)',
               }}
             />
             <div className="relative z-10 flex flex-col gap-4">
               <div
                 className="flex h-12 w-12 items-center justify-center rounded-2xl"
                 style={{
-                  background: 'rgba(96,165,250,0.12)',
-                  boxShadow: '0 0 24px rgba(96,165,250,0.2)',
+                  background: '#ece8fa',
+                  boxShadow: '0 0 24px #ece8fa',
                 }}
               >
-                <ArrowLeftRight size={22} color="#60A5FA" strokeWidth={1.75} aria-hidden="true" />
+                <ArrowLeftRight size={22} color="#6a55cf" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <div>
-                <h3 className="mb-1.5 text-base font-bold text-white">Transfers</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                <h3 className="mb-1.5 text-base font-semibold text-navy">Transfers</h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#56647b' }}>
                   Any Nigerian bank. Under ten seconds. No cut-off times.
                 </p>
               </div>
               <div
                 className="flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: '#60A5FA' }}
+                style={{ color: '#6a55cf' }}
               >
                 Learn more
                 <svg
@@ -242,38 +227,36 @@ export default function FeaturesSection() {
             href="/insights"
             className="group relative overflow-hidden rounded-3xl p-7 transition-all duration-300 hover:scale-[1.015]"
             style={{
-              background:
-                'linear-gradient(135deg, rgba(217,70,239,0.08) 0%, rgba(217,70,239,0.03) 100%)',
-              border: '1px solid rgba(217,70,239,0.15)',
+              background: 'linear-gradient(135deg, #ece8fa 0%, #ece8fa 100%)',
+              border: '1px solid #d9d2f3',
             }}
           >
             <div
               className="absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               style={{
-                background:
-                  'radial-gradient(ellipse at 20% 80%, rgba(217,70,239,0.08) 0%, transparent 70%)',
+                background: 'radial-gradient(ellipse at 20% 80%, #ece8fa 0%, transparent 70%)',
               }}
             />
             <div className="relative z-10 flex flex-col gap-4">
               <div
                 className="flex h-12 w-12 items-center justify-center rounded-2xl"
                 style={{
-                  background: 'rgba(217,70,239,0.12)',
-                  boxShadow: '0 0 24px rgba(217,70,239,0.2)',
+                  background: '#ece8fa',
+                  boxShadow: 'none',
                 }}
               >
-                <BarChart3 size={22} color="#E879F9" strokeWidth={1.75} aria-hidden="true" />
+                <BarChart3 size={22} color="#6a55cf" strokeWidth={1.75} aria-hidden="true" />
               </div>
               <div>
-                <h3 className="mb-1.5 text-base font-bold text-white">Insights</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                <h3 className="mb-1.5 text-base font-semibold text-navy">Insights</h3>
+                <p className="text-sm leading-relaxed" style={{ color: '#56647b' }}>
                   Category charts updated after every transaction. Know exactly where it&apos;s
                   going.
                 </p>
               </div>
               <div
                 className="flex items-center gap-1.5 text-xs font-semibold"
-                style={{ color: '#E879F9' }}
+                style={{ color: '#6a55cf' }}
               >
                 Learn more
                 <svg

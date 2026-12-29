@@ -1,6 +1,6 @@
 # PAYLIO CREATIVE CONSTITUTION
 
-## Version 1.0
+## Version 1.1
 
 ### The Design Operating System for Paylio
 
@@ -15,6 +15,16 @@ Every decision made for Paylio must support a single vision:
 Paylio should make users feel confident, capable, and completely in control of their finances. The experience should never feel loud, crowded, or overwhelming. Instead, it should feel effortless, intelligent, premium, and beautifully crafted.
 
 This document is the creative constitution that governs every design, animation, interaction, layout, and visual decision across the entire Paylio ecosystem.
+
+---
+
+# Approved Change: Daylight (29 December 2026)
+
+Apex Code Studio approved the daylight theme and the Handover logo on 29 December 2026.
+
+They replace the dark navy look. The sections below on Visual Identity, Atmosphere, Lighting, Typography and Color System are written for the new theme. Everything else in this document still stands.
+
+Where a sheet in `design/visual-direction` asks for dark surroundings, glass, glow, floating particles or Plus Jakarta Sans, this document wins.
 
 ---
 
@@ -142,15 +152,15 @@ The experience should combine the craftsmanship of luxury products with the simp
 
 The interface should feel elegant before it feels technological.
 
-Dark surfaces should feel deep rather than flat.
+Surfaces are white and open. Pale mist separates groups.
 
 Cards should feel like finely crafted objects.
 
-Glass should look believable.
+Light should feel natural, like the sky at that hour.
 
-Light should feel natural.
+Shadows are rare. Space and colour do the separating.
 
-Shadows should create depth rather than decoration.
+The logo is Handover: two half circles passing each other, one giving and one receiving. It takes the colour of the text around it, navy on light and white on dark. The shape lives in `components/brand/mark.ts`. Draw it from there, never by hand.
 
 Every visual element should feel intentional.
 
@@ -184,19 +194,15 @@ The interface should breathe.
 
 The environment should feel quiet.
 
-Deep navy surroundings.
+White surroundings with room to breathe.
 
-Soft ambient lighting.
+One panel of daylight behind the thing that matters most: the balance, the amount being sent, the page title.
 
-Gentle teal reflections.
+The light follows the hour. Morning is soft teal into warm cream. Afternoon is clear teal into white. Evening is deep navy with teal and violet near the horizon.
 
-Subtle violet accents.
+A shallow white curve, the horizon, closes the panel.
 
-Tiny floating particles.
-
-Slow moving gradients.
-
-Large abstract light forms that resemble flowing energy rather than obvious graphics.
+No particles, no glass and no drifting gradients.
 
 The atmosphere should always support the interface without distracting from it.
 
@@ -206,15 +212,11 @@ The atmosphere should always support the interface without distracting from it.
 
 Lighting defines the Paylio brand.
 
-Use soft illumination rather than bright colors.
+Daylight is the only light source. Use the `Daylight` component and never paint a new gradient.
 
-Use light to guide attention.
+Text in the light is navy by day and white in the evening. Buttons in the light use `in-light-main` and `in-light-quiet`, which change with it.
 
-Create believable reflections.
-
-Allow cards to glow naturally.
-
-Allow balance updates to briefly illuminate nearby surfaces.
+A completed transfer sends one swell of light through the panel. Nothing else glows.
 
 Avoid artificial neon aesthetics.
 
@@ -286,7 +288,7 @@ Money deserves visual importance.
 
 Large balances should command attention.
 
-Balance changes should create subtle teal illumination.
+Balance changes should count to the new figure.
 
 Income and spending values should animate naturally.
 
@@ -298,17 +300,19 @@ Financial information should feel alive while remaining calm.
 
 Typography communicates confidence.
 
-Large headings should feel bold without becoming aggressive.
+The typeface is Host Grotesk, in regular, medium and semibold. It has no naira sign, so Inter supplies that one character.
+
+Large headings are medium weight, tightly spaced and in sentence case.
 
 Body text should be quiet.
 
-Numbers should feel architectural.
+Money always uses tabular figures.
+
+No tracked-out capitals.
 
 Spacing is more important than decoration.
 
 Never crowd information.
-
-Every line should breathe.
 
 Typography should create trust.
 
@@ -318,19 +322,21 @@ Typography should create trust.
 
 Color communicates meaning.
 
-Deep navy represents stability.
+Navy `#0B1E3D` is the ink: text, the logo and the main button.
 
-Teal represents trust, growth, successful action, and movement.
+Soft slate `#56647B` is for supporting text.
 
-Soft violet introduces sophistication and warmth.
+Teal `#0A7A70` is for money coming in, links and success.
 
-Green confirms success.
+Violet `#6A55CF` is a rare second accent.
+
+Mist `#F1F5F4` and line `#E2E7E8` separate groups on white.
 
 Amber communicates caution.
 
 Red communicates problems without creating panic.
 
-Never introduce colors without purpose.
+All of these live in `tailwind.config.ts`. Never introduce colors without purpose.
 
 ---
 
@@ -368,7 +374,7 @@ Hover states feel natural.
 
 Press states feel satisfying.
 
-Balance updates create a soft glow.
+Balance updates count to the new figure.
 
 Successful transfers create elegant confirmation.
 

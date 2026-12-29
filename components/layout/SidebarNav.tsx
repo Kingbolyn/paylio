@@ -21,17 +21,17 @@ export default function SidebarNav() {
   const { userName, userInitials } = useDemoStore()
 
   return (
-    <aside className="hidden lg:flex lg:w-[220px] lg:flex-shrink-0 lg:flex-col lg:border-r lg:border-white/[0.07] lg:bg-[#060714]">
+    <aside className="hidden lg:flex lg:w-[220px] lg:flex-shrink-0 lg:flex-col lg:border-r lg:border-line lg:bg-white">
       <div className="flex h-full flex-col px-4 py-6">
         {/* Logo */}
-        <div className="mb-6 px-2">
+        <div className="mb-6 px-2 text-navy">
           <PayloLogo size={28} wordmark />
         </div>
 
         {/* Back link */}
         <Link
           href="/"
-          className="mb-5 flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium text-white/35 transition-all hover:bg-white/[0.04] hover:text-white/65"
+          className="mb-5 flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium text-soft transition-all hover:bg-line hover:text-navy"
         >
           <svg
             width="13"
@@ -60,8 +60,8 @@ export default function SidebarNav() {
                 className={cn(
                   'flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-medium transition-all duration-150',
                   active
-                    ? 'bg-teal/[0.1] text-teal'
-                    : 'text-white/45 hover:bg-white/[0.04] hover:text-white/75'
+                    ? 'bg-mist font-semibold text-navy'
+                    : 'text-soft hover:bg-line hover:text-navy'
                 )}
               >
                 <Icon active={active} />
@@ -72,11 +72,11 @@ export default function SidebarNav() {
         </nav>
 
         {/* User card */}
-        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.07] px-3 py-3">
+        <div className="flex items-center gap-3 rounded-2xl border border-line px-3 py-3">
           <Avatar initials={userInitials} colorSeed={userName} size="sm" />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-white">{userName}</p>
-            <p className="text-[10px] text-white/35">Demo account</p>
+            <p className="truncate text-sm font-semibold text-navy">{userName}</p>
+            <p className="text-xs text-soft">Demo account</p>
           </div>
         </div>
       </div>
@@ -85,14 +85,14 @@ export default function SidebarNav() {
 }
 
 function HomeIcon({ active }: { active: boolean }) {
-  const c = active ? '#14B8A6' : 'rgba(255,255,255,0.4)'
+  const c = active ? '#0b1e3d' : '#56647b'
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9.5Z"
         stroke={c}
         strokeWidth="1.75"
-        fill={active ? 'rgba(20,184,166,0.15)' : 'none'}
+        fill="none"
         strokeLinejoin="round"
       />
       <path d="M9 21V12h6v9" stroke={c} strokeWidth="1.75" strokeLinecap="round" />
@@ -101,7 +101,7 @@ function HomeIcon({ active }: { active: boolean }) {
 }
 
 function TransferIcon({ active }: { active: boolean }) {
-  const c = active ? '#14B8A6' : 'rgba(255,255,255,0.4)'
+  const c = active ? '#0b1e3d' : '#56647b'
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
@@ -123,25 +123,18 @@ function TransferIcon({ active }: { active: boolean }) {
 }
 
 function HistoryIcon({ active }: { active: boolean }) {
-  const c = active ? '#14B8A6' : 'rgba(255,255,255,0.4)'
+  const c = active ? '#0b1e3d' : '#56647b'
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <circle
-        cx="12"
-        cy="12"
-        r="9"
-        fill={active ? 'rgba(20,184,166,0.15)' : 'none'}
-        stroke={c}
-        strokeWidth="1.75"
-      />
+      <circle cx="12" cy="12" r="9" fill="none" stroke={c} strokeWidth="1.75" />
       <path d="M12 7v5l3 2" stroke={c} strokeWidth="1.75" strokeLinecap="round" />
     </svg>
   )
 }
 
 function InsightsIcon({ active }: { active: boolean }) {
-  const c = active ? '#14B8A6' : 'rgba(255,255,255,0.4)'
-  const f = active ? 'rgba(20,184,166,0.15)' : 'none'
+  const c = active ? '#0b1e3d' : '#56647b'
+  const f = 'none'
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <rect x="3" y="12" width="4" height="9" rx="1" fill={f} stroke={c} strokeWidth="1.75" />
@@ -152,19 +145,10 @@ function InsightsIcon({ active }: { active: boolean }) {
 }
 
 function CardsIcon({ active }: { active: boolean }) {
-  const c = active ? '#14B8A6' : 'rgba(255,255,255,0.4)'
+  const c = active ? '#0b1e3d' : '#56647b'
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect
-        x="2"
-        y="5"
-        width="20"
-        height="14"
-        rx="3"
-        fill={active ? 'rgba(20,184,166,0.15)' : 'none'}
-        stroke={c}
-        strokeWidth="1.75"
-      />
+      <rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke={c} strokeWidth="1.75" />
       <path d="M2 10h20" stroke={c} strokeWidth="1.75" />
       <path d="M6 15h4" stroke={c} strokeWidth="1.75" strokeLinecap="round" />
     </svg>
@@ -172,12 +156,12 @@ function CardsIcon({ active }: { active: boolean }) {
 }
 
 function SecurityIcon({ active }: { active: boolean }) {
-  const c = active ? '#14B8A6' : 'rgba(255,255,255,0.4)'
+  const c = active ? '#0b1e3d' : '#56647b'
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M12 3L4 7v5c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V7l-8-4Z"
-        fill={active ? 'rgba(20,184,166,0.15)' : 'none'}
+        fill="none"
         stroke={c}
         strokeWidth="1.75"
         strokeLinejoin="round"

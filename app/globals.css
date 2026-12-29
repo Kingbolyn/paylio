@@ -4,44 +4,29 @@
 
 /* ─── Design Tokens ─────────────────────────────────────────── */
 :root {
-  /* Base */
+  /* Daylight palette */
   --color-navy: #0b1e3d;
-  --color-navy-deep: #071628;
-  --color-navy-mid: #0f2547;
-
-  /* Accent */
-  --color-teal: #14b8a6;
-  --color-teal-light: #2dd4bf;
-  --color-teal-dim: #0d8a7b;
-  --color-teal-subtle: rgba(20, 184, 166, 0.12);
-
-  /* Neutral */
-  --color-slate: #1a2332;
-  --color-gray: #e8eaed;
-  --color-gray-mid: #b0b7c3;
-  --color-gray-dim: #6b7280;
+  --color-soft: #56647b;
+  --color-line: #e2e7e8;
+  --color-mist: #f1f5f4;
+  --color-teal: #0a7a70;
+  --color-teal-subtle: #ebf6f3;
+  --color-violet: #6a55cf;
 
   /* Text */
-  --color-white: #ffffff;
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #b0b7c3;
-  --color-text-muted: #6b7280;
+  --color-text-primary: var(--color-navy);
+  --color-text-secondary: var(--color-soft);
+  --color-text-muted: var(--color-soft);
 
   /* Semantic */
-  --color-positive: #14b8a6;
-  --color-negative: #ef4444;
-  --color-warning: #f59e0b;
+  --color-positive: var(--color-teal);
+  --color-negative: #b3362c;
+  --color-warning: #92400e;
 
   /* Surfaces */
-  --color-surface: rgba(255, 255, 255, 0.05);
-  --color-surface-raised: rgba(255, 255, 255, 0.08);
-  --color-surface-hover: rgba(255, 255, 255, 0.1);
-  --color-surface-active: rgba(20, 184, 166, 0.1);
-
-  /* Borders */
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.14);
-  --color-border-teal: rgba(20, 184, 166, 0.3);
+  --color-surface: var(--color-mist);
+  --color-surface-raised: var(--color-line);
+  --color-border: var(--color-line);
 
   /* Spacing */
   --space-1: 4px;
@@ -67,23 +52,11 @@
   --radius-3xl: 32px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.25);
-  --shadow-xl: 0 16px 40px rgba(0, 0, 0, 0.5), 0 8px 20px rgba(0, 0, 0, 0.3);
-  --shadow-teal: 0 4px 20px rgba(20, 184, 166, 0.25);
-  --shadow-teal-strong: 0 4px 24px rgba(20, 184, 166, 0.4);
-  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-
   /* Transitions */
   --transition-fast: all 0.15s ease;
   --transition-base: all 0.2s ease;
   --transition-slow: all 0.35s ease;
   --transition-spring: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Viewport */
   --mobile-width: 390px;
@@ -106,12 +79,12 @@ html {
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), var(--font-naira), system-ui, sans-serif;
   font-size: 15px;
   font-weight: 400;
   line-height: 1.5;
   color: var(--color-text-primary);
-  background-color: var(--color-navy);
+  background-color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -122,7 +95,7 @@ body {
   position: relative;
   width: 100%;
   min-height: 100dvh;
-  background-color: var(--color-navy);
+  background-color: #ffffff;
   overflow-x: hidden;
 }
 
@@ -133,8 +106,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   line-height: 1.2;
   color: var(--color-text-primary);
 }
@@ -148,7 +121,7 @@ p {
 .balance-figure {
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: -0.04em;
   color: var(--color-text-primary);
 }
@@ -167,12 +140,12 @@ a {
 }
 
 a:hover {
-  color: var(--color-teal-light);
+  color: var(--color-navy);
 }
 
 /* ─── Buttons — base reset ──────────────────────────────────── */
 button {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), var(--font-naira), system-ui, sans-serif;
   font-size: inherit;
   cursor: pointer;
   border: none;
@@ -182,7 +155,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 3px solid var(--color-violet);
   outline-offset: 2px;
 }
 
@@ -190,7 +163,7 @@ button:focus-visible {
 input,
 textarea,
 select {
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), var(--font-naira), system-ui, sans-serif;
   font-size: inherit;
   color: var(--color-text-primary);
   background: var(--color-surface);
@@ -224,7 +197,7 @@ input::placeholder {
 /* ─── Selection ─────────────────────────────────────────────── */
 ::selection {
   background-color: var(--color-teal-subtle);
-  color: var(--color-teal-light);
+  color: var(--color-navy);
 }
 
 /* ─── Utility Classes ───────────────────────────────────────── */
@@ -348,73 +321,114 @@ input::placeholder {
 
 /* ─── Focus styles ──────────────────────────────────────────── */
 a:focus-visible {
-  outline: 2px solid var(--color-teal);
+  outline: 3px solid var(--color-violet);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* ─── Grain Texture ──────────────────────────────────────────── */
-.grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 200px 200px;
+/* ─── Daylight ──────────────────────────────────────────────── */
+/* A panel of light that follows the hour. Set data-light on the element. */
+.daylight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-navy);
 }
-
-/* ─── Glassmorphism ──────────────────────────────────────────── */
-.glass {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.daylight p,
+.daylight h1,
+.daylight h2 {
+  color: inherit;
 }
-
-/* ─── Aurora / Float / Glow keyframes ───────────────────────── */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px);
+.daylight-layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.daylight-morning {
+  background:
+    radial-gradient(60% 55% at 72% 88%, #fffaf0 0, #fff3d900 100%),
+    linear-gradient(#8fd0ca, #cfe9e0 52%, #fce6c2);
+}
+.daylight-afternoon {
+  background:
+    radial-gradient(70% 60% at 50% 60%, #ffffffb0, #fff0 100%),
+    linear-gradient(#55b8b6, #a9ded8 55%, #e2f4ee);
+}
+.daylight-evening {
+  background:
+    radial-gradient(65% 50% at 74% 96%, #2aa79bcc 0, #2aa79b00 100%),
+    radial-gradient(70% 60% at 15% 80%, #7563c999, #7563c900),
+    linear-gradient(#0b1e3d, #143f60 60%, #1a6f74);
+}
+.daylight[data-light='morning'] .daylight-morning,
+.daylight[data-light='afternoon'] .daylight-afternoon,
+.daylight[data-light='evening'] .daylight-evening {
+  opacity: 1;
+}
+.daylight[data-light='evening'] {
+  color: #ffffff;
+}
+/* Buttons that sit in the light. After dark the main one turns white. */
+.in-light-main {
+  background: var(--color-navy);
+  color: #ffffff;
+}
+.in-light-quiet {
+  background: rgb(255 255 255 / 0.65);
+  color: var(--color-navy);
+}
+.in-light-main:hover {
+  background: #1b3357;
+  color: #ffffff;
+}
+.in-light-quiet:hover {
+  background: rgb(255 255 255 / 0.85);
+  color: var(--color-navy);
+}
+.daylight[data-light='evening'] .in-light-main,
+.daylight[data-light='evening'] .in-light-main:hover {
+  background: #ffffff;
+  color: var(--color-navy);
+}
+.daylight[data-light='evening'] .in-light-quiet {
+  background: rgb(255 255 255 / 0.16);
+  color: #ffffff;
+}
+.daylight[data-light='evening'] .in-light-quiet:hover {
+  background: rgb(255 255 255 / 0.26);
+  color: #ffffff;
+}
+/* The horizon: a shallow white curve along the bottom edge */
+.daylight-horizon::after {
+  content: '';
+  position: absolute;
+  bottom: -76px;
+  left: -30%;
+  right: -30%;
+  z-index: -1;
+  height: 104px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+/* One swell of light when money moves */
+.daylight-swell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(70% 70% at 60% 90%, #ffffff, #ffffff00);
+  opacity: 0;
+  animation: swell 1.8s ease;
+}
+@keyframes swell {
+  35% {
+    opacity: 0.7;
   }
-  50% {
-    transform: translateY(-14px);
-  }
 }
-
-@keyframes aurora {
-  0%,
-  100% {
-    background-position: 0% 50%;
-    background-size: 300% 300%;
-  }
-  50% {
-    background-position: 100% 50%;
-    background-size: 320% 320%;
-  }
-}
-
-@keyframes glowPulse {
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-.animate-float-slow {
-  animation: float 9s ease-in-out infinite;
-}
-.animate-float-delayed {
-  animation: float 7s ease-in-out 2s infinite;
-}
-.animate-aurora {
-  animation: aurora 15s ease infinite;
-}
-.animate-glow-pulse {
-  animation: glowPulse 3s ease-in-out infinite;
+.daylight[data-light='evening'].daylight-swell::before {
+  background: radial-gradient(70% 70% at 60% 90%, #8fe0d2, #8fe0d200);
 }
 
 /* ─── Reduced Motion ────────────────────────────────────────── */

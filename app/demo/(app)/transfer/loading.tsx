@@ -1,6 +1,6 @@
 export default function TransferLoading() {
   return (
-    <div className="flex min-h-dvh w-full flex-col overflow-y-auto bg-navy pb-24">
+    <div className="flex min-h-dvh w-full flex-col overflow-y-auto bg-white pb-24">
       {/* Header row */}
       <div className="flex items-center gap-4 px-5 pb-3 pt-4">
         <div className="skeleton h-8 w-8 flex-shrink-0 rounded-full" />

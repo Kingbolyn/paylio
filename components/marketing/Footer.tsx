@@ -72,16 +72,16 @@ const socials = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] bg-navy-deep">
+    <footer className="border-t border-line bg-white">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-8">
         {/* Top grid */}
         <div className="mb-14 grid grid-cols-2 gap-8 md:grid-cols-5 md:gap-10">
           {/* Brand column */}
           <div className="col-span-2">
-            <Link href="/" className="mb-4 inline-flex" aria-label="Paylio — home">
+            <Link href="/" className="mb-4 inline-flex text-navy" aria-label="Paylio home">
               <PayloLogo size={32} wordmark />
             </Link>
-            <p className="max-w-[220px] text-sm leading-relaxed text-white/40">
+            <p className="max-w-[220px] text-sm leading-relaxed text-soft">
               Money, made simple. Banking, transfers, and insights built around you.
             </p>
             <div className="mt-6 flex items-center gap-3">
@@ -92,7 +92,7 @@ export default function Footer() {
                   aria-label={`Apex Code Studio on ${s.label}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.07] bg-white/[0.05] text-white/35 transition-all duration-150 hover:bg-white/[0.09] hover:text-white/70"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-mist text-soft transition-all duration-150 hover:bg-line hover:text-navy"
                 >
                   {s.icon}
                 </a>
@@ -103,15 +103,13 @@ export default function Footer() {
           {/* Sitemap columns */}
           {sitemap.map((col) => (
             <div key={col.heading} className="col-span-1">
-              <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.1em] text-white/35">
-                {col.heading}
-              </p>
+              <p className="mb-4 text-[11px] font-semibold text-soft">{col.heading}</p>
               <ul className="flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/50 transition-colors duration-150 hover:text-white/85"
+                      className="text-sm text-soft transition-colors duration-150 hover:text-navy"
                     >
                       {link.label}
                     </Link>
@@ -123,11 +121,11 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.06] pt-6 sm:flex-row">
-          <p className="text-xs text-white/25">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-line pt-6 sm:flex-row">
+          <p className="text-xs text-soft">
             &copy; 2026 Paylio by Apex Code Studio. All rights reserved.
           </p>
-          <p className="text-xs text-white/20">
+          <p className="text-xs text-soft">
             Paylio is a portfolio concept and does not offer real financial services.
           </p>
         </div>

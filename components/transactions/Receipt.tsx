@@ -6,9 +6,9 @@ import { useDemoStore } from '@/lib/demo-store'
 import { formatDate, formatTime, getCategoryLabel, cn } from '@/lib/utils'
 
 const STATUS = {
-  completed: { label: 'Completed', className: 'bg-teal/10 text-teal' },
-  pending: { label: 'Pending', className: 'bg-amber-500/10 text-amber-400' },
-  failed: { label: 'Not sent', className: 'bg-red-500/10 text-red-400' },
+  completed: { label: 'Completed', className: 'bg-wash text-teal' },
+  pending: { label: 'Pending', className: 'bg-amber-50 text-amber-800' },
+  failed: { label: 'Not sent', className: 'bg-red-50 text-red-700' },
 } as const
 
 /** The full record of one transaction, used after a transfer and in history. */
@@ -51,12 +51,12 @@ export default function Receipt({ transaction: t }: { transaction: Transaction }
   return (
     <div className="w-full">
       {t.failureReason && (
-        <p className="mb-3 rounded-2xl border border-red-500/20 bg-red-500/[0.08] px-4 py-3 text-left text-sm leading-relaxed text-red-300">
+        <p className="mb-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm leading-relaxed text-red-700">
           {t.failureReason}
         </p>
       )}
 
-      <dl className="divide-y divide-white/[0.07] rounded-3xl border border-white/[0.08] bg-white/[0.05] px-5">
+      <dl className="divide-y divide-line rounded-3xl border border-line bg-mist px-5">
         <Row label="Amount">{formatMoney(t.amount)}</Row>
         {t.recipient && !failed && (
           <>
@@ -68,13 +68,13 @@ export default function Receipt({ transaction: t }: { transaction: Transaction }
           <>
             <Row label="To">
               {t.recipient.name}
-              <span className="mt-0.5 block text-xs font-normal text-white/50">
+              <span className="mt-0.5 block text-xs font-normal text-soft">
                 {t.recipient.bankName}, {t.recipient.accountNumber}
               </span>
             </Row>
             <Row label="From">
               {userName}
-              <span className="mt-0.5 block text-xs font-normal text-white/50">
+              <span className="mt-0.5 block text-xs font-normal text-soft">
                 Paylio, {accountNumber}
               </span>
             </Row>
@@ -99,12 +99,10 @@ export default function Receipt({ transaction: t }: { transaction: Transaction }
         )}
       </dl>
 
-      <p className="mt-3 text-center text-[11px] text-white/45">
-        Demo receipt. Not proof of payment.
-      </p>
+      <p className="mt-3 text-center text-xs text-soft">Demo receipt. Not proof of payment.</p>
       <button
         onClick={share}
-        className="mt-3 h-11 w-full rounded-full border border-white/10 bg-white/[0.06] text-sm font-semibold text-white/75 transition-all hover:bg-white/[0.1] hover:text-white active:scale-[0.98]"
+        className="mt-3 h-11 w-full rounded-[14px] border border-line bg-mist text-sm font-semibold text-navy transition-all hover:bg-line hover:text-navy active:scale-[0.98]"
       >
         <span aria-live="polite">{shared || 'Share receipt'}</span>
       </button>
@@ -115,8 +113,8 @@ export default function Receipt({ transaction: t }: { transaction: Transaction }
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-start justify-between gap-5 py-3">
-      <dt className="flex-shrink-0 pt-0.5 text-xs font-medium text-white/50">{label}</dt>
-      <dd className="min-w-0 break-words text-right text-sm font-semibold tabular-nums text-white">
+      <dt className="flex-shrink-0 pt-0.5 text-xs font-medium text-soft">{label}</dt>
+      <dd className="min-w-0 break-words text-right text-sm font-semibold tabular-nums text-navy">
         {children}
       </dd>
     </div>

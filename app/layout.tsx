@@ -1,14 +1,23 @@
 import type { Metadata, Viewport } from 'next'
-import { Plus_Jakarta_Sans } from 'next/font/google'
+import { Host_Grotesk, Inter } from 'next/font/google'
 import { env } from '@/lib/env'
 import './globals.css'
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const hostGrotesk = Host_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-plus-jakarta',
+  weight: ['400', '500', '600'],
+  variable: '--font-sans',
   display: 'swap',
   preload: true,
+})
+
+// Host Grotesk has no naira sign, so that one character comes from here
+const naira = Inter({
+  subsets: ['latin-ext'],
+  weight: ['400', '500', '600'],
+  variable: '--font-naira',
+  display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -47,13 +56,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0B1E3D',
+  themeColor: '#8FD0CA',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={plusJakartaSans.variable} suppressHydrationWarning>
-      <body className={plusJakartaSans.className}>{children}</body>
+    <html
+      lang="en"
+      className={`${hostGrotesk.variable} ${naira.variable}`}
+      suppressHydrationWarning
+    >
+      <body>{children}</body>
     </html>
   )
 }

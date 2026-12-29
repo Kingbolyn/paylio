@@ -6,12 +6,7 @@ interface SkeletonProps {
 
 export function Skeleton({ className }: SkeletonProps) {
   return (
-    <div
-      className={cn(
-        'rounded-xl bg-shimmer bg-[length:200%_100%] animate-shimmer',
-        className
-      )}
-    />
+    <div className={cn('bg-shimmer animate-shimmer rounded-xl bg-[length:200%_100%]', className)} />
   )
 }
 
@@ -28,8 +23,8 @@ export function SkeletonBalance() {
 export function SkeletonTransaction() {
   return (
     <div className="flex items-center gap-3 px-5 py-3">
-      <Skeleton className="w-10 h-10 rounded-full flex-shrink-0" />
-      <div className="flex-1 flex flex-col gap-2">
+      <Skeleton className="h-10 w-10 flex-shrink-0 rounded-full" />
+      <div className="flex flex-1 flex-col gap-2">
         <Skeleton className="h-3.5 w-32" />
         <Skeleton className="h-3 w-20" />
       </div>
@@ -40,8 +35,8 @@ export function SkeletonTransaction() {
 
 export function SkeletonCard() {
   return (
-    <div className="rounded-3xl bg-white/[0.05] border border-white/[0.08] p-5 flex flex-col gap-4">
-      <div className="flex justify-between items-start">
+    <div className="flex flex-col gap-4 rounded-3xl border border-line bg-mist p-5">
+      <div className="flex items-start justify-between">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-6 w-16 rounded-full" />
       </div>
@@ -58,10 +53,7 @@ export function SkeletonText({ lines = 3 }: { lines?: number }) {
   return (
     <div className="flex flex-col gap-2">
       {Array.from({ length: lines }).map((_, i) => (
-        <Skeleton
-          key={i}
-          className={cn('h-3.5', i === lines - 1 ? 'w-3/4' : 'w-full')}
-        />
+        <Skeleton key={i} className={cn('h-3.5', i === lines - 1 ? 'w-3/4' : 'w-full')} />
       ))}
     </div>
   )

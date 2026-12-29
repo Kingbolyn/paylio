@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { Recipient } from '@/types'
-import { Avatar, Button } from '@/components/ui'
+import { Avatar, Button, Daylight } from '@/components/ui'
 import { cn, getCurrencySymbol } from '@/lib/utils'
 import { MIN_TRANSFER, roundMoney, transferFee } from '@/lib/bank'
 import { useDemoStore, CURRENCY_RATES } from '@/lib/demo-store'
@@ -77,91 +77,93 @@ export default function AmountEntry({
   const keys = ['7', '8', '9', '4', '5', '6', '1', '2', '3', '.', '0', '⌫']
 
   return (
-    <div className="flex min-h-dvh flex-col bg-navy">
-      {/* Header */}
-      <div className="flex items-center gap-4 px-5 pb-2 pt-4">
-        <button
-          onClick={onBack}
-          aria-label="Back"
-          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.07] text-white/60 transition-all hover:bg-white/[0.11] hover:text-white"
-        >
-          <BackIcon />
-        </button>
-        <h1 className="text-lg font-bold text-white">How much?</h1>
-      </div>
-
-      {/* Recipient pill */}
-      <div className="px-5 pb-4 pt-2">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.06] px-3 py-2">
-          <Avatar initials={recipient.avatarInitials} colorSeed={recipient.name} size="xs" />
-          <span className="text-sm font-semibold text-white">{recipient.name}</span>
-          <span className="text-xs text-white/40">{recipient.bankName}</span>
-        </div>
-      </div>
-
-      {/* Amount display */}
-      <div className="flex flex-1 flex-col items-center justify-center px-5">
-        <div
-          className={cn(
-            'text-center font-extrabold text-white transition-all duration-100',
-            getDisplaySize(raw)
-          )}
-          style={{
-            fontVariantNumeric: 'tabular-nums',
-            fontFeatureSettings: '"tnum" 1',
-            letterSpacing: '-0.04em',
-          }}
-        >
-          {formatDisplay(raw, sym)}
+    <div className="flex min-h-dvh flex-col bg-white">
+      <Daylight horizon className="flex flex-1 flex-col pb-12">
+        {/* Header */}
+        <div className="mx-auto flex w-full max-w-xl items-center gap-4 px-5 pb-2 pt-4">
+          <button
+            onClick={onBack}
+            aria-label="Back"
+            className="in-light-quiet flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full transition-colors"
+          >
+            <BackIcon />
+          </button>
+          <h1 className="text-lg font-semibold text-current">How much?</h1>
         </div>
 
-        <div className="mx-auto mt-1 h-[2px] w-16 rounded-full bg-teal/60" />
-
-        {/* Why it can't be sent, or what it will cost */}
-        <div
-          className="mt-4 flex min-h-[40px] max-w-xs items-start justify-center"
-          aria-live="polite"
-        >
-          {problem ? (
-            <p className="text-center text-sm font-medium leading-snug text-red-400">{problem}</p>
-          ) : (
-            <p className="text-center text-xs leading-relaxed text-white/50">
-              {naira >= MIN_TRANSFER && (
-                <span className="block text-white/70">
-                  {fee > 0 ? `Fee ${formatMoney(fee)}` : 'No fee'}
-                </span>
-              )}
-              Balance {formatMoney(balance)}
-              <br />
-              {formatMoney(remainingToday)} left to send today
-            </p>
-          )}
+        {/* Recipient pill */}
+        <div className="mx-auto w-full max-w-xl px-5 pb-4 pt-2">
+          <div className="in-light-quiet inline-flex items-center gap-2.5 rounded-full px-3 py-2">
+            <Avatar initials={recipient.avatarInitials} colorSeed={recipient.name} size="xs" />
+            <span className="text-sm font-semibold">{recipient.name}</span>
+            <span className="text-xs">{recipient.bankName}</span>
+          </div>
         </div>
 
-        {/* Note row */}
-        <div className="mt-4 w-full">
-          {showNote ? (
-            <input
-              className="w-full bg-transparent text-center text-sm text-white/60 outline-none placeholder:text-white/25"
-              placeholder="Add a note (optional)"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              maxLength={80}
-              autoFocus
-            />
-          ) : (
-            <button
-              onClick={() => setShowNote(true)}
-              className="w-full text-center text-sm text-white/50 transition-colors hover:text-white/75"
-            >
-              + Add a note
-            </button>
-          )}
+        {/* Amount display */}
+        <div className="flex flex-1 flex-col items-center justify-center px-5">
+          <div
+            className={cn(
+              'text-center font-medium text-current transition-all duration-100',
+              getDisplaySize(raw)
+            )}
+            style={{
+              fontVariantNumeric: 'tabular-nums',
+              fontFeatureSettings: '"tnum" 1',
+              letterSpacing: '-0.04em',
+            }}
+          >
+            {formatDisplay(raw, sym)}
+          </div>
+
+          <div className="mx-auto mt-1 h-[2px] w-16 rounded-full bg-current opacity-40" />
+
+          {/* Why it can't be sent, or what it will cost */}
+          <div
+            className="mt-4 flex min-h-[40px] max-w-xs items-start justify-center"
+            aria-live="polite"
+          >
+            {problem ? (
+              <p className="text-center text-sm font-semibold leading-snug">{problem}</p>
+            ) : (
+              <p className="text-center text-xs leading-relaxed text-current">
+                {naira >= MIN_TRANSFER && (
+                  <span className="block text-current">
+                    {fee > 0 ? `Fee ${formatMoney(fee)}` : 'No fee'}
+                  </span>
+                )}
+                Balance {formatMoney(balance)}
+                <br />
+                {formatMoney(remainingToday)} left to send today
+              </p>
+            )}
+          </div>
+
+          {/* Note row */}
+          <div className="mt-4 w-full">
+            {showNote ? (
+              <input
+                className="w-full bg-transparent text-center text-sm text-current outline-none placeholder:text-current"
+                placeholder="Add a note (optional)"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                maxLength={80}
+                autoFocus
+              />
+            ) : (
+              <button
+                onClick={() => setShowNote(true)}
+                className="w-full text-center text-sm text-current transition-colors hover:text-current"
+              >
+                + Add a note
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </Daylight>
 
       {/* Keypad */}
-      <div className="px-5 pb-24 lg:pb-3">
+      <div className="mx-auto w-full max-w-xl px-5 pb-24 lg:pb-3">
         <div className="mb-4 grid grid-cols-3 gap-2.5">
           {keys.map((key) => (
             <button
@@ -170,11 +172,9 @@ export default function AmountEntry({
               aria-label={key === '⌫' ? 'Delete' : key === '.' ? 'Decimal point' : key}
               className={cn(
                 'flex h-[64px] items-center justify-center rounded-2xl',
-                'text-lg font-semibold text-white',
+                'text-lg font-semibold text-navy',
                 'select-none transition-all duration-100 active:scale-95',
-                key === '⌫'
-                  ? 'bg-white/[0.05] text-white/50'
-                  : 'bg-white/[0.07] hover:bg-white/[0.10]'
+                key === '⌫' ? 'bg-mist text-soft' : 'bg-mist hover:bg-line'
               )}
             >
               {key === '⌫' ? <BackspaceIcon /> : key}

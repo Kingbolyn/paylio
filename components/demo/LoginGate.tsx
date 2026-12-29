@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { useDemoSession, useDemoStore } from '@/lib/demo-store'
 import PinPad from './PinPad'
@@ -45,10 +46,10 @@ export default function LoginGate() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-navy px-6">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-white px-6">
       <div className="flex flex-col items-center gap-5 text-center">
-        <p className="text-sm text-white/40">Welcome back</p>
-        <h1 className="text-2xl font-bold text-white">{userName}</h1>
+        <p className="text-sm text-soft">Welcome back</p>
+        <h1 className="text-2xl font-semibold text-navy">{userName}</h1>
 
         {/* Fingerprint button */}
         <button
@@ -57,50 +58,50 @@ export default function LoginGate() {
           className="relative mt-4 flex h-32 w-32 items-center justify-center rounded-full transition-all duration-300 active:scale-95"
           aria-label="Authenticate with biometrics"
           style={{
-            background: scan === 'scanning' ? 'rgba(20,184,166,0.18)' : 'rgba(255,255,255,0.05)',
-            boxShadow: scan === 'scanning' ? '0 0 48px rgba(20,184,166,0.35)' : 'none',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: scan === 'scanning' ? '#ebf6f3' : '#f1f5f4',
+            boxShadow: scan === 'scanning' ? '0 0 48px #ebf6f3' : 'none',
+            border: '1px solid #e2e7e8',
           }}
         >
           {scan === 'scanning' && (
             <span
               className="absolute inset-0 animate-ping rounded-full"
-              style={{ background: 'rgba(20,184,166,0.15)' }}
+              style={{ background: '#ebf6f3' }}
             />
           )}
           {/* Fingerprint SVG */}
           <svg width="60" height="60" viewBox="0 0 60 60" fill="none" aria-hidden="true">
             <path
               d="M30 8C17.8 8 8 17.8 8 30"
-              stroke={scan === 'scanning' ? '#14B8A6' : 'rgba(255,255,255,0.35)'}
+              stroke={scan === 'scanning' ? '#0a7a70' : '#56647b'}
               strokeWidth="2.5"
               strokeLinecap="round"
               style={{ transition: 'stroke 0.3s' }}
             />
             <path
               d="M30 8C42.2 8 52 17.8 52 30"
-              stroke={scan === 'scanning' ? '#A78BFA' : 'rgba(255,255,255,0.2)'}
+              stroke={scan === 'scanning' ? '#6a55cf' : '#56647b'}
               strokeWidth="2.5"
               strokeLinecap="round"
               style={{ transition: 'stroke 0.3s' }}
             />
             <path
               d="M18 34C18 26.3 23.4 20 30 20C36.6 20 42 26.3 42 34"
-              stroke={scan === 'scanning' ? '#14B8A6' : 'rgba(255,255,255,0.35)'}
+              stroke={scan === 'scanning' ? '#0a7a70' : '#56647b'}
               strokeWidth="2.5"
               strokeLinecap="round"
               style={{ transition: 'stroke 0.3s' }}
             />
             <path
               d="M24 40C24 35.6 26.7 32 30 32C33.3 32 36 35.6 36 40"
-              stroke={scan === 'scanning' ? '#A78BFA' : 'rgba(255,255,255,0.2)'}
+              stroke={scan === 'scanning' ? '#6a55cf' : '#56647b'}
               strokeWidth="2.5"
               strokeLinecap="round"
               style={{ transition: 'stroke 0.3s' }}
             />
             <path
               d="M30 40V48"
-              stroke={scan === 'scanning' ? '#14B8A6' : 'rgba(255,255,255,0.35)'}
+              stroke={scan === 'scanning' ? '#0a7a70' : '#56647b'}
               strokeWidth="2.5"
               strokeLinecap="round"
               style={{ transition: 'stroke 0.3s' }}
@@ -110,21 +111,21 @@ export default function LoginGate() {
 
         <p
           className="text-sm transition-colors"
-          style={{ color: scan === 'scanning' ? '#14B8A6' : 'rgba(255,255,255,0.4)' }}
+          style={{ color: scan === 'scanning' ? '#0a7a70' : '#56647b' }}
         >
           {scan === 'scanning' ? 'Scanning...' : 'Touch to authenticate'}
         </p>
 
         <button
           onClick={() => setMode('pin')}
-          className="mt-2 text-sm font-medium text-teal transition-colors hover:text-teal-light"
+          className="mt-2 text-sm font-medium text-teal transition-colors hover:text-teal"
         >
           Use PIN instead
         </button>
 
-        <a href="/" className="mt-6 text-xs text-white/25 transition-colors hover:text-white/45">
+        <Link href="/" className="mt-6 text-xs text-soft transition-colors hover:text-soft">
           ← Back to Paylio
-        </a>
+        </Link>
       </div>
     </div>
   )
