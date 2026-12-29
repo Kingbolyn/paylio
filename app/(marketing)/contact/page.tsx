@@ -5,8 +5,8 @@ export const metadata = {
 
 const channels = [
   {
-    label: 'General enquiries',
-    value: 'hello@paylio.app',
+    label: 'Email',
+    value: 'hello@apexcodestudio.com.ng',
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
         <path
@@ -15,34 +15,6 @@ const channels = [
           strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: 'Developer support',
-    value: 'dev@paylio.app',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M16 18l6-6-6-6M8 6l-6 6 6 6"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: 'Portfolio and press',
-    value: 'hello@apexcodestudio.com.ng',
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2Z"
-          stroke="currentColor"
-          strokeWidth="1.8"
         />
       </svg>
     ),
@@ -132,7 +104,7 @@ export default function ContactPage() {
                     <span className="text-sm font-semibold text-teal">Send Message</span>
                   </div>
                   <p className="mt-3 text-center text-xs text-soft">
-                    Form is static in this portfolio demo. Email us directly using the addresses
+                    Form is static in this portfolio demo. Email us directly using the address
                     above.
                   </p>
                 </div>
